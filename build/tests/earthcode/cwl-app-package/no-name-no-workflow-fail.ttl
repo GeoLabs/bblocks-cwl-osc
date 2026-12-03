@@ -1,8 +1,8 @@
 @prefix cwl: <https://w3id.org/cwl/cwl#> .
 @prefix ns1: <https://w3id.org/cwl/cwl#SchemaDefRequirement/> .
-@prefix ns2: <https://w3id.org/cwl/cwl#CommandLineBinding/> .
+@prefix ns2: <https://w3id.org/cwl/cwl#DockerRequirement/> .
 @prefix ns3: <https://w3id.org/cwl/cwl#ResourceRequirement/> .
-@prefix ns4: <https://w3id.org/cwl/cwl#DockerRequirement/> .
+@prefix ns4: <https://w3id.org/cwl/cwl#CommandLineBinding/> .
 @prefix ns5: <https://w3id.org/cwl/cwl#EnvVarRequirement/> .
 @prefix ns6: <https://w3id.org/cwl/cwl#CommandOutputBinding/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -17,13 +17,13 @@
 
 <file:///github/workspace/aoi> rdfs:label "aoi" ;
     rdfs:comment "aoi." ;
-    cwl:inputBinding [ ns2:prefix "--aoi" ;
+    cwl:inputBinding [ ns4:prefix "--aoi" ;
             cwl:valueFrom "$(self.bbox.join(\",\"))" ] ;
     sld:type <file:///github/workspace/#BBox> .
 
 <file:///github/workspace/band> rdfs:label "band" ;
     rdfs:comment "band." ;
-    sld:type [ cwl:inputBinding [ ns2:prefix "--band" ] ;
+    sld:type [ cwl:inputBinding [ ns4:prefix "--band" ] ;
             sld:type <file:///github/workspace/array> ] .
 
 <file:///github/workspace/bbox> sld:type [ sld:items xsd:double ;
@@ -35,38 +35,38 @@
     cwl:arguments ( "pattern-1" ) ;
     cwl:baseCommand ( "runner" ) ;
     cwl:hints [ a cwl:DockerRequirement ;
-            ns4:dockerPull "ghcr.io/eoap/application-package-patterns/runner@sha256:e9650bd0a6c5fc25ee5e52fcfa5cad8e77bb75582ce3a628ee43dfd5f3155ab0" ] ;
+            ns2:dockerPull "ghcr.io/eoap/application-package-patterns/runner@sha256:e9650bd0a6c5fc25ee5e52fcfa5cad8e77bb75582ce3a628ee43dfd5f3155ab0" ] ;
     cwl:inputs <file:///github/workspace/aoi>,
         <file:///github/workspace/band>,
         <file:///github/workspace/epsg>,
         <file:///github/workspace/item> ;
     cwl:outputs <file:///github/workspace/stac-catalog> ;
-    cwl:requirements [ a cwl:InlineJavascriptRequirement ],
-        [ a cwl:EnvVarRequirement ;
-            ns5:envDef "/app/envs/runner/bin" ],
-        [ a cwl:SchemaDefRequirement ;
+    cwl:requirements [ a cwl:SchemaDefRequirement ;
             ns1:types <file:///github/workspace/#BBox>,
                 <file:///github/workspace/#CRS>,
                 <file:///github/workspace/#SpectralBand>,
                 <file:///github/workspace/#VegetationIndex>,
                 <https://raw.githubusercontent.com/eoap/schemas/main/string_format.yaml#URI> ],
+        [ a cwl:InlineJavascriptRequirement ],
         [ a cwl:ResourceRequirement ;
             ns3:coresMax 1 ;
             ns3:coresMin 1 ;
             ns3:ramMax 2048 ;
-            ns3:ramMin 2048 ] .
+            ns3:ramMin 2048 ],
+        [ a cwl:EnvVarRequirement ;
+            ns5:envDef "/app/envs/runner/bin" ] .
 
 <file:///github/workspace/crs> sld:type xsd:string .
 
 <file:///github/workspace/epsg> rdfs:label "epsg" ;
     rdfs:comment "epsg." ;
-    cwl:inputBinding [ ns2:prefix "--epsg" ;
+    cwl:inputBinding [ ns4:prefix "--epsg" ;
             cwl:valueFrom "$(self === \"native\" ? self : \"EPSG:\" + self)" ] ;
     sld:type <file:///github/workspace/#CRS> .
 
 <file:///github/workspace/item> rdfs:label "item" ;
     rdfs:comment "item." ;
-    cwl:inputBinding [ ns2:prefix "--input-item" ] ;
+    cwl:inputBinding [ ns4:prefix "--input-item" ] ;
     sld:type cwl:Directory .
 
 <file:///github/workspace/stac-catalog> rdfs:label "stac-catalog" ;
@@ -88,19 +88,6 @@
 [] a s:SoftwareApplication ;
     s:applicationCategory "Earth Observation application package" ;
     s:author [ a s:Role ;
-            s:additionalType <https://credit.niso.org/contributor-roles/project-administration/> ;
-            s:author [ a s:Person ;
-                    s:affiliation [ a s:Organization ;
-                            s:email "info@meoga.com" ;
-                            s:identifier "https://ror.org/9999cx000" ;
-                            s:name "Make Earth Observation Great Again" ] ;
-                    s:email "lois.lane@meoga.com" ;
-                    s:familyName "Lane" ;
-                    s:givenName "Lois" ;
-                    s:identifier "https://orcid.org/0000-9999-0000-9999" ] ;
-            s:roleName "Project administration" ;
-            s:startDate "2025-01-01" ],
-        [ a s:Role ;
             s:additionalType <https://credit.niso.org/contributor-roles/supervision/> ;
             s:author [ a s:Person ;
                     s:affiliation [ a s:Organization ;
@@ -112,6 +99,19 @@
                     s:givenName "Clark" ;
                     s:identifier "https://orcid.org/9999-0000-9999-0000" ] ;
             s:roleName "Supervision" ;
+            s:startDate "2025-01-01" ],
+        [ a s:Role ;
+            s:additionalType <https://credit.niso.org/contributor-roles/project-administration/> ;
+            s:author [ a s:Person ;
+                    s:affiliation [ a s:Organization ;
+                            s:email "info@meoga.com" ;
+                            s:identifier "https://ror.org/9999cx000" ;
+                            s:name "Make Earth Observation Great Again" ] ;
+                    s:email "lois.lane@meoga.com" ;
+                    s:familyName "Lane" ;
+                    s:givenName "Lois" ;
+                    s:identifier "https://orcid.org/0000-9999-0000-9999" ] ;
+            s:roleName "Project administration" ;
             s:startDate "2025-01-01" ] ;
     s:codeRepository <https://github.com/eoap/application-package-patterns> ;
     s:contributor [ a s:Role ;

@@ -937,12 +937,12 @@ against `geolabs.earthcode.osc-workflow-record`.
 #### ttl
 ```ttl
 @prefix cwl: <https://w3id.org/cwl/cwl#> .
-@prefix ns1: <https://w3id.org/cwl/cwl#ResourceRequirement/> .
-@prefix ns2: <https://w3id.org/cwl/cwl#DockerRequirement/> .
-@prefix ns3: <https://w3id.org/cwl/cwl#SchemaDefRequirement/> .
-@prefix ns4: <https://w3id.org/cwl/cwl#CommandLineBinding/> .
+@prefix ns1: <https://w3id.org/cwl/cwl#CommandLineBinding/> .
+@prefix ns2: <https://w3id.org/cwl/cwl#SchemaDefRequirement/> .
+@prefix ns3: <https://w3id.org/cwl/cwl#ResourceRequirement/> .
+@prefix ns4: <https://w3id.org/cwl/cwl#CommandOutputBinding/> .
 @prefix ns5: <https://w3id.org/cwl/cwl#EnvVarRequirement/> .
-@prefix ns6: <https://w3id.org/cwl/cwl#CommandOutputBinding/> .
+@prefix ns6: <https://w3id.org/cwl/cwl#DockerRequirement/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix s: <https://schema.org/> .
@@ -951,7 +951,7 @@ against `geolabs.earthcode.osc-workflow-record`.
 
 <file:///github/workspace/band> rdfs:label "band" ;
     rdfs:comment "band." ;
-    sld:type [ cwl:inputBinding [ ns4:prefix "--band" ] ;
+    sld:type [ cwl:inputBinding [ ns1:prefix "--band" ] ;
             sld:type <file:///github/workspace/array> ] .
 
 <file:///github/workspace/bands> rdfs:label "bands used for the NDWI" ;
@@ -971,26 +971,26 @@ against `geolabs.earthcode.osc-workflow-record`.
     cwl:arguments ( "pattern-1" ) ;
     cwl:baseCommand ( "runner" ) ;
     cwl:hints [ a cwl:DockerRequirement ;
-            ns2:dockerPull "ghcr.io/eoap/application-package-patterns/runner@sha256:e9650bd0a6c5fc25ee5e52fcfa5cad8e77bb75582ce3a628ee43dfd5f3155ab0" ] ;
+            ns6:dockerPull "ghcr.io/eoap/application-package-patterns/runner@sha256:e9650bd0a6c5fc25ee5e52fcfa5cad8e77bb75582ce3a628ee43dfd5f3155ab0" ] ;
     cwl:inputs <file:///github/workspace/aoi>,
         <file:///github/workspace/band>,
         <file:///github/workspace/epsg>,
         <file:///github/workspace/item> ;
     cwl:outputs <file:///github/workspace/stac-catalog> ;
-    cwl:requirements [ a cwl:InlineJavascriptRequirement ],
-        [ a cwl:EnvVarRequirement ;
+    cwl:requirements [ a cwl:EnvVarRequirement ;
             ns5:envDef "/app/envs/runner/bin" ],
+        [ a cwl:InlineJavascriptRequirement ],
+        [ a cwl:ResourceRequirement ;
+            ns3:coresMax 1 ;
+            ns3:coresMin 1 ;
+            ns3:ramMax 2048 ;
+            ns3:ramMin 2048 ],
         [ a cwl:SchemaDefRequirement ;
-            ns3:types <file:///github/workspace/#BBox>,
+            ns2:types <file:///github/workspace/#BBox>,
                 <file:///github/workspace/#CRS>,
                 <file:///github/workspace/#SpectralBand>,
                 <file:///github/workspace/#VegetationIndex>,
-                <https://raw.githubusercontent.com/eoap/schemas/main/string_format.yaml#URI> ],
-        [ a cwl:ResourceRequirement ;
-            ns1:coresMax 1 ;
-            ns1:coresMin 1 ;
-            ns1:ramMax 2048 ;
-            ns1:ramMin 2048 ] .
+                <https://raw.githubusercontent.com/eoap/schemas/main/string_format.yaml#URI> ] .
 
 <file:///github/workspace/crs> sld:type xsd:string .
 
@@ -1004,7 +1004,7 @@ against `geolabs.earthcode.osc-workflow-record`.
     cwl:outputs <file:///github/workspace/water_bodies> ;
     cwl:requirements [ a cwl:InlineJavascriptRequirement ],
         [ a cwl:SchemaDefRequirement ;
-            ns3:types <file:///github/workspace/#BBox>,
+            ns2:types <file:///github/workspace/#BBox>,
                 <file:///github/workspace/#CRS>,
                 <file:///github/workspace/#SpectralBand>,
                 <file:///github/workspace/#VegetationIndex>,
@@ -1012,7 +1012,7 @@ against `geolabs.earthcode.osc-workflow-record`.
 
 <file:///github/workspace/stac-catalog> rdfs:label "stac-catalog" ;
     rdfs:comment "stac catalog." ;
-    cwl:outputBinding [ ns6:glob "." ] ;
+    cwl:outputBinding [ ns4:glob "." ] ;
     sld:type cwl:Directory .
 
 <file:///github/workspace/value> sld:type xsd:string .
@@ -1029,7 +1029,7 @@ against `geolabs.earthcode.osc-workflow-record`.
         "area of interest" ;
     rdfs:comment "aoi.",
         "area of interest as a bounding box" ;
-    cwl:inputBinding [ ns4:prefix "--aoi" ;
+    cwl:inputBinding [ ns1:prefix "--aoi" ;
             cwl:valueFrom "$(self.bbox.join(\",\"))" ] ;
     sld:default [ ] ;
     sld:type <file:///github/workspace/#BBox> .
@@ -1038,7 +1038,7 @@ against `geolabs.earthcode.osc-workflow-record`.
         "epsg" ;
     rdfs:comment "EPSG code",
         "epsg." ;
-    cwl:inputBinding [ ns4:prefix "--epsg" ;
+    cwl:inputBinding [ ns1:prefix "--epsg" ;
             cwl:valueFrom "$(self === \"native\" ? self : \"EPSG:\" + self)" ] ;
     sld:default "4326" ;
     sld:type <file:///github/workspace/#CRS> .
@@ -1047,7 +1047,7 @@ against `geolabs.earthcode.osc-workflow-record`.
         "item" ;
     rdfs:comment "Landsat-8/9 acquisition reference",
         "item." ;
-    cwl:inputBinding [ ns4:prefix "--input-item" ] ;
+    cwl:inputBinding [ ns1:prefix "--input-item" ] ;
     sld:type cwl:Directory .
 
 <https://raw.githubusercontent.com/eoap/schemas/main/string_format.yaml#URI> sld:fields <file:///github/workspace/value> ;
@@ -4263,14 +4263,14 @@ annotations standing for the osc-metadata-client CLI options:
 #### ttl
 ```ttl
 @prefix cwl: <https://w3id.org/cwl/cwl#> .
-@prefix ns1: <https://w3id.org/cwl/cwl#ResourceRequirement/> .
+@prefix ns1: <https://w3id.org/cwl/cwl#Dirent/> .
 @prefix ns2: <https://w3id.org/cwl/cwl#CommandOutputBinding/> .
-@prefix ns3: <https://w3id.org/cwl/cwl#EnvVarRequirement/> .
+@prefix ns3: <https://w3id.org/cwl/cwl#ResourceRequirement/> .
 @prefix ns4: <https://w3id.org/cwl/cwl#NetworkAccess/> .
-@prefix ns5: <https://w3id.org/cwl/cwl#CommandLineBinding/> .
-@prefix ns6: <https://w3id.org/cwl/cwl#DockerRequirement/> .
+@prefix ns5: <https://w3id.org/cwl/cwl#DockerRequirement/> .
+@prefix ns6: <https://w3id.org/cwl/cwl#CommandLineBinding/> .
 @prefix ns7: <https://w3id.org/cwl/cwl#InplaceUpdateRequirement/> .
-@prefix ns8: <https://w3id.org/cwl/cwl#Dirent/> .
+@prefix ns8: <https://w3id.org/cwl/cwl#EnvVarRequirement/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix s: <https://schema.org/> .
@@ -4314,25 +4314,25 @@ annotations standing for the osc-metadata-client CLI options:
     cwl:inputs <file:///github/workspace/medslik_result>,
         <file:///github/workspace/metadata> ;
     cwl:outputs <file:///github/workspace/stac_result> ;
-    cwl:requirements [ a cwl:InitialWorkDirRequirement ;
+    cwl:requirements [ a cwl:DockerRequirement ;
+            ns5:dockerPull "iliad-repository.inesctec.pt/2stac2:0.2.0" ],
+        [ a cwl:InplaceUpdateRequirement ;
+            ns7:inplaceUpdate true ],
+        [ a cwl:InitialWorkDirRequirement ;
             cwl:listing """${
   const content = JSON.parse(inputs.metadata.contents);
   const metadata = [{...JSON.parse(inputs.metadata.contents), filename: 'spill_properties.nc'}];
   return [{"class": "File", "basename": "multiple_metadata.json", "contents": JSON.stringify(metadata) }];
 }
 """ ],
-        [ a cwl:DockerRequirement ;
-            ns6:dockerPull "iliad-repository.inesctec.pt/2stac2:0.2.0" ],
-        [ a cwl:InplaceUpdateRequirement ;
-            ns7:inplaceUpdate true ],
-        [ a cwl:EnvVarRequirement ;
-            ns3:envDef "/opt/conda/envs/application/bin:/opt/conda/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" ],
-        [ a cwl:InlineJavascriptRequirement ],
         [ a cwl:ResourceRequirement ;
-            ns1:coresMax 1 ;
-            ns1:coresMin 1 ;
-            ns1:ramMax 1024 ;
-            ns1:ramMin 512 ] .
+            ns3:coresMax 1 ;
+            ns3:coresMin 1 ;
+            ns3:ramMax 1024 ;
+            ns3:ramMin 512 ],
+        [ a cwl:InlineJavascriptRequirement ],
+        [ a cwl:EnvVarRequirement ;
+            ns8:envDef "/opt/conda/envs/application/bin:/opt/conda/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" ] .
 
 <file:///github/workspace/datasearch_tool> a cwl:CommandLineTool ;
     s:author [ a s:Person ;
@@ -4364,19 +4364,19 @@ annotations standing for the osc-metadata-client CLI options:
             s:url <https://meeo.it/> ],
         [ a s:Organization ;
             s:address [ a s:PostalAddress ;
-                    s:addressCountry "GR" ] ;
-            s:name "FORTH" ;
-            s:url <https://www.forth.gr/> ],
-        [ a s:Organization ;
-            s:address [ a s:PostalAddress ;
                     s:addressCountry "PT" ] ;
             s:name "INESCTEC" ;
-            s:url <https://inesctec.pt> ] ;
+            s:url <https://inesctec.pt> ],
+        [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "GR" ] ;
+            s:name "FORTH" ;
+            s:url <https://www.forth.gr/> ] ;
     s:spatialCoverage [ a s:GeoShape ;
             s:box "-90 -180 90 180" ] ;
     s:temporalCoverage "2014-01-01T00:00:00Z/" ;
-    cwl:arguments ( [ ns5:prefix "--bbox" ;
-                cwl:valueFrom "$(inputs.bbox)" ] "--use-case-directory" [ cwl:valueFrom "$(inputs.use_case_directory)" ] "--start-date" [ cwl:valueFrom "$(inputs.start_date)" ] [ ns5:prefix "--time-interval" ;
+    cwl:arguments ( [ ns6:prefix "--bbox" ;
+                cwl:valueFrom "$(inputs.bbox)" ] "--use-case-directory" [ cwl:valueFrom "$(inputs.use_case_directory)" ] "--start-date" [ cwl:valueFrom "$(inputs.start_date)" ] [ ns6:prefix "--time-interval" ;
                 cwl:valueFrom "$(inputs.time_interval)" ] [ cwl:valueFrom """${ return inputs.end_date ? '--end-date ' + inputs.end_date : '' }
 """ ] [ cwl:valueFrom """${ return inputs.verbose ? '--verbose' : '' }
 """ ] [ cwl:valueFrom """${ return inputs.debug ? '--debug' : '' }
@@ -4393,16 +4393,16 @@ annotations standing for the osc-metadata-client CLI options:
         <file:///github/workspace/verbose> ;
     cwl:outputs <file:///github/workspace/results>,
         <file:///github/workspace/sentinel_list> ;
-    cwl:requirements [ a cwl:NetworkAccess ;
-            ns4:networkAccess true ],
+    cwl:requirements [ a cwl:ResourceRequirement ;
+            ns3:coresMax 1 ;
+            ns3:coresMin 1 ;
+            ns3:ramMax 1024 ;
+            ns3:ramMin 512 ],
         [ a cwl:InlineJavascriptRequirement ],
         [ a cwl:DockerRequirement ;
-            ns6:dockerPull "iliad-repository.inesctec.pt/meeo-oilspill001:1.0.0" ],
-        [ a cwl:ResourceRequirement ;
-            ns1:coresMax 1 ;
-            ns1:coresMin 1 ;
-            ns1:ramMax 1024 ;
-            ns1:ramMin 512 ] .
+            ns5:dockerPull "iliad-repository.inesctec.pt/meeo-oilspill001:1.0.0" ],
+        [ a cwl:NetworkAccess ;
+            ns4:networkAccess true ] .
 
 <file:///github/workspace/delete> rdfs:comment "Enable deletion of generated auxiliary files" ;
     s:description "Enable deletion of generated auxiliary files" ;
@@ -4460,18 +4460,18 @@ annotations standing for the osc-metadata-client CLI options:
         <file:///github/workspace/use_high_res>,
         <file:///github/workspace/username> ;
     cwl:outputs <file:///github/workspace/results> ;
-    cwl:requirements [ a cwl:ResourceRequirement ;
-            ns1:coresMax 2 ;
-            ns1:coresMin 1 ;
-            ns1:ramMax 4096 ;
-            ns1:ramMin 2048 ],
+    cwl:requirements [ a cwl:InlineJavascriptRequirement ],
         [ a cwl:DockerRequirement ;
-            ns6:dockerPull "iliad-repository.inesctec.pt/forth-medslik-1.0" ],
+            ns5:dockerPull "iliad-repository.inesctec.pt/forth-medslik-1.0" ],
+        [ a cwl:EnvVarRequirement ;
+            ns8:envDef "/opt/miniconda3/envs/application/bin:/opt/conda/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" ],
         [ a cwl:NetworkAccess ;
             ns4:networkAccess true ],
-        [ a cwl:InlineJavascriptRequirement ],
-        [ a cwl:EnvVarRequirement ;
-            ns3:envDef "/opt/miniconda3/envs/application/bin:/opt/conda/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" ] .
+        [ a cwl:ResourceRequirement ;
+            ns3:coresMax 2 ;
+            ns3:coresMin 1 ;
+            ns3:ramMax 4096 ;
+            ns3:ramMin 2048 ] .
 
 <file:///github/workspace/netcdf_metadata_medslik> a cwl:CommandLineTool ;
     s:author [ a s:Person ;
@@ -4516,7 +4516,12 @@ annotations standing for the osc-metadata-client CLI options:
     cwl:baseCommand ( "python" ) ;
     cwl:inputs <file:///github/workspace/medslik_result> ;
     cwl:outputs <file:///github/workspace/metadata> ;
-    cwl:requirements [ a cwl:InitialWorkDirRequirement ;
+    cwl:requirements [ a cwl:ResourceRequirement ;
+            ns3:coresMax 1 ;
+            ns3:coresMin 1 ;
+            ns3:ramMax 1024 ;
+            ns3:ramMin 512 ],
+        [ a cwl:InitialWorkDirRequirement ;
             cwl:listing """${
   return [{
     "class": "File",
@@ -4527,23 +4532,18 @@ annotations standing for the osc-metadata-client CLI options:
     })}];
 }
 """ ],
-        [ a cwl:InlineJavascriptRequirement ],
         [ a cwl:MultipleInputFeatureRequirement ],
         [ a cwl:DockerRequirement ;
-            ns6:dockerPull "iliad-repository.inesctec.pt/netcdf-metadata:0.1.0" ],
-        [ a cwl:ResourceRequirement ;
-            ns1:coresMax 1 ;
-            ns1:coresMin 1 ;
-            ns1:ramMax 1024 ;
-            ns1:ramMin 512 ] .
+            ns5:dockerPull "iliad-repository.inesctec.pt/netcdf-metadata:0.1.0" ],
+        [ a cwl:InlineJavascriptRequirement ] .
 
 <file:///github/workspace/object_detection_tool> a cwl:CommandLineTool ;
     s:author [ a s:Person ;
-            s:email "fazzini@meeo.it" ;
-            s:name "Noemi Fazzini" ],
-        [ a s:Person ;
             s:email "outmani@meeo.it" ;
-            s:name "Sabrina Outmani" ] ;
+            s:name "Sabrina Outmani" ],
+        [ a s:Person ;
+            s:email "fazzini@meeo.it" ;
+            s:name "Noemi Fazzini" ] ;
     s:citation "" ;
     s:dateCreated "2024-12-01" ;
     s:description "Deep learning model designed for detecting oil spill signals globally from pre-processedSAR images from Sentinel-1." ;
@@ -4579,11 +4579,11 @@ annotations standing for the osc-metadata-client CLI options:
     s:spatialCoverage [ a s:GeoShape ;
             s:box "-90 -180 90 180" ] ;
     s:temporalCoverage "2014-01-01T00:00:00Z/" ;
-    cwl:arguments ( "--use-case-directory" [ cwl:valueFrom "$(inputs.use_case_directory.path)" ] "--db-list" [ cwl:valueFrom "$(inputs.db_list.path)" ] [ ns5:shellQuote false ;
+    cwl:arguments ( "--use-case-directory" [ cwl:valueFrom "$(inputs.use_case_directory.path)" ] "--db-list" [ cwl:valueFrom "$(inputs.db_list.path)" ] [ ns6:shellQuote false ;
                 cwl:valueFrom """${ return inputs.range ? '--range' : ''; }
-""" ] [ ns5:shellQuote false ;
+""" ] [ ns6:shellQuote false ;
                 cwl:valueFrom """${ return inputs.verbose ? '--verbose' : ''; }
-""" ] [ ns5:shellQuote false ;
+""" ] [ ns6:shellQuote false ;
                 cwl:valueFrom """${ return inputs.debug ? '--debug' : ''; }
 """ ] ) ;
     cwl:baseCommand ( "/srv/miniconda3/envs/oilspill003/bin/python" "-m" "oilspill003.main" ) ;
@@ -4595,18 +4595,18 @@ annotations standing for the osc-metadata-client CLI options:
     cwl:outputs <file:///github/workspace/csv_output_path>,
         <file:///github/workspace/png_output_path>,
         <file:///github/workspace/results> ;
-    cwl:requirements [ a cwl:NetworkAccess ;
-            ns4:networkAccess true ],
-        [ a cwl:InitialWorkDirRequirement ;
-            cwl:listing [ ns8:writable true ] ],
-        [ a cwl:DockerRequirement ;
-            ns6:dockerPull "iliad-repository.inesctec.pt/meeo-oilspill003:2.0.0" ],
+    cwl:requirements [ a cwl:DockerRequirement ;
+            ns5:dockerPull "iliad-repository.inesctec.pt/meeo-oilspill003:2.0.0" ],
         [ a cwl:InlineJavascriptRequirement ],
+        [ a cwl:InitialWorkDirRequirement ;
+            cwl:listing [ ns1:writable true ] ],
+        [ a cwl:NetworkAccess ;
+            ns4:networkAccess true ],
         [ a cwl:ResourceRequirement ;
-            ns1:coresMax 4 ;
-            ns1:coresMin 1 ;
-            ns1:ramMax 8192 ;
-            ns1:ramMin 4096 ] .
+            ns3:coresMax 4 ;
+            ns3:coresMin 1 ;
+            ns3:ramMax 8192 ;
+            ns3:ramMin 4096 ] .
 
 <file:///github/workspace/oilspill_pipeline_medslik_157> a cwl:Workflow ;
     rdfs:label "Oil Spill Detection and Analysis Pipeline 1-2-3-5" ;
@@ -4671,9 +4671,9 @@ annotations standing for the osc-metadata-client CLI options:
     s:softwareVersion "1.0.0" ;
     s:sourceOrganization [ a s:Organization ;
             s:address [ a s:PostalAddress ;
-                    s:addressCountry "IT" ] ;
-            s:name "MEEO SRL" ;
-            s:url <https://meeo.it/> ],
+                    s:addressCountry "PT" ] ;
+            s:name "INESCTEC" ;
+            s:url <https://inesctec.pt> ],
         [ a s:Organization ;
             s:address [ a s:PostalAddress ;
                     s:addressCountry "GR" ] ;
@@ -4681,15 +4681,15 @@ annotations standing for the osc-metadata-client CLI options:
             s:url <https://www.forth.gr/> ],
         [ a s:Organization ;
             s:address [ a s:PostalAddress ;
-                    s:addressCountry "PT" ] ;
-            s:name "INESCTEC" ;
-            s:url <https://inesctec.pt> ] ;
+                    s:addressCountry "IT" ] ;
+            s:name "MEEO SRL" ;
+            s:url <https://meeo.it/> ] ;
     s:spatialCoverage [ a s:GeoShape ;
             s:box "-90 -180 90 180" ] ;
     s:temporalCoverage "2014-01-01T00:00:00Z/" ;
-    cwl:arguments ( "--use-case-directory" [ cwl:valueFrom "$(inputs.use_case_directory.path)" ] "--sentinel-list" [ cwl:valueFrom "$(inputs.sentinel_list.path)" ] [ ns5:shellQuote false ;
+    cwl:arguments ( "--use-case-directory" [ cwl:valueFrom "$(inputs.use_case_directory.path)" ] "--sentinel-list" [ cwl:valueFrom "$(inputs.sentinel_list.path)" ] [ ns6:shellQuote false ;
                 cwl:valueFrom """${ return inputs.verbose ? '--verbose' : ''; }
-""" ] [ ns5:shellQuote false ;
+""" ] [ ns6:shellQuote false ;
                 cwl:valueFrom """${ return inputs.debug ? '--debug' : ''; }
 """ ] ) ;
     cwl:baseCommand ( "/srv/miniconda3/envs/oilspill002/bin/python" "-m" "oilspill002.main" ) ;
@@ -4699,18 +4699,18 @@ annotations standing for the osc-metadata-client CLI options:
         <file:///github/workspace/verbose> ;
     cwl:outputs <file:///github/workspace/db_list>,
         <file:///github/workspace/results> ;
-    cwl:requirements [ a cwl:NetworkAccess ;
-            ns4:networkAccess true ],
+    cwl:requirements [ a cwl:InitialWorkDirRequirement ;
+            cwl:listing [ ns1:writable true ] ],
         [ a cwl:DockerRequirement ;
-            ns6:dockerPull "iliad-repository.inesctec.pt/meeo-oilspill002:1.0.0" ],
-        [ a cwl:InitialWorkDirRequirement ;
-            cwl:listing [ ns8:writable true ] ],
+            ns5:dockerPull "iliad-repository.inesctec.pt/meeo-oilspill002:1.0.0" ],
+        [ a cwl:InlineJavascriptRequirement ],
         [ a cwl:ResourceRequirement ;
-            ns1:coresMax 2 ;
-            ns1:coresMin 1 ;
-            ns1:ramMax 4096 ;
-            ns1:ramMin 2048 ],
-        [ a cwl:InlineJavascriptRequirement ] .
+            ns3:coresMax 2 ;
+            ns3:coresMin 1 ;
+            ns3:ramMax 4096 ;
+            ns3:ramMin 2048 ],
+        [ a cwl:NetworkAccess ;
+            ns4:networkAccess true ] .
 
 <file:///github/workspace/range> rdfs:comment "optional range 0-100 for image contrast enhancement" ;
     s:description "optional range 0-100 for image contrast enhancement" ;
@@ -4719,11 +4719,11 @@ annotations standing for the osc-metadata-client CLI options:
 
 <file:///github/workspace/segmentation_tool> a cwl:CommandLineTool ;
     s:author [ a s:Person ;
-            s:email "outmani@meeo.it" ;
-            s:name "Sabrina Outmani" ],
-        [ a s:Person ;
             s:email "fazzini@meeo.it" ;
-            s:name "Noemi Fazzini" ] ;
+            s:name "Noemi Fazzini" ],
+        [ a s:Person ;
+            s:email "outmani@meeo.it" ;
+            s:name "Sabrina Outmani" ] ;
     s:citation "" ;
     s:dateCreated "2024-12-01" ;
     s:description "Deep learning model for detection and segmentation oil spills in Sentinel-1 SAR images." ;
@@ -4743,9 +4743,9 @@ annotations standing for the osc-metadata-client CLI options:
     s:softwareVersion "1.0.0" ;
     s:sourceOrganization [ a s:Organization ;
             s:address [ a s:PostalAddress ;
-                    s:addressCountry "PT" ] ;
-            s:name "INESCTEC" ;
-            s:url <https://inesctec.pt> ],
+                    s:addressCountry "GR" ] ;
+            s:name "FORTH" ;
+            s:url <https://www.forth.gr/> ],
         [ a s:Organization ;
             s:address [ a s:PostalAddress ;
                     s:addressCountry "IT" ] ;
@@ -4753,17 +4753,17 @@ annotations standing for the osc-metadata-client CLI options:
             s:url <https://meeo.it/> ],
         [ a s:Organization ;
             s:address [ a s:PostalAddress ;
-                    s:addressCountry "GR" ] ;
-            s:name "FORTH" ;
-            s:url <https://www.forth.gr/> ] ;
+                    s:addressCountry "PT" ] ;
+            s:name "INESCTEC" ;
+            s:url <https://inesctec.pt> ] ;
     s:spatialCoverage [ a s:GeoShape ;
             s:box "-90 -180 90 180" ] ;
     s:temporalCoverage "2014-01-01T00:00:00Z/" ;
-    cwl:arguments ( "--use-case-directory" [ cwl:valueFrom "$(inputs.use_case_directory.path)" ] "--sentinel-list" [ cwl:valueFrom "$(inputs.sentinel_list.path)" ] "--png-output-path" [ cwl:valueFrom "$(inputs.png_output_path.path)" ] "--csv-output-path" [ cwl:valueFrom "$(inputs.csv_output_path.path)" ] [ ns5:shellQuote false ;
+    cwl:arguments ( "--use-case-directory" [ cwl:valueFrom "$(inputs.use_case_directory.path)" ] "--sentinel-list" [ cwl:valueFrom "$(inputs.sentinel_list.path)" ] "--png-output-path" [ cwl:valueFrom "$(inputs.png_output_path.path)" ] "--csv-output-path" [ cwl:valueFrom "$(inputs.csv_output_path.path)" ] [ ns6:shellQuote false ;
                 cwl:valueFrom """${ return inputs.delete ? '--delete' : ''; }
-""" ] [ ns5:shellQuote false ;
+""" ] [ ns6:shellQuote false ;
                 cwl:valueFrom """${ return inputs.verbose ? '--verbose' : ''; }
-""" ] [ ns5:shellQuote false ;
+""" ] [ ns6:shellQuote false ;
                 cwl:valueFrom """${ return inputs.debug ? '--debug' : ''; }
 """ ] ) ;
     cwl:baseCommand ( "/srv/miniconda3/envs/oilspill005/bin/python" "-m" "oilspill005.main" ) ;
@@ -4776,14 +4776,14 @@ annotations standing for the osc-metadata-client CLI options:
         <file:///github/workspace/verbose> ;
     cwl:outputs <file:///github/workspace/results> ;
     cwl:requirements [ a cwl:DockerRequirement ;
-            ns6:dockerPull "iliad-repository.inesctec.pt/meeo-oilspill005:2.0.0" ],
-        [ a cwl:InitialWorkDirRequirement ;
-            cwl:listing [ ns8:writable true ] ],
+            ns5:dockerPull "iliad-repository.inesctec.pt/meeo-oilspill005:2.0.0" ],
         [ a cwl:ResourceRequirement ;
-            ns1:coresMax 4 ;
-            ns1:coresMin 1 ;
-            ns1:ramMax 8192 ;
-            ns1:ramMin 2048 ],
+            ns3:coresMax 4 ;
+            ns3:coresMin 1 ;
+            ns3:ramMax 8192 ;
+            ns3:ramMin 2048 ],
+        [ a cwl:InitialWorkDirRequirement ;
+            cwl:listing [ ns1:writable true ] ],
         [ a cwl:InlineJavascriptRequirement ],
         [ a cwl:NetworkAccess ;
             ns4:networkAccess true ] .
@@ -4966,10 +4966,10 @@ annotations standing for the osc-metadata-client CLI options:
     sld:type <file:///github/workspace/boolean> .
 
 <file:///github/workspace/results> rdfs:comment "NetCDF output file with the Medslik simulation results" ;
-    cwl:inputBinding [ ns5:position 1 ] ;
-    cwl:outputBinding [ ns2:glob "$(runtime.outdir)/OUT/" ],
-        [ ns2:glob "$(inputs.use_case_directory.path)" ],
+    cwl:inputBinding [ ns6:position 1 ] ;
+    cwl:outputBinding [ ns2:glob "$(inputs.use_case_directory.path)" ],
         [ ns2:glob "$(inputs.use_case_directory)" ],
+        [ ns2:glob "$(runtime.outdir)/OUT/" ],
         [ ns2:glob "$(inputs.use_case_directory.path)" ],
         [ ns2:glob "$(inputs.use_case_directory.path)" ] ;
     sld:type cwl:Directory .
@@ -5042,14 +5042,14 @@ annotations standing for the osc-metadata-client CLI options:
     s:softwareVersion "1.0.0" ;
     s:sourceOrganization [ a s:Organization ;
             s:address [ a s:PostalAddress ;
-                    s:addressCountry "PT" ] ;
-            s:name "INESCTEC" ;
-            s:url <https://inesctec.pt> ],
-        [ a s:Organization ;
-            s:address [ a s:PostalAddress ;
                     s:addressCountry "IT" ] ;
             s:name "MEEO SRL" ;
             s:url <https://meeo.it/> ],
+        [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "PT" ] ;
+            s:name "INESCTEC" ;
+            s:url <https://inesctec.pt> ],
         [ a s:Organization ;
             s:address [ a s:PostalAddress ;
                     s:addressCountry "GR" ] ;
@@ -5724,6 +5724,11 @@ You can find the full JSON-LD context here:
 * [Transpiler Mate - CWL metadata conventions](https://terradue.github.io/transpiler-mate/explanation/cwl-metadata-conventions/)
 * [Transpiler Mate - OGC API Records crosswalk](https://terradue.github.io/transpiler-mate/reference/crosswalks/ogc-record/)
 * [osc-client (Terradue)](https://github.com/Terradue/osc-client)
+* [osc-metadata-client (Terradue) - CWL to OSC workflow/experiment/product records](https://terradue.github.io/osc-metadata-client/)
+* [osc-metadata-client source code](https://github.com/Terradue/osc-metadata-client)
+* [cwl2ogcrecords (Transpiler-Mate) - CWL to OGC API - Records plugin](https://transpiler-mate.github.io/cwl2ogcrecords/)
+* [cwl2ogcrecords source code](https://github.com/Transpiler-Mate/cwl2ogcrecords)
+* [eoap-validator - EO Application Package validator (used by the build-time validator plugin)](https://github.com/eoap/eoap-validator)
 * [EOAP application package patterns (pattern-1)](https://eoap.github.io/application-package-patterns/pattern-1)
 
 # For developers

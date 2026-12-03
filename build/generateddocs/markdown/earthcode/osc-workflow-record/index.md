@@ -361,8 +361,8 @@ Output of the `cwl-to-osc-workflow` jq transform of `geolabs.earthcode.cwl-app-p
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix ns1: <osc:> .
-@prefix ns2: <http://www.iana.org/assignments/> .
+@prefix ns1: <http://www.iana.org/assignments/> .
+@prefix ns2: <osc:> .
 @prefix ns3: <vcs:> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -384,47 +384,47 @@ Implementation: delineate water bodies using NDWI and Otsu automatic threshold t
 """ ;
     dct:modified "2025-01-01T00:00:00Z" ;
     dct:title "Pattern 1 - Water bodies detection based on NDWI and the otsu threshold" ;
-    rdfs:seeAlso [ rdfs:label "Pattern 1 - Water bodies detection based on NDWI and the otsu threshold" ;
+    rdfs:seeAlso [ rdfs:label "cwltool" ;
+            dct:format "text/html" ;
+            dct:language "en-US" ;
+            ns1:relation <http://www.iana.org/assignments/relation/application-platform> ;
+            oa:hasTarget <https://cwltool.readthedocs.io/en/latest/> ],
+        [ rdfs:label "Open Science Catalog" ;
+            dct:format "application/json" ;
+            dct:language "en-US" ;
+            ns1:relation <http://www.iana.org/assignments/relation/root> ;
+            oa:hasTarget <file:///catalog.json> ],
+        [ rdfs:label "Workflows" ;
+            dct:format "application/json" ;
+            dct:language "en-US" ;
+            ns1:relation <http://www.iana.org/assignments/relation/parent> ;
+            oa:hasTarget <file:///github/catalog.json> ],
+        [ rdfs:label "Git source repository" ;
+            ns1:relation <http://www.iana.org/assignments/relation/vcs> ;
+            oa:hasTarget <https://github.com/eoap/application-package-patterns> ;
+            ns3:type "git" ],
+        [ rdfs:label "Theme: Land" ;
+            dct:format "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/related> ;
+            oa:hasTarget <file:///themes/land/catalog.json> ],
+        [ rdfs:label "Project: EarthCODE Tutorial Workshops" ;
+            dct:format "application/json" ;
+            dct:language "en-US" ;
+            ns1:relation <http://www.iana.org/assignments/relation/related> ;
+            oa:hasTarget <file:///projects/earthcode-tutorial-examples/collection.json> ],
+        [ rdfs:label "Pattern 1 - Water bodies detection based on NDWI and the otsu threshold" ;
             dct:created "2025-01-01T00:00:00Z" ;
             dct:format "application/cwl" ;
             dct:language "en-US" ;
             dct:modified "2025-01-01T00:00:00Z" ;
-            ns2:relation <http://www.iana.org/assignments/relation/application> ;
+            ns1:relation <http://www.iana.org/assignments/relation/application> ;
             oa:hasTarget <https://raw.githubusercontent.com/eoap/application-package-patterns/main/cwl-workflow/pattern-1.cwl> ],
-        [ rdfs:label "Git source repository" ;
-            ns2:relation <http://www.iana.org/assignments/relation/vcs> ;
-            oa:hasTarget <https://github.com/eoap/application-package-patterns> ;
-            ns3:type "git" ],
-        [ rdfs:label "Workflows" ;
-            dct:format "application/json" ;
-            dct:language "en-US" ;
-            ns2:relation <http://www.iana.org/assignments/relation/parent> ;
-            oa:hasTarget <file:///github/catalog.json> ],
         [ rdfs:label "User Manual" ;
             dct:created "2025-01-01T00:00:00Z" ;
             dct:language "en" ;
             dct:modified "2025-01-01T00:00:00Z" ;
-            ns2:relation <http://www.iana.org/assignments/relation/via> ;
-            oa:hasTarget <https://eoap.github.io/application-package-patterns/pattern-1/> ],
-        [ rdfs:label "Open Science Catalog" ;
-            dct:format "application/json" ;
-            dct:language "en-US" ;
-            ns2:relation <http://www.iana.org/assignments/relation/root> ;
-            oa:hasTarget <file:///catalog.json> ],
-        [ rdfs:label "cwltool" ;
-            dct:format "text/html" ;
-            dct:language "en-US" ;
-            ns2:relation <http://www.iana.org/assignments/relation/application-platform> ;
-            oa:hasTarget <https://cwltool.readthedocs.io/en/latest/> ],
-        [ rdfs:label "Project: EarthCODE Tutorial Workshops" ;
-            dct:format "application/json" ;
-            dct:language "en-US" ;
-            ns2:relation <http://www.iana.org/assignments/relation/related> ;
-            oa:hasTarget <file:///projects/earthcode-tutorial-examples/collection.json> ],
-        [ rdfs:label "Theme: Land" ;
-            dct:format "application/json" ;
-            ns2:relation <http://www.iana.org/assignments/relation/related> ;
-            oa:hasTarget <file:///themes/land/catalog.json> ] ;
+            ns1:relation <http://www.iana.org/assignments/relation/via> ;
+            oa:hasTarget <https://eoap.github.io/application-package-patterns/pattern-1/> ] ;
     dcat:contactPoint [ ],
         [ ] ;
     dcat:keyword "CWL",
@@ -440,9 +440,9 @@ Implementation: delineate water bodies using NDWI and Otsu automatic threshold t
     rec:resourceLanguages [ ] ;
     rec:themes [ thns:concepts [ thns:id "land" ] ;
             thns:scheme "https://github.com/stac-extensions/osc#theme" ] ;
-    ns1:project "earthcode-tutorial-examples" ;
-    ns1:status "completed" ;
-    ns1:type "workflow" .
+    ns2:project "earthcode-tutorial-examples" ;
+    ns2:status "completed" ;
+    ns2:type "workflow" .
 
 
 ```
@@ -672,11 +672,11 @@ Jupyter flavour (`application` link of type `application/x-ipynb+json`) next to 
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix ns1: <http://www.iana.org/assignments/> .
-@prefix ns2: <sci:> .
-@prefix ns3: <application:> .
-@prefix ns4: <osc:> .
+@prefix ns2: <application:> .
+@prefix ns3: <file:> .
+@prefix ns4: <sci:> .
 @prefix ns5: <vcs:> .
-@prefix ns6: <file:> .
+@prefix ns6: <osc:> .
 @prefix ns7: <jupyter:> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -686,9 +686,9 @@ Jupyter flavour (`application` link of type `application/x-ipynb+json`) next to 
 
 <file:///github/workspace/delta-nbr-workflow-example> a <file:///github/workspace/workflow>,
         geojson:Feature ;
-    ns3:container true ;
-    ns3:language "Python" ;
-    ns3:type "jupyter-notebook" ;
+    ns2:container true ;
+    ns2:language "Python" ;
+    ns2:type "jupyter-notebook" ;
     dct:conformsTo <http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core>,
         <https://raw.githubusercontent.com/EOEPCA/metadata-profile/refs/heads/1.0/schemas/application-type-jupyter-notebook>,
         <https://stac-extensions.github.io/application/v0.1.0/schema.json>,
@@ -697,45 +697,45 @@ Jupyter flavour (`application` link of type `application/x-ipynb+json`) next to 
     dct:description "This workflow demonstrates a simple example of how to fetch Sentinel-2 satellite data and generate burn severity maps (description shortened)." ;
     dct:modified "2025-05-05T10:50:07.411224+00:00" ;
     dct:title "Workshop Training Wildfires Workflow" ;
-    rdfs:seeAlso [ rdfs:label "Pangeo" ;
-            ns3:platform_supports "jupyter-notebook" ;
-            ns3:preferred_app "JupyterLab" ;
-            dct:format "text/html" ;
-            ns1:relation <http://www.iana.org/assignments/relation/application-platform> ;
-            oa:hasTarget <https://pangeo.io> ],
+    rdfs:seeAlso [ rdfs:label "Open Science Catalogue" ;
+            dct:format "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/root> ;
+            oa:hasTarget <file:///catalog.json> ],
+        [ rdfs:label "Project: EarthCODE Tutorial Workshops" ;
+            dct:format "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/related> ;
+            oa:hasTarget <file:///projects/earthcode-tutorial-examples/collection.json> ],
         [ dct:format "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/self> ;
             oa:hasTarget <https://esa-earthcode.github.io/open-science-catalog-metadata/workflows/burned-area-workflow/record.json> ],
+        [ rdfs:label "Workflows" ;
+            dct:format "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/parent> ;
+            oa:hasTarget <file:///github/catalog.json> ],
+        [ rdfs:label "Pangeo" ;
+            ns2:platform_supports "jupyter-notebook" ;
+            ns2:preferred_app "JupyterLab" ;
+            dct:format "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/application-platform> ;
+            oa:hasTarget <https://pangeo.io> ],
         [ rdfs:label "Git source repository" ;
             ns1:relation <http://www.iana.org/assignments/relation/vcs> ;
             oa:hasTarget <https://github.com/ESA-EarthCODE/bids2025-tutorial> ;
             ns5:branch "main" ;
             ns5:type "git" ],
-        [ rdfs:label "Project: EarthCODE Tutorial Workshops" ;
-            dct:format "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/related> ;
-            oa:hasTarget <file:///projects/earthcode-tutorial-examples/collection.json> ],
-        [ rdfs:label "Open Science Catalogue" ;
-            dct:format "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/root> ;
-            oa:hasTarget <file:///catalog.json> ],
-        [ rdfs:label "Jupyter Notebook: Workshop Training Wildfires Workflow" ;
-            ns3:container true ;
-            ns3:language "Python" ;
-            ns3:type "jupyter-notebook" ;
-            ns6:local_path "pangeo_on_EarthCODE.ipynb" ;
-            dct:format "application/x-ipynb+json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/application> ;
-            oa:hasTarget <https://github.com/ESA-EarthCODE/bids2025-tutorial/blob/main/burnt-area-example/pangeo_on_EarthCODE.ipynb> ;
-            ns7:kernel [ ] ],
-        [ rdfs:label "Workflows" ;
-            dct:format "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/parent> ;
-            oa:hasTarget <file:///github/catalog.json> ],
         [ rdfs:label "Theme: Land" ;
             dct:format "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/related> ;
-            oa:hasTarget <file:///themes/land/catalog.json> ] ;
+            oa:hasTarget <file:///themes/land/catalog.json> ],
+        [ rdfs:label "Jupyter Notebook: Workshop Training Wildfires Workflow" ;
+            ns2:container true ;
+            ns2:language "Python" ;
+            ns2:type "jupyter-notebook" ;
+            ns3:local_path "pangeo_on_EarthCODE.ipynb" ;
+            dct:format "application/x-ipynb+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/application> ;
+            oa:hasTarget <https://github.com/ESA-EarthCODE/bids2025-tutorial/blob/main/burnt-area-example/pangeo_on_EarthCODE.ipynb> ;
+            ns7:kernel [ ] ] ;
     dcat:contactPoint [ rdfs:seeAlso [ dct:format "text/html" ;
                     ns1:relation <http://www.iana.org/assignments/relation/about> ;
                     oa:hasTarget <https://www.lampata.eu/> ] ] ;
@@ -746,9 +746,9 @@ Jupyter flavour (`application` link of type `application/x-ipynb+json`) next to 
     dcat:license "proprietary" ;
     rec:themes [ thns:concepts [ thns:id "land" ] ;
             thns:scheme "https://github.com/stac-extensions/osc#theme" ] ;
-    ns4:project "earthcode-tutorial-examples" ;
-    ns2:doi "10.83395/vs35-nr81" ;
-    ns2:publications [ ] .
+    ns6:project "earthcode-tutorial-examples" ;
+    ns4:doi "10.83395/vs35-nr81" ;
+    ns4:publications [ ] .
 
 
 ```
@@ -1101,49 +1101,49 @@ options, `"identifier": "None"` on contacts without an identifier, and `dir: ltr
     dct:description "Sentinel-1 Oil Spill Object Detection Pipeline using Deep Learning tecniques" ;
     dct:modified "2026-12-03T09:42:08.860992Z" ;
     dct:title "Sentinel-1 Oil Spill Object Detection Pipeline 1-2-3-5" ;
-    rdfs:seeAlso [ rdfs:label "Project: EH26 Application Package to OSC" ;
-            dct:format "application/json" ;
-            dct:language "en-US" ;
-            ns1:relation <http://www.iana.org/assignments/relation/related> ;
-            oa:hasTarget <file:///projects/eh26-proj-apkg-osc/collection.json> ],
-        [ rdfs:label "OGC API Processes - Process: oilspill_pipeline_medslik_157" ;
-            dct:format "application/json" ;
-            dct:language "en-US" ;
-            ns1:relation <http://www.iana.org/assignments/relation/via> ;
-            oa:hasTarget <https://earthcode.hackfest2026.geolabs.fr/ogc-api/processes/oilspill_pipeline_medslik_157> ],
-        [ rdfs:label "GEP Geobrowser - Process: oilspill_pipeline_medslik_157" ;
+    rdfs:seeAlso [ rdfs:label "cwltool" ;
             dct:format "text/html" ;
             dct:language "en-US" ;
-            ns1:relation <http://www.iana.org/assignments/relation/alternate> ;
-            oa:hasTarget <https://earthcode.hackfest2026.geolabs.fr/geobrowser/processes/oilspill_pipeline_medslik_157> ],
+            ns1:relation <http://www.iana.org/assignments/relation/application-platform> ;
+            oa:hasTarget <https://cwltool.readthedocs.io/en/latest/> ],
         [ rdfs:label "Help" ;
             dct:created "2024-12-01T00:00:00Z" ;
             dct:language "en" ;
             dct:modified "2026-12-03T09:42:08.860974Z" ;
             ns1:relation <http://www.iana.org/assignments/relation/via> ;
             oa:hasTarget <https://inesctec.pt/> ],
+        [ rdfs:label "GEP Geobrowser - Process: oilspill_pipeline_medslik_157" ;
+            dct:format "text/html" ;
+            dct:language "en-US" ;
+            ns1:relation <http://www.iana.org/assignments/relation/alternate> ;
+            oa:hasTarget <https://earthcode.hackfest2026.geolabs.fr/geobrowser/processes/oilspill_pipeline_medslik_157> ],
         [ rdfs:label "Open Science Catalog" ;
             dct:format "application/json" ;
             dct:language "en-US" ;
             ns1:relation <http://www.iana.org/assignments/relation/root> ;
             oa:hasTarget <file:///catalog.json> ],
-        [ rdfs:label "cwltool" ;
-            dct:format "text/html" ;
-            dct:language "en-US" ;
-            ns1:relation <http://www.iana.org/assignments/relation/application-platform> ;
-            oa:hasTarget <https://cwltool.readthedocs.io/en/latest/> ],
-        [ rdfs:label "Workflows" ;
-            dct:format "application/json" ;
-            dct:language "en-US" ;
-            ns1:relation <http://www.iana.org/assignments/relation/parent> ;
-            oa:hasTarget <file:///github/catalog.json> ],
         [ rdfs:label "Sentinel-1 Oil Spill Object Detection Pipeline 1-2-3-5" ;
             dct:created "2024-12-01T00:00:00Z" ;
             dct:format "application/cwl" ;
             dct:language "en-US" ;
             dct:modified "2024-12-01T00:00:00Z" ;
             ns1:relation <http://www.iana.org/assignments/relation/application> ;
-            oa:hasTarget <https://raw.githubusercontent.com/GeoLabs/bblocks-cwl-osc/master/_sources/cwl-app-package/examples/medslik-157.json> ] ;
+            oa:hasTarget <https://raw.githubusercontent.com/GeoLabs/bblocks-cwl-osc/master/_sources/cwl-app-package/examples/medslik-157.json> ],
+        [ rdfs:label "Workflows" ;
+            dct:format "application/json" ;
+            dct:language "en-US" ;
+            ns1:relation <http://www.iana.org/assignments/relation/parent> ;
+            oa:hasTarget <file:///github/catalog.json> ],
+        [ rdfs:label "OGC API Processes - Process: oilspill_pipeline_medslik_157" ;
+            dct:format "application/json" ;
+            dct:language "en-US" ;
+            ns1:relation <http://www.iana.org/assignments/relation/via> ;
+            oa:hasTarget <https://earthcode.hackfest2026.geolabs.fr/ogc-api/processes/oilspill_pipeline_medslik_157> ],
+        [ rdfs:label "Project: EH26 Application Package to OSC" ;
+            dct:format "application/json" ;
+            dct:language "en-US" ;
+            ns1:relation <http://www.iana.org/assignments/relation/related> ;
+            oa:hasTarget <file:///projects/eh26-proj-apkg-osc/collection.json> ] ;
     dcat:contactPoint [ ],
         [ ] ;
     dcat:keyword "SAR",
@@ -1585,6 +1585,9 @@ You can find the full JSON-LD context here:
 * [OSC metadata repository (workflows)](https://github.com/ESA-EarthCODE/open-science-catalog-metadata/tree/main/workflows)
 * [OSC STAC extension](https://github.com/stac-extensions/osc)
 * [osc-client (Terradue) - models.py / workflow.py](https://github.com/Terradue/osc-client)
+* [osc-metadata-client (Terradue) - produces OSC workflow records (`workflow` command)](https://terradue.github.io/osc-metadata-client/)
+* [osc-metadata-client source code](https://github.com/Terradue/osc-metadata-client)
+* [cwl2ogcrecords (Transpiler-Mate) - CWL to OGC API - Records plugin](https://transpiler-mate.github.io/cwl2ogcrecords/)
 * [EarthCODE - contribute to the OSC manually](https://esa-earthcode.github.io/examples/osc-pr-manual)
 
 # For developers

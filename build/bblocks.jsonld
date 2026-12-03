@@ -215,7 +215,7 @@
   "metaRegistry": "https://w3id.org/ogc/bblocks/meta-register.json",
   "name": "Building Blocks - EarthCODE CWL Application Package -> Open Science Catalogue building blocks",
   "abstract": "CWL Application Packages annotated with Schema.org, and a jq transform producing ESA Open Science\nCatalogue workflow records (mapping of Terradue transpiler-mate + osc-client).\n",
-  "modified": "2026-12-03T09:00:09.301721",
+  "modified": "2026-12-03T09:47:27.436949",
   "tooling": {
     "bblocks-postprocess": {
       "commitId": "e94ef29a0c8c541d8c4db2735288bb67960952eb",
@@ -330,6 +330,18 @@
         {
           "title": "osc-client (Terradue) - models.py / workflow.py",
           "link": "https://github.com/Terradue/osc-client"
+        },
+        {
+          "title": "osc-metadata-client (Terradue) - produces OSC workflow records (`workflow` command)",
+          "link": "https://terradue.github.io/osc-metadata-client/"
+        },
+        {
+          "title": "osc-metadata-client source code",
+          "link": "https://github.com/Terradue/osc-metadata-client"
+        },
+        {
+          "title": "cwl2ogcrecords (Transpiler-Mate) - CWL to OGC API - Records plugin",
+          "link": "https://transpiler-mate.github.io/cwl2ogcrecords/"
         },
         {
           "title": "EarthCODE - contribute to the OSC manually",
@@ -450,6 +462,26 @@
         {
           "title": "osc-client (Terradue)",
           "link": "https://github.com/Terradue/osc-client"
+        },
+        {
+          "title": "osc-metadata-client (Terradue) - CWL to OSC workflow/experiment/product records",
+          "link": "https://terradue.github.io/osc-metadata-client/"
+        },
+        {
+          "title": "osc-metadata-client source code",
+          "link": "https://github.com/Terradue/osc-metadata-client"
+        },
+        {
+          "title": "cwl2ogcrecords (Transpiler-Mate) - CWL to OGC API - Records plugin",
+          "link": "https://transpiler-mate.github.io/cwl2ogcrecords/"
+        },
+        {
+          "title": "cwl2ogcrecords source code",
+          "link": "https://github.com/Transpiler-Mate/cwl2ogcrecords"
+        },
+        {
+          "title": "eoap-validator - EO Application Package validator (used by the build-time validator plugin)",
+          "link": "https://github.com/eoap/eoap-validator"
         },
         {
           "title": "EOAP application package patterns (pattern-1)",

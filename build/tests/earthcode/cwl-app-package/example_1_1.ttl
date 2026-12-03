@@ -1,10 +1,10 @@
 @prefix cwl: <https://w3id.org/cwl/cwl#> .
-@prefix ns1: <https://w3id.org/cwl/cwl#ResourceRequirement/> .
-@prefix ns2: <https://w3id.org/cwl/cwl#DockerRequirement/> .
-@prefix ns3: <https://w3id.org/cwl/cwl#SchemaDefRequirement/> .
-@prefix ns4: <https://w3id.org/cwl/cwl#CommandLineBinding/> .
+@prefix ns1: <https://w3id.org/cwl/cwl#CommandLineBinding/> .
+@prefix ns2: <https://w3id.org/cwl/cwl#SchemaDefRequirement/> .
+@prefix ns3: <https://w3id.org/cwl/cwl#ResourceRequirement/> .
+@prefix ns4: <https://w3id.org/cwl/cwl#CommandOutputBinding/> .
 @prefix ns5: <https://w3id.org/cwl/cwl#EnvVarRequirement/> .
-@prefix ns6: <https://w3id.org/cwl/cwl#CommandOutputBinding/> .
+@prefix ns6: <https://w3id.org/cwl/cwl#DockerRequirement/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix s: <https://schema.org/> .
@@ -13,7 +13,7 @@
 
 <file:///github/workspace/band> rdfs:label "band" ;
     rdfs:comment "band." ;
-    sld:type [ cwl:inputBinding [ ns4:prefix "--band" ] ;
+    sld:type [ cwl:inputBinding [ ns1:prefix "--band" ] ;
             sld:type <file:///github/workspace/array> ] .
 
 <file:///github/workspace/bands> rdfs:label "bands used for the NDWI" ;
@@ -33,26 +33,26 @@
     cwl:arguments ( "pattern-1" ) ;
     cwl:baseCommand ( "runner" ) ;
     cwl:hints [ a cwl:DockerRequirement ;
-            ns2:dockerPull "ghcr.io/eoap/application-package-patterns/runner@sha256:e9650bd0a6c5fc25ee5e52fcfa5cad8e77bb75582ce3a628ee43dfd5f3155ab0" ] ;
+            ns6:dockerPull "ghcr.io/eoap/application-package-patterns/runner@sha256:e9650bd0a6c5fc25ee5e52fcfa5cad8e77bb75582ce3a628ee43dfd5f3155ab0" ] ;
     cwl:inputs <file:///github/workspace/aoi>,
         <file:///github/workspace/band>,
         <file:///github/workspace/epsg>,
         <file:///github/workspace/item> ;
     cwl:outputs <file:///github/workspace/stac-catalog> ;
-    cwl:requirements [ a cwl:InlineJavascriptRequirement ],
-        [ a cwl:EnvVarRequirement ;
+    cwl:requirements [ a cwl:EnvVarRequirement ;
             ns5:envDef "/app/envs/runner/bin" ],
+        [ a cwl:InlineJavascriptRequirement ],
+        [ a cwl:ResourceRequirement ;
+            ns3:coresMax 1 ;
+            ns3:coresMin 1 ;
+            ns3:ramMax 2048 ;
+            ns3:ramMin 2048 ],
         [ a cwl:SchemaDefRequirement ;
-            ns3:types <file:///github/workspace/#BBox>,
+            ns2:types <file:///github/workspace/#BBox>,
                 <file:///github/workspace/#CRS>,
                 <file:///github/workspace/#SpectralBand>,
                 <file:///github/workspace/#VegetationIndex>,
-                <https://raw.githubusercontent.com/eoap/schemas/main/string_format.yaml#URI> ],
-        [ a cwl:ResourceRequirement ;
-            ns1:coresMax 1 ;
-            ns1:coresMin 1 ;
-            ns1:ramMax 2048 ;
-            ns1:ramMin 2048 ] .
+                <https://raw.githubusercontent.com/eoap/schemas/main/string_format.yaml#URI> ] .
 
 <file:///github/workspace/crs> sld:type xsd:string .
 
@@ -66,7 +66,7 @@
     cwl:outputs <file:///github/workspace/water_bodies> ;
     cwl:requirements [ a cwl:InlineJavascriptRequirement ],
         [ a cwl:SchemaDefRequirement ;
-            ns3:types <file:///github/workspace/#BBox>,
+            ns2:types <file:///github/workspace/#BBox>,
                 <file:///github/workspace/#CRS>,
                 <file:///github/workspace/#SpectralBand>,
                 <file:///github/workspace/#VegetationIndex>,
@@ -74,7 +74,7 @@
 
 <file:///github/workspace/stac-catalog> rdfs:label "stac-catalog" ;
     rdfs:comment "stac catalog." ;
-    cwl:outputBinding [ ns6:glob "." ] ;
+    cwl:outputBinding [ ns4:glob "." ] ;
     sld:type cwl:Directory .
 
 <file:///github/workspace/value> sld:type xsd:string .
@@ -91,7 +91,7 @@
         "area of interest" ;
     rdfs:comment "aoi.",
         "area of interest as a bounding box" ;
-    cwl:inputBinding [ ns4:prefix "--aoi" ;
+    cwl:inputBinding [ ns1:prefix "--aoi" ;
             cwl:valueFrom "$(self.bbox.join(\",\"))" ] ;
     sld:default [ ] ;
     sld:type <file:///github/workspace/#BBox> .
@@ -100,7 +100,7 @@
         "epsg" ;
     rdfs:comment "EPSG code",
         "epsg." ;
-    cwl:inputBinding [ ns4:prefix "--epsg" ;
+    cwl:inputBinding [ ns1:prefix "--epsg" ;
             cwl:valueFrom "$(self === \"native\" ? self : \"EPSG:\" + self)" ] ;
     sld:default "4326" ;
     sld:type <file:///github/workspace/#CRS> .
@@ -109,7 +109,7 @@
         "item" ;
     rdfs:comment "Landsat-8/9 acquisition reference",
         "item." ;
-    cwl:inputBinding [ ns4:prefix "--input-item" ] ;
+    cwl:inputBinding [ ns1:prefix "--input-item" ] ;
     sld:type cwl:Directory .
 
 <https://raw.githubusercontent.com/eoap/schemas/main/string_format.yaml#URI> sld:fields <file:///github/workspace/value> ;

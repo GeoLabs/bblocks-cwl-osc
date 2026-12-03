@@ -37,8 +37,13 @@
     dct:source <https://docs.ogc.org/bp/20-089r1.html>,
         <https://eoap.github.io/application-package-patterns/pattern-1>,
         <https://github.com/Terradue/osc-client>,
+        <https://github.com/Terradue/osc-metadata-client>,
+        <https://github.com/Transpiler-Mate/cwl2ogcrecords>,
+        <https://github.com/eoap/eoap-validator>,
+        <https://terradue.github.io/osc-metadata-client/>,
         <https://terradue.github.io/transpiler-mate/explanation/cwl-metadata-conventions/>,
-        <https://terradue.github.io/transpiler-mate/reference/crosswalks/ogc-record/> ;
+        <https://terradue.github.io/transpiler-mate/reference/crosswalks/ogc-record/>,
+        <https://transpiler-mate.github.io/cwl2ogcrecords/> ;
     rdfs:seeAlso <bblocks://ogc.cwl.v1_2_1.CWL>,
         <bblocks://ogc.osc.application-package> ;
     skos:inScheme <https://geolabs.github.io/bblocks-cwl-osc/> ;
@@ -50,26 +55,26 @@
         "Open Science Catalogue",
         "schema.org" ;
     prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/cwl-app-package/schema.yaml> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/cwl-app-package/schema.json> ;
             prof:hasRole role:schema ],
         [ dct:conformsTo shacl: ;
             dct:format "text/turtle" ;
             rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
             prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
             prof:hasRole role:validation ],
-        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
-            dct:format "application/ld+json" ;
-            prof:hasArtifact <https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/cwl-app-package/context.jsonld> ;
-            prof:hasRole role:mapping ],
         [ dct:conformsTo shacl: ;
             dct:format "text/turtle" ;
             rdfs:seeAlso <bblocks://ogc.api.records.v1.schemas.linkTemplate> ;
             prof:hasArtifact <https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl> ;
             prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/cwl-app-package/context.jsonld> ;
+            prof:hasRole role:mapping ],
         [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/json" ;
-            prof:hasArtifact <https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/cwl-app-package/schema.json> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/cwl-app-package/schema.yaml> ;
             prof:hasRole role:schema ] ;
     bblocks:dependsOn <bblocks://geolabs.earthcode.osc-workflow-record>,
         <bblocks://ogc.cwl.v1_2_1.CWLGraphItem> ;
@@ -85,22 +90,26 @@
 
 <https://geolabs.github.io/bblocks-cwl-osc/build/bblocks.ttl> a prov:Entity ;
     dct:format "text/turtle" ;
-    prov:wasAttributedTo _:N3d71251fcd324bf5a5231793e2b4ab42 ;
+    prov:wasAttributedTo _:N5f32bb0671f54fb09f686968e2cfaa98 ;
     prov:wasGeneratedBy [ a prov:Activity ;
-            prov:endedAtTime "2026-12-03T09:00:52.519187"^^xsd:dateTime ;
-            prov:startedAtTime "2026-12-03T09:00:52.363097"^^xsd:dateTime ;
+            prov:endedAtTime "2026-12-03T09:47:53.917518"^^xsd:dateTime ;
+            prov:startedAtTime "2026-12-03T09:47:53.743662"^^xsd:dateTime ;
             prov:used [ a prov:Entity ;
                     dct:format "application/json" ;
-                    dct:hasVersion "git:eebcbd3af38ff32077d54eac839a300128599b78" ;
+                    dct:hasVersion "git:f223847135e67dfb74630d6ccb5284c1da131650" ;
                     rdfs:seeAlso <https://geolabs.github.io/bblocks-cwl-osc/build/register.json> ],
                 [ a prov:Entity ;
                     dct:format "application/yaml" ;
                     rdfs:seeAlso <file:///src/ogc/bblocks/register-context.yaml> ] ;
-            prov:wasAssociatedWith _:N3d71251fcd324bf5a5231793e2b4ab42 ] .
+            prov:wasAssociatedWith _:N5f32bb0671f54fb09f686968e2cfaa98 ] .
 
 <https://github.com/ESA-EarthCODE/open-science-catalog-metadata/tree/main/workflows> rdfs:label "OSC metadata repository (workflows)" .
 
 <https://github.com/ESA-EarthCODE/open-science-catalog-validation/tree/main/schemas> rdfs:label "OSC validation schemas (ESA-EarthCODE/open-science-catalog-validation)" .
+
+<https://github.com/Transpiler-Mate/cwl2ogcrecords> rdfs:label "cwl2ogcrecords source code" .
+
+<https://github.com/eoap/eoap-validator> rdfs:label "eoap-validator - EO Application Package validator (used by the build-time validator plugin)" .
 
 <https://github.com/stac-extensions/osc> rdfs:label "OSC STAC extension" .
 
@@ -118,12 +127,12 @@
     dct:description [ dct:format "application/json" ;
             dct:identifier "json-full" ;
             rdfs:isDefinedBy <https://geolabs.github.io/bblocks-cwl-osc/build/generateddocs/json-full/earthcode/osc-workflow-record/index.json> ],
-        [ dct:format "text/markdown" ;
-            dct:identifier "markdown" ;
-            rdfs:isDefinedBy <https://geolabs.github.io/bblocks-cwl-osc/build/generateddocs/markdown/earthcode/osc-workflow-record/index.md> ],
         [ dct:format "text/html" ;
             dct:identifier "bblocks-viewer" ;
-            rdfs:isDefinedBy <https://geolabs.github.io/bblocks-cwl-osc/bblock/geolabs.earthcode.osc-workflow-record> ] ;
+            rdfs:isDefinedBy <https://geolabs.github.io/bblocks-cwl-osc/bblock/geolabs.earthcode.osc-workflow-record> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://geolabs.github.io/bblocks-cwl-osc/build/generateddocs/markdown/earthcode/osc-workflow-record/index.md> ] ;
     dct:hasVersion "0.1" ;
     dct:license [ rdfs:label "Apache-2.0" ;
             rdfs:seeAlso <https://www.apache.org/licenses/LICENSE-2.0> ] ;
@@ -132,7 +141,10 @@
         <https://github.com/ESA-EarthCODE/open-science-catalog-metadata/tree/main/workflows>,
         <https://github.com/ESA-EarthCODE/open-science-catalog-validation/tree/main/schemas>,
         <https://github.com/Terradue/osc-client>,
-        <https://github.com/stac-extensions/osc> ;
+        <https://github.com/Terradue/osc-metadata-client>,
+        <https://github.com/stac-extensions/osc>,
+        <https://terradue.github.io/osc-metadata-client/>,
+        <https://transpiler-mate.github.io/cwl2ogcrecords/> ;
     skos:inScheme <https://geolabs.github.io/bblocks-cwl-osc/> ;
     skos:prefLabel "Open Science Catalogue workflow record" ;
     skos:topConceptOf <https://geolabs.github.io/bblocks-cwl-osc/> ;
@@ -142,6 +154,11 @@
         "workflow" ;
     prof:hasResource [ dct:conformsTo shacl: ;
             dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.api.records.v1.schemas.linkTemplate> ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
             rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
             prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
             prof:hasRole role:validation ],
@@ -149,19 +166,14 @@
             dct:format "application/json" ;
             prof:hasArtifact <https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/osc-workflow-record/schema.json> ;
             prof:hasRole role:schema ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.api.records.v1.schemas.linkTemplate> ;
-            prof:hasArtifact <https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/osc-workflow-record/schema.yaml> ;
-            prof:hasRole role:schema ],
         [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
             dct:format "application/ld+json" ;
             prof:hasArtifact <https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/osc-workflow-record/context.jsonld> ;
-            prof:hasRole role:mapping ] ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/osc-workflow-record/schema.yaml> ;
+            prof:hasRole role:schema ] ;
     prof:isProfileOf <bblocks://ogc.api.records.v1.schemas.recordGeoJSON> ;
     bblocks:dependsOn <bblocks://ogc.api.records.v1.schemas.recordGeoJSON> ;
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
@@ -169,6 +181,13 @@
 
 <https://github.com/Terradue/osc-client> rdfs:label "osc-client (Terradue)",
         "osc-client (Terradue) - models.py / workflow.py" .
+
+<https://github.com/Terradue/osc-metadata-client> rdfs:label "osc-metadata-client source code" .
+
+<https://terradue.github.io/osc-metadata-client/> rdfs:label "osc-metadata-client (Terradue) - CWL to OSC workflow/experiment/product records",
+        "osc-metadata-client (Terradue) - produces OSC workflow records (`workflow` command)" .
+
+<https://transpiler-mate.github.io/cwl2ogcrecords/> rdfs:label "cwl2ogcrecords (Transpiler-Mate) - CWL to OGC API - Records plugin" .
 
 <https://geolabs.github.io/bblocks-cwl-osc/> a skos:ConceptScheme,
         dcat:Catalog,
@@ -179,29 +198,29 @@ Catalogue workflow records (mapping of Terradue transpiler-mate + osc-client).
 """^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
     dct:license [ rdfs:label "Apache-2.0" ;
             rdfs:seeAlso <https://www.apache.org/licenses/LICENSE-2.0> ] ;
-    dct:modified "2026-12-03T09:00:09.301721"^^xsd:dateTime ;
+    dct:modified "2026-12-03T09:47:27.436949"^^xsd:dateTime ;
     owl:imports <https://ogcincubator.github.io/bblocks-cwl/build/register.json>,
         <https://ogcincubator.github.io/bblocks-ogcapi-records/build/register.json>,
         <https://opengeospatial.github.io/bblocks/register.json> ;
     skos:hasTopConcept <bblocks://geolabs.earthcode.cwl-app-package>,
         <bblocks://geolabs.earthcode.osc-workflow-record> ;
     skos:prefLabel "Building Blocks - EarthCODE CWL Application Package -> Open Science Catalogue building blocks" ;
-    prof:hasResource [ rdfs:label "This Building Blocks Register in JSON-LD format" ;
-            dct:type "application/ld+json" ;
-            ns2:relation <http://www.iana.org/assignments/relation/self> ;
-            ns1:hasTarget <https://geolabs.github.io/bblocks-cwl-osc/build/bblocks.jsonld> ],
-        [ rdfs:label "This Building Blocks Register in JSON format" ;
+    prof:hasResource [ rdfs:label "This Building Blocks Register in JSON format" ;
             dct:type "application/json" ;
             ns2:relation <http://www.iana.org/assignments/relation/self> ;
             ns1:hasTarget <https://geolabs.github.io/bblocks-cwl-osc/build/register.json> ],
         [ rdfs:label "This Building Blocks Register in RDF Turtle format" ;
             dct:type "text/turtle" ;
             ns2:relation <http://www.iana.org/assignments/relation/self> ;
-            ns1:hasTarget <https://geolabs.github.io/bblocks-cwl-osc/build/bblocks.ttl> ] ;
+            ns1:hasTarget <https://geolabs.github.io/bblocks-cwl-osc/build/bblocks.ttl> ],
+        [ rdfs:label "This Building Blocks Register in JSON-LD format" ;
+            dct:type "application/ld+json" ;
+            ns2:relation <http://www.iana.org/assignments/relation/self> ;
+            ns1:hasTarget <https://geolabs.github.io/bblocks-cwl-osc/build/bblocks.jsonld> ] ;
     foaf:homepage <https://geolabs.github.io/bblocks-cwl-osc/> ;
     bblocks:hasValidationReport <https://geolabs.github.io/bblocks-cwl-osc/build/tests/report.html> .
 
-_:N3d71251fcd324bf5a5231793e2b4ab42 a prov:Agent,
+_:N5f32bb0671f54fb09f686968e2cfaa98 a prov:Agent,
         schema:SoftwareApplication ;
     rdfs:label "OGC-NA tools" ;
     dct:hasVersion "0.6.1" ;

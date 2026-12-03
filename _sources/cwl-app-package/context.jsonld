@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "s": "https://schema.org/",
+    "cwl": "https://w3id.org/cwl/cwl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "$graph": {
+      "@id": "s:hasPart",
+      "@container": "@set"
+    },
+    "id": "@id",
+    "class": "@type",
+    "Workflow": "cwl:Workflow",
+    "CommandLineTool": "cwl:CommandLineTool",
+    "ExpressionTool": "cwl:ExpressionTool",
+    "label": "rdfs:label",
+    "doc": "rdfs:comment",
+    "cwlVersion": "cwl:cwlVersion",
+    "s:codeRepository": { "@type": "@id" },
+    "s:downloadUrl": { "@type": "@id" },
+    "s:url": { "@type": "@id" },
+    "s:additionalType": { "@type": "@id" },
+    "s:inDefinedTermSet": { "@type": "@id" }
+  }
+}

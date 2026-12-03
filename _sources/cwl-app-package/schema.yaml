@@ -1,0 +1,220 @@
+"$schema": https://json-schema.org/draft/2020-12/schema
+title: CWL Application Package with Schema.org software metadata
+description: |
+  An OGC EO Application Package (CWL `$graph` document holding at least one `Workflow`)
+  carrying the root-level Schema.org `SoftwareApplication` annotations read by Terradue
+  transpiler-mate / osc-client to build Open Science Catalogue workflow records.
+
+  The schema assumes the conventional `s:` prefix bound to `https://schema.org/` in `$namespaces`
+  (JSON Schema cannot follow arbitrary JSON-LD prefixes; the jq transform can).
+  Each `$graph` item reuses `ogc.cwl.v1_2_1.CWLGraphItem`. `ogc.cwl.v1_2_1.CWL` itself is NOT reused
+  because its `CWLGraph` branch restricts `$graph` to a single item (`maxItems: 1`), which rejects
+  the usual Workflow + CommandLineTool Application Package layout.
+type: object
+required:
+  - cwlVersion
+  - $namespaces
+  - $graph
+  - "@type"
+  - s:name
+  - s:description
+  - s:dateCreated
+  - s:license
+  - s:softwareVersion
+  - s:author
+properties:
+  cwlVersion:
+    type: string
+    pattern: "^v1\\.[0-2](\\.[0-9]+)?$"
+  $namespaces:
+    type: object
+    required: [s]
+    properties:
+      s:
+        type: string
+        pattern: "^https?://schema\\.org/?$"
+    additionalProperties:
+      type: string
+  $graph:
+    type: array
+    minItems: 1
+    items:
+      $ref: bblocks://ogc.cwl.v1_2_1.CWLGraphItem
+    contains:
+      type: object
+      required: [class, id]
+      properties:
+        class:
+          const: Workflow
+  "@type":
+    const: s:SoftwareApplication
+  s:name:
+    type: string
+    minLength: 1
+  s:description:
+    type: string
+    minLength: 1
+  s:dateCreated:
+    type: string
+    pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9:.]+(Z|[+-][0-9]{2}:[0-9]{2}))?$"
+  s:dateModified:
+    type: string
+  s:softwareVersion:
+    type: string
+    minLength: 1
+  s:keywords:
+    oneOf:
+      - $ref: "#/$defs/Keyword"
+      - type: array
+        items:
+          $ref: "#/$defs/Keyword"
+  s:license:
+    oneOf:
+      - $ref: "#/$defs/License"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "#/$defs/License"
+  s:author:
+    oneOf:
+      - $ref: "#/$defs/Agent"
+      - type: array
+        minItems: 1
+        items:
+          $ref: "#/$defs/Agent"
+  s:contributor:
+    oneOf:
+      - $ref: "#/$defs/Agent"
+      - type: array
+        items:
+          $ref: "#/$defs/Agent"
+  s:softwareHelp:
+    oneOf:
+      - $ref: "#/$defs/CreativeWork"
+      - type: array
+        items:
+          $ref: "#/$defs/CreativeWork"
+  s:publisher:
+    $ref: "#/$defs/Organization"
+  s:codeRepository:
+    type: string
+    format: uri
+  s:downloadUrl:
+    description: URL of the CWL document itself; used as the `application` link of the OSC record.
+    type: string
+    format: uri
+  s:isPartOf:
+    description: |
+      OSC project the workflow belongs to (`s:identifier` = OSC project id, `s:name` = project title).
+      GeoLabs convention replacing osc-client's `--project-id/--project-name` options.
+    type: object
+    required: [s:identifier]
+    properties:
+      "@type":
+        enum: [s:ResearchProject, s:Project]
+      s:identifier:
+        type: string
+        minLength: 1
+      s:name:
+        type: string
+$defs:
+  Keyword:
+    oneOf:
+      - type: string
+        minLength: 1
+      - $ref: "#/$defs/DefinedTerm"
+  DefinedTerm:
+    type: object
+    required: ["@type"]
+    properties:
+      "@type":
+        const: s:DefinedTerm
+      s:name:
+        type: string
+      s:description:
+        type: string
+      s:termCode:
+        type: string
+      s:inDefinedTermSet:
+        type: string
+        format: uri
+  CreativeWork:
+    type: object
+    properties:
+      "@type":
+        const: s:CreativeWork
+      s:name:
+        type: string
+      s:url:
+        type: string
+        format: uri
+      s:identifier:
+        type: string
+  License:
+    oneOf:
+      - type: string
+        format: uri
+      - allOf:
+          - $ref: "#/$defs/CreativeWork"
+          - anyOf:
+              - required: [s:identifier]
+              - required: [s:url]
+  Organization:
+    type: object
+    required: [s:name]
+    properties:
+      "@type":
+        const: s:Organization
+      s:name:
+        type: string
+      s:email:
+        type: string
+      s:identifier:
+        type: string
+  Person:
+    type: object
+    required: ["@type"]
+    properties:
+      "@type":
+        const: s:Person
+      s:givenName:
+        type: string
+      s:familyName:
+        type: string
+      s:name:
+        type: string
+      s:email:
+        type: string
+      s:identifier:
+        type: string
+      s:affiliation:
+        oneOf:
+          - $ref: "#/$defs/Organization"
+          - type: array
+            items:
+              $ref: "#/$defs/Organization"
+    anyOf:
+      - required: [s:familyName]
+      - required: [s:name]
+  Role:
+    description: schema.org Role wrapping the Person under the same property name (s:author / s:contributor).
+    type: object
+    required: ["@type"]
+    properties:
+      "@type":
+        const: s:Role
+      s:roleName:
+        type: string
+      s:startDate:
+        type: string
+      s:additionalType:
+        type: string
+        format: uri
+      s:author:
+        $ref: "#/$defs/Person"
+      s:contributor:
+        $ref: "#/$defs/Person"
+  Agent:
+    oneOf:
+      - $ref: "#/$defs/Person"
+      - $ref: "#/$defs/Role"

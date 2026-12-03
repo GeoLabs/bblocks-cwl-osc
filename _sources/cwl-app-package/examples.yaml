@@ -1,0 +1,41 @@
+prefixes:
+  s: https://schema.org/
+  cwl: https://w3id.org/cwl/cwl#
+examples:
+  - title: EOAP pattern-1 (water bodies detection), enriched for the Open Science Catalogue
+    content: |
+      The public [EOAP pattern-1](https://github.com/eoap/application-package-patterns/blob/main/cwl-workflow/pattern-1.cwl)
+      Application Package (Workflow + CommandLineTool in `$graph`, Schema.org metadata at the root),
+      with three Schema.org additions used by the transform instead of osc-client CLI options:
+
+      - `s:isPartOf` (`s:ResearchProject`) → `osc:project` and the `related` project link;
+      - a `s:DefinedTerm` keyword in the OSC theme scheme (`https://github.com/stac-extensions/osc#theme`) → OSC `themes`;
+      - `s:downloadUrl` → `application` link to the CWL document.
+
+      The JSON snippet is run through the `cwl-to-osc-workflow` transform; the output is validated
+      against `geolabs.earthcode.osc-workflow-record`.
+    snippets:
+      - language: json
+        ref: examples/pattern-1-osc.json
+  - title: ILIAD oil spill detection + MEDSLIK pipeline (medslik_157), validated with eoap-validator
+    content: |
+      A real-world, multi-step Application Package (`oilspill_pipeline_medslik_157`: data search,
+      preprocessing, object detection, segmentation, MEDSLIK drift simulation, NetCDF metadata and STAC
+      conversion), derived from the [ILIAD oil spill application packages](https://github.com/iliad-meeo/Iliad_oilspills_application_packages).
+
+      This example reproduces, and makes verifiable, the conversion chain run locally with the Python tools:
+
+      1. `eoap-validator 'medslik_157.cwl' --profile eoap-package --profile metadata`
+         -> here run automatically by the `bblocks_eoap_validator` validator plugin (see `plugins/` in the repository);
+      2. `osc-metadata-client ... workflow` (transpiler-mate + `cwl2ogcrecords`)
+         -> here reproduced by the `cwl-to-osc-workflow` jq transform, whose output is validated against
+         `geolabs.earthcode.osc-workflow-record`. The record produced by `osc-metadata-client` itself is an example
+         of that block.
+
+      The snippet is the CWL in JSON form (valid CWL, required by the jq transform), generated with
+      `python3 tools/cwl2json.py medslik_157.cwl extra.yaml`, where `extra.yaml` adds the two Schema.org
+      annotations standing for the osc-metadata-client CLI options:
+      `s:isPartOf` (OSC project, `--project-id/--project-name`) and `s:downloadUrl` (CWL source URL).
+    snippets:
+      - language: json
+        ref: examples/medslik-157.json

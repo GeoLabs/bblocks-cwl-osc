@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bblocks-eoap-validator"
+version = "0.1.0"
+description = "OGC Building Blocks validator plugin running eoap-validator on CWL Application Package examples."
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+  "eoap-validator @ git+https://github.com/eoap/eoap-validator.git@v0.4.0",
+]
+
+[tool.setuptools]
+packages = ["bblocks_eoap_validator"]

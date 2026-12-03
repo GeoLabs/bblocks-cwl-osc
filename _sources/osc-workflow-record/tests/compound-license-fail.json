@@ -1,0 +1,153 @@
+{
+  "id": "pattern-1",
+  "type": "Feature",
+  "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+      [
+        -180,
+        -90,
+        180.0,
+        90.0
+      ]
+    ]
+  },
+  "conformsTo": [
+    "http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core"
+  ],
+  "properties": {
+    "version": "1",
+    "created": "2025-01-01T00:00:00Z",
+    "updated": "2025-01-01T00:00:00Z",
+    "type": "workflow",
+    "title": "Pattern 1 - Water bodies detection based on NDWI and the otsu threshold",
+    "description": "* one input parameter of type `Directory`\n* one output parameter of type `Directory`\n\n  This scenario typically takes one input, applies an algorithm and produces a result\n\nImplementation: delineate water bodies using NDWI and Otsu automatic threshold taking as input a Landsat-8/9 acquisition\n",
+    "keywords": [
+      "CWL",
+      "Workflow",
+      "Earth Observation"
+    ],
+    "themes": [
+      {
+        "scheme": "https://github.com/stac-extensions/osc#theme",
+        "concepts": [
+          {
+            "id": "land"
+          }
+        ]
+      }
+    ],
+    "language": {
+      "code": "en-US",
+      "name": "English (United States)",
+      "alternate": "English (United States)"
+    },
+    "languages": [
+      {
+        "code": "en-US",
+        "name": "English (United States)",
+        "alternate": "English (United States)"
+      }
+    ],
+    "resourceLanguages": [
+      {
+        "code": "en-US",
+        "name": "English (United States)",
+        "alternate": "English (United States)"
+      }
+    ],
+    "formats": [
+      {
+        "name": "CWL",
+        "mediaType": "application/cwl"
+      }
+    ],
+    "contacts": [
+      {
+        "identifier": "https://orcid.org/0000-9999-0000-9999",
+        "name": "Lane, Lois",
+        "position": "Project administration",
+        "organization": "Make Earth Observation Great Again",
+        "emails": [
+          {
+            "value": "lois.lane@meoga.com"
+          }
+        ]
+      },
+      {
+        "identifier": "https://orcid.org/9999-0000-9999-0000",
+        "name": "Kent, Clark",
+        "position": "Supervision",
+        "organization": "Make Earth Observation Great Again",
+        "emails": [
+          {
+            "value": "clark.kent@meoga.com"
+          }
+        ]
+      }
+    ],
+    "license": "Apache-2.0: MIT",
+    "osc:type": "workflow",
+    "osc:project": "earthcode-tutorial-examples",
+    "osc:status": "completed"
+  },
+  "links": [
+    {
+      "rel": "via",
+      "hreflang": "en",
+      "title": "User Manual",
+      "href": "https://eoap.github.io/application-package-patterns/pattern-1/",
+      "created": "2025-01-01T00:00:00Z",
+      "updated": "2025-01-01T00:00:00Z"
+    },
+    {
+      "rel": "related",
+      "href": "../../projects/earthcode-tutorial-examples/collection.json",
+      "type": "application/json",
+      "title": "Project: EarthCODE Tutorial Workshops",
+      "hreflang": "en-US"
+    },
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Open Science Catalog",
+      "hreflang": "en-US"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Workflows",
+      "hreflang": "en-US"
+    },
+    {
+      "rel": "application",
+      "href": "https://raw.githubusercontent.com/eoap/application-package-patterns/main/cwl-workflow/pattern-1.cwl",
+      "type": "application/cwl",
+      "title": "Pattern 1 - Water bodies detection based on NDWI and the otsu threshold",
+      "hreflang": "en-US",
+      "created": "2025-01-01T00:00:00Z",
+      "updated": "2025-01-01T00:00:00Z"
+    },
+    {
+      "rel": "application-platform",
+      "href": "https://cwltool.readthedocs.io/en/latest/",
+      "type": "text/html",
+      "title": "cwltool",
+      "hreflang": "en-US"
+    },
+    {
+      "rel": "related",
+      "href": "../../themes/land/catalog.json",
+      "type": "application/json",
+      "title": "Theme: Land"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/eoap/application-package-patterns",
+      "title": "Git source repository",
+      "vcs:type": "git"
+    }
+  ]
+}

@@ -1,17 +1,54 @@
-# OGC Building Block template
+# EarthCODE: CWL Application Package -> Open Science Catalogue (OGC Building Blocks)
 
-This template provides a working example of an [OGC Building Block](https://opengeospatial.github.io/bblocks/register/). For more info see [the Documentation](https://ogcincubator.github.io/bblocks-docs/).
+| Block | Identifier | Depends on |
+|---|---|---|
+| CWL Application Package with Schema.org metadata | `geolabs.earthcode.cwl-app-package` | `ogc.cwl.v1_2_1.CWLGraphItem` (each `$graph` item); transform output profile `geolabs.earthcode.osc-workflow-record` |
+| Open Science Catalogue workflow record | `geolabs.earthcode.osc-workflow-record` | profile of `ogc.api.records.v1.schemas.recordGeoJSON`; `license` refs the OSC validator `license.json` |
 
-This template is a working automation recipe to define, test and document a set of Building Blocks.
+The `cwl-to-osc-workflow` **jq** transform (`_sources/cwl-app-package/transforms/cwl-to-osc-workflow.jq`)
+reproduces Terradue [transpiler-mate](https://github.com/Terradue/transpiler-mate) (`ogcrecord`) followed by
+[osc-client](https://github.com/Terradue/osc-client) (`workflow`), deterministically. Mapping table and gaps:
+`_sources/cwl-app-package/description.md`.
 
-The automation-generated documentation for this example is here: [https://opengeospatial.github.io/bblock-template/](https://opengeospatial.github.io/bblock-template/)
+## Use it without the postprocessor
 
-[Examples of using this with typical applications of OGC standards](https://github.com/ogcincubator/bblocks-examples)
+```bash
+# CWL in YAML -> JSON (CWL JSON is valid CWL)
+python3 -c 'import sys,yaml,json; json.dump(yaml.safe_load(open(sys.argv[1])), sys.stdout)' app-package.cwl > app.json
+# plain: project from s:isPartOf, CWL URL from s:downloadUrl
+jq -f _sources/cwl-app-package/transforms/cwl-to-osc-workflow.jq app.json > record.json
+# or with osc-client-like options
+jq '{cwl: ., osc: {id: "my-process", project: {id: "my-project", name: "My Project"},
+     source: "https://example.org/app-package.cwl",
+     ogcApiProcessesEndpoint: "https://zoo.example.org/ogc-api"}}' app.json \
+  | jq -f _sources/cwl-app-package/transforms/cwl-to-osc-workflow.jq > record.json
+```
 
-Please replace the contents of this README with information about your Building Block(s).
+## CWL validation with eoap-validator (build-time plugin)
 
-# How to use this template
+`bblocks-config.yaml` declares a validator plugin (`plugins/bblocks-eoap-validator/`) that runs
+[eoap-validator](https://github.com/eoap/eoap-validator) (`eoap-package` + `metadata` profiles) on every example
+or test resource that is a CWL document (JSON or YAML with a top-level `cwlVersion`). Results appear in the
+**Plugin** section of the validation report; EOAP errors fail the example, `needs-review` findings are warnings.
 
-[More information on design and usage](https://github.com/opengeospatial/bblock-template/blob/master/USAGE.md)
+## Examples
 
+| Block | Example | Checked by |
+|---|---|---|
+| `cwl-app-package` | EOAP pattern-1 (`examples/pattern-1-osc.json`) | schema, eoap-validator, transform -> OSC profile |
+| `cwl-app-package` | ILIAD oil spill + MEDSLIK pipeline (`examples/medslik-157.json`) | schema, eoap-validator, transform -> OSC profile |
+| `osc-workflow-record` | jq output for pattern-1, OSC repository `delta-nbr` record, **osc-metadata-client output for medslik-157** | OSC profile |
 
+To add another Application Package, convert it to JSON (CWL JSON is valid CWL), optionally merging the
+Schema.org annotations that replace osc-metadata-client CLI options (`s:isPartOf`, `s:downloadUrl`):
+
+```bash
+python3 tools/cwl2json.py app.cwl extra.yaml > _sources/cwl-app-package/examples/app.json   # needs ruamel.yaml
+```
+
+## Build the register
+
+```bash
+docker run --rm --workdir /workspace -v "$(pwd):/workspace" \
+  ghcr.io/opengeospatial/bblocks-postprocess --clean true --base-url http://localhost:9090/register/
+```

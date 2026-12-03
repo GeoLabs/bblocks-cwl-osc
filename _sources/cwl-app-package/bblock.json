@@ -1,0 +1,19 @@
+{
+  "name": "CWL Application Package with Schema.org metadata (OSC-ready)",
+  "abstract": "OGC EO Application Package (CWL `$graph` with a `Workflow`) annotated with root-level Schema.org `SoftwareApplication` metadata, as consumed by Terradue transpiler-mate / osc-client. Ships a jq transform producing an ESA Open Science Catalogue workflow record.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-03T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "tags": ["CWL", "Application Package", "EarthCODE", "Open Science Catalogue", "schema.org"],
+  "group": "EarthCODE",
+  "sources": [
+    {"title": "OGC Best Practice for Earth Observation Application Package (20-089r1)", "link": "https://docs.ogc.org/bp/20-089r1.html"},
+    {"title": "Transpiler Mate - CWL metadata conventions", "link": "https://terradue.github.io/transpiler-mate/explanation/cwl-metadata-conventions/"},
+    {"title": "Transpiler Mate - OGC API Records crosswalk", "link": "https://terradue.github.io/transpiler-mate/reference/crosswalks/ogc-record/"},
+    {"title": "osc-client (Terradue)", "link": "https://github.com/Terradue/osc-client"},
+    {"title": "EOAP application package patterns (pattern-1)", "link": "https://eoap.github.io/application-package-patterns/pattern-1"}
+  ],
+  "seeAlso": ["bblocks://ogc.cwl.v1_2_1.CWL", "bblocks://ogc.osc.application-package"],
+  "dependsOn": ["bblocks://geolabs.earthcode.osc-workflow-record"]
+}

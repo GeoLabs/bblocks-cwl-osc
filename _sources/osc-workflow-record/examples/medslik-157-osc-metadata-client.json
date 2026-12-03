@@ -1,0 +1,150 @@
+{
+  "id": "oilspill_pipeline_medslik_157",
+  "type": "Feature",
+  "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+      [
+        -180,
+        -90,
+        180,
+        90
+      ]
+    ]
+  },
+  "conformsTo": [
+    "http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core"
+  ],
+  "properties": {
+    "version": "1",
+    "created": "2024-12-01T00:00:00Z",
+    "updated": "2026-12-03T09:42:08.860992Z",
+    "type": "workflow",
+    "title": "Sentinel-1 Oil Spill Object Detection Pipeline 1-2-3-5",
+    "description": "Sentinel-1 Oil Spill Object Detection Pipeline using Deep Learning tecniques",
+    "keywords": [
+      "oil spill",
+      "SAR",
+      "deep learning",
+      "object detection",
+      "Sentinel-1"
+    ],
+    "language": {
+      "code": "en-US",
+      "name": "English (United States)",
+      "alternate": "English (United States)",
+      "dir": "ltr"
+    },
+    "languages": [
+      {
+        "code": "en-US",
+        "name": "English (United States)",
+        "alternate": "English (United States)",
+        "dir": "ltr"
+      }
+    ],
+    "resourceLanguages": [
+      {
+        "code": "en-US",
+        "name": "English (United States)",
+        "alternate": "English (United States)",
+        "dir": "ltr"
+      }
+    ],
+    "formats": [
+      {
+        "name": "CWL",
+        "mediaType": "application/cwl"
+      }
+    ],
+    "contacts": [
+      {
+        "identifier": "None",
+        "name": "Outmani, Sabrina",
+        "position": "Project administration",
+        "organization": "MEEO SRL",
+        "emails": [
+          {
+            "value": "outmani@meeo.it"
+          }
+        ]
+      },
+      {
+        "identifier": "None",
+        "name": "Fazzini, Noemi",
+        "position": "Project administration",
+        "organization": "MEEO SRL",
+        "emails": [
+          {
+            "value": "fazzini@meeo.it"
+          }
+        ]
+      }
+    ],
+    "license": "MIT",
+    "osc:type": "workflow",
+    "osc:project": "eh26-proj-apkg-osc",
+    "osc:status": "completed"
+  },
+  "links": [
+    {
+      "rel": "via",
+      "hreflang": "en",
+      "title": "Help",
+      "created": "2024-12-01T00:00:00Z",
+      "updated": "2026-12-03T09:42:08.860974Z",
+      "href": "https://inesctec.pt/"
+    },
+    {
+      "rel": "related",
+      "type": "application/json",
+      "hreflang": "en-US",
+      "title": "Project: EH26 Application Package to OSC",
+      "href": "../../projects/eh26-proj-apkg-osc/collection.json"
+    },
+    {
+      "rel": "root",
+      "type": "application/json",
+      "hreflang": "en-US",
+      "title": "Open Science Catalog",
+      "href": "../../catalog.json"
+    },
+    {
+      "rel": "parent",
+      "type": "application/json",
+      "hreflang": "en-US",
+      "title": "Workflows",
+      "href": "../catalog.json"
+    },
+    {
+      "rel": "application",
+      "type": "application/cwl",
+      "hreflang": "en-US",
+      "title": "Sentinel-1 Oil Spill Object Detection Pipeline 1-2-3-5",
+      "created": "2024-12-01T00:00:00Z",
+      "updated": "2024-12-01T00:00:00Z",
+      "href": "https://raw.githubusercontent.com/GeoLabs/bblocks-cwl-osc/master/_sources/cwl-app-package/examples/medslik-157.json"
+    },
+    {
+      "rel": "application-platform",
+      "type": "text/html",
+      "hreflang": "en-US",
+      "title": "cwltool",
+      "href": "https://cwltool.readthedocs.io/en/latest/"
+    },
+    {
+      "rel": "via",
+      "type": "application/json",
+      "hreflang": "en-US",
+      "title": "OGC API Processes - Process: oilspill_pipeline_medslik_157",
+      "href": "https://earthcode.hackfest2026.geolabs.fr/ogc-api/processes/oilspill_pipeline_medslik_157"
+    },
+    {
+      "rel": "alternate",
+      "type": "text/html",
+      "hreflang": "en-US",
+      "title": "GEP Geobrowser - Process: oilspill_pipeline_medslik_157",
+      "href": "https://earthcode.hackfest2026.geolabs.fr/geobrowser/processes/oilspill_pipeline_medslik_157"
+    }
+  ]
+}

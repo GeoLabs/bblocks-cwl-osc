@@ -1,0 +1,21 @@
+transforms:
+  - id: cwl-to-osc-workflow
+    description: |
+      Converts a Schema.org-annotated CWL Application Package (JSON form) into an ESA Open Science
+      Catalogue workflow record (OGC API Records GeoJSON + `osc:*` properties), reproducing the
+      mapping of Terradue transpiler-mate (`ogcrecord`) followed by osc-client (`workflow`).
+      Deterministic: no random UUID and no "now" timestamp (see the block description for all deviations).
+
+      Input may also be a wrapper `{"cwl": <CWL>, "osc": {"id", "project": {"id", "name"}, "source",
+      "ogcApiProcessesEndpoint", "geobrowserEndpoint", "status", "updated"}}` mirroring osc-client CLI options.
+    type: jq
+    ref: transforms/cwl-to-osc-workflow.jq
+    inputs:
+      mediaTypes:
+        - application/json
+    outputs:
+      mediaTypes:
+        - mimeType: application/geo+json
+          defaultExtension: json
+      profiles:
+        - bblocks://geolabs.earthcode.osc-workflow-record

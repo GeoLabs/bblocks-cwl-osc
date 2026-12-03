@@ -1,0 +1,37 @@
+examples:
+  - title: Record generated from the EOAP pattern-1 Application Package
+    content: |
+      Output of the `cwl-to-osc-workflow` jq transform of `geolabs.earthcode.cwl-app-package`
+      (what transpiler-mate + `osc-metadata-client workflow` would produce, minus random id/timestamps).
+    snippets:
+      - language: json
+        ref: examples/pattern-1-osc-record.json
+  - title: Notebook-based workflow record from the OSC metadata repository
+    content: |
+      Adapted from `workflows/delta-nbr-workflow-example/record.json` of
+      [ESA-EarthCODE/open-science-catalog-metadata](https://github.com/ESA-EarthCODE/open-science-catalog-metadata)
+      (description shortened, one "Open notebook on the EDC platform" link dropped). Shows the
+      Jupyter flavour (`application` link of type `application/x-ipynb+json`) next to the CWL flavour.
+    snippets:
+      - language: json
+        ref: examples/delta-nbr-workflow-record.json
+  - title: Record produced by osc-metadata-client for the ILIAD medslik_157 Application Package
+    content: |
+      Unmodified output of `osc-metadata-client` 0.8.0 (transpiler-mate 0.50.0) for the `medslik-157.json`
+      example of `geolabs.earthcode.cwl-app-package`, except for the `application` link, rewritten from the
+      local `file://` source to the published URL:
+
+      ```bash
+      osc-metadata-client --id oilspill_pipeline_medslik_157 \
+        --project-id eh26-proj-apkg-osc --project-name "EH26 Application Package to OSC" \
+        --ogc-api-processes-endpoint https://earthcode.hackfest2026.geolabs.fr/ogc-api \
+        --geobrowser-endpoint https://earthcode.hackfest2026.geolabs.fr/geobrowser \
+        --output out file://$PWD/medslik-157.json workflow
+      ```
+
+      Compared with the `cwl-to-osc-workflow` jq transform output for the same input, it only differs by
+      the `updated` timestamps (generation time), the `via`/`alternate` links built from the two endpoint
+      options, `"identifier": "None"` on contacts without an identifier, and `dir: ltr` on languages.
+    snippets:
+      - language: json
+        ref: examples/medslik-157-osc-metadata-client.json

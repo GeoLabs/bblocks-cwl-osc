@@ -1,0 +1,198 @@
+path	@id	schema
+/cwlVersion	https://w3id.org/cwl/cwl#cwlVersion	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/$namespaces		/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/$namespaces/s	https://schema.org/	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/$graph	https://schema.org/hasPart	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/$graph/arguments	https://w3id.org/cwl/cwl#arguments	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLProcessFields/schema.yaml
+/$graph/arguments/_oneOf/1/itemSeparator	https://w3id.org/cwl/cwl#CommandLineBinding/itemSeparator	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/InputBinding/schema.yaml
+/$graph/arguments/_oneOf/1/position	https://w3id.org/cwl/cwl#CommandLineBinding/position	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/InputBinding/schema.yaml
+/$graph/arguments/_oneOf/1/prefix	https://w3id.org/cwl/cwl#CommandLineBinding/prefix	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/InputBinding/schema.yaml
+/$graph/arguments/_oneOf/1/shellQuote	https://w3id.org/cwl/cwl#CommandLineBinding/shellQuote	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/InputBinding/schema.yaml
+/$graph/arguments/_oneOf/1/valueFrom	https://w3id.org/cwl/cwl#valueFrom	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/InputBinding/schema.yaml
+/$graph/baseCommand	https://w3id.org/cwl/cwl#baseCommand	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLProcessFields/schema.yaml
+/$graph/hints	https://w3id.org/cwl/cwl#hints	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLProcessFields/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/DockerRequirement	https://w3id.org/cwl/cwl#DockerRequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/DockerRequirement/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/DockerRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/DockerRequirement/dockerFile	https://w3id.org/cwl/cwl#DockerRequirement/dockerFile	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/DockerRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/DockerRequirement/dockerImageId	https://w3id.org/cwl/cwl#DockerRequirement/dockerImageId	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/DockerRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/DockerRequirement/dockerImport	https://w3id.org/cwl/cwl#DockerRequirement/dockerImport	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/DockerRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/DockerRequirement/dockerLoad	https://w3id.org/cwl/cwl#DockerRequirement/dockerLoad	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/DockerRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/DockerRequirement/dockerOutputDirectory	https://w3id.org/cwl/cwl#DockerRequirement/dockerOutputDirectory	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/DockerRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/DockerRequirement/dockerPull	https://w3id.org/cwl/cwl#DockerRequirement/dockerPull	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/DockerRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/EnvVarRequirement	https://w3id.org/cwl/cwl#EnvVarRequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/EnvVarRequirement/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/EnvVarRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/EnvVarRequirement/envDef	https://w3id.org/cwl/cwl#EnvVarRequirement/envDef	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/EnvVarRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/EnvVarRequirement/envDef/_oneOf/0/envName	https://w3id.org/cwl/cwl#EnvironmentDef/envName	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/EnvVarRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/EnvVarRequirement/envDef/_oneOf/0/envValue	https://w3id.org/cwl/cwl#EnvironmentDef/envValue	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/EnvVarRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InitialWorkDirRequirement	https://w3id.org/cwl/cwl#InitialWorkDirRequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InitialWorkDirRequirement/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/InitialWorkDirRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InitialWorkDirRequirement/listing	https://w3id.org/cwl/cwl#listing	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/InitialWorkDirRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InitialWorkDirRequirement/listing/_oneOf/1/_oneOf/2/entry		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/InitialWorkDirRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InitialWorkDirRequirement/listing/_oneOf/1/_oneOf/2/entryname		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/InitialWorkDirRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InitialWorkDirRequirement/listing/_oneOf/1/_oneOf/2/writable	https://w3id.org/cwl/cwl#Dirent/writable	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/InitialWorkDirRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InitialWorkDirRequirement/listing/_oneOf/1/_oneOf/3/checksum	https://w3id.org/cwl/cwl#File/checksum	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/InitialWorkDirRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InitialWorkDirRequirement/listing/_oneOf/1/_oneOf/3/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/InitialWorkDirRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InitialWorkDirRequirement/listing/_oneOf/1/_oneOf/3/location		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/InitialWorkDirRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InitialWorkDirRequirement/listing/_oneOf/1/_oneOf/3/size	https://w3id.org/cwl/cwl#File/size	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/InitialWorkDirRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InlineJavascriptRequirement	https://w3id.org/cwl/cwl#InlineJavascriptRequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InlineJavascriptRequirement/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/InlineJavascriptRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InlineJavascriptRequirement/expressionLib	https://w3id.org/cwl/cwl#InlineJavascriptRequirement/expressionLib	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/InlineJavascriptRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InlineJavascriptRequirement/expressionLib/_oneOf/1/$include		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/InlineJavascriptRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InplaceUpdateRequirement	https://w3id.org/cwl/cwl#InplaceUpdateRequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InplaceUpdateRequirement/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/InplaceUpdateRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/InplaceUpdateRequirement/inplaceUpdate	https://w3id.org/cwl/cwl#InplaceUpdateRequirement/inplaceUpdate	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/InplaceUpdateRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/LoadListingRequirement	https://w3id.org/cwl/cwl#LoadListingRequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/LoadListingRequirement/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/LoadListingRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/LoadListingRequirement/loadListing	https://w3id.org/cwl/cwl#loadListing	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/LoadListingRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/MultipleInputFeatureRequirement	https://w3id.org/cwl/cwl#MultipleInputFeatureRequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/MultipleInputFeatureRequirement/class		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/MultipleInputFeatureRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/NetworkAccess	https://w3id.org/cwl/cwl#NetworkAccess	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/NetworkAccess/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/NetworkAccessRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/NetworkAccess/networkAccess	https://w3id.org/cwl/cwl#NetworkAccess/networkAccess	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/NetworkAccessRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ResourceRequirement	https://w3id.org/cwl/cwl#ResourceRequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ResourceRequirement/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/ResourceRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ResourceRequirement/coresMin	https://w3id.org/cwl/cwl#ResourceRequirement/coresMin	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/ResourceRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ResourceRequirement/coresMax	https://w3id.org/cwl/cwl#ResourceRequirement/coresMax	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/ResourceRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ResourceRequirement/ramMin	https://w3id.org/cwl/cwl#ResourceRequirement/ramMin	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/ResourceRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ResourceRequirement/ramMax	https://w3id.org/cwl/cwl#ResourceRequirement/ramMax	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/ResourceRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ResourceRequirement/outdirMin	https://w3id.org/cwl/cwl#ResourceRequirement/outdirMin	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/ResourceRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ResourceRequirement/outdirMax	https://w3id.org/cwl/cwl#ResourceRequirement/outdirMax	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/ResourceRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ResourceRequirement/tmpdirMin	https://w3id.org/cwl/cwl#ResourceRequirement/tmpdirMin	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/ResourceRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ResourceRequirement/tmpdirMax	https://w3id.org/cwl/cwl#ResourceRequirement/tmpdirMax	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/ResourceRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ScatterFeatureRequirement	https://w3id.org/cwl/cwl#ScatterFeatureRequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ScatterFeatureRequirement/class		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/ScatterFeatureRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement	https://w3id.org/cwl/cwl#SchemaDefRequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/SchemaDefRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types	https://w3id.org/cwl/cwl#SchemaDefRequirement/types	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/SchemaDefRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/0/symbols		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/type-system/CWLTypeEnum/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/0/type		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/type-system/CWLTypeEnum/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields	https://w3id.org/cwl/salad#fields	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/type-system/CWLTypeRecordSchema/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/0/_oneOf/0/_oneOf/1/items		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLType/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/0/_oneOf/0/_oneOf/1/type		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLType/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/1/name	@id	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/type-system/CWLTypeRecordFieldDef/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/1/type	https://w3id.org/cwl/salad#type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/type-system/CWLTypeRecordFieldDef/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/1/_then/format	https://w3id.org/cwl/cwl#format	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLFileOnlyParameters/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/1/_then/loadContents	https://w3id.org/cwl/cwl#loadContents	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLFileOnlyParameters/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/1/_then/secondaryFiles	https://w3id.org/cwl/cwl#secondaryFiles	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLFileOnlyParameters/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/1/_then/secondaryFiles/_oneOf/1/pattern		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLFileOnlyParameters/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/1/_then/secondaryFiles/_oneOf/1/required		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLFileOnlyParameters/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/1/_then/streamable	https://w3id.org/cwl/cwl#FieldBase/streamable	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLFileOnlyParameters/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/1/_else/format		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/type-system/CWLTypeRecordFieldDef/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/1/_else/loadContents		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/type-system/CWLTypeRecordFieldDef/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/1/_else/secondaryFiles		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/type-system/CWLTypeRecordFieldDef/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/1/_else/streamable		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/type-system/CWLTypeRecordFieldDef/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/1/_then/loadListing	https://w3id.org/cwl/cwl#loadListing	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLDirectoryOnlyParameters/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/fields/_oneOf/0/_oneOf/1/_else/loadListing		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/type-system/CWLTypeRecordFieldDef/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/name	@id	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/type-system/CWLTypeRecordSchema/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/1/type	https://w3id.org/cwl/salad#type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/type-system/CWLTypeRecordSchema/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/2/items	https://w3id.org/cwl/salad#items	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/type-system/CWLTypeRecordArray/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/2/type	https://w3id.org/cwl/salad#type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/type-system/CWLTypeRecordArray/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SchemaDefRequirement/types/_oneOf/3/$import		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLImport/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ShellCommandRequirement	https://w3id.org/cwl/cwl#ShellCommandRequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ShellCommandRequirement/class		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/ShellCommandRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SoftwareRequirement	https://w3id.org/cwl/cwl#SoftwareRequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SoftwareRequirement/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/SoftwareRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SoftwareRequirement/packages	https://w3id.org/cwl/cwl#SoftwareRequirement/packages	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/SoftwareRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SoftwareRequirement/packages/_oneOf/0/package	https://w3id.org/cwl/cwl#SoftwarePackage/package	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/SoftwarePackage/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SoftwareRequirement/packages/_oneOf/0/specs	https://w3id.org/cwl/cwl#SoftwarePackage/specs	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/SoftwarePackage/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SoftwareRequirement/packages/_oneOf/0/version	https://w3id.org/cwl/cwl#SoftwarePackage/version	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/SoftwarePackage/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/StepInputExpressionRequirement	https://w3id.org/cwl/cwl#StepInputExpressionRequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/StepInputExpressionRequirement/class		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/StepInputExpressionRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SubworkflowFeatureRequirement	https://w3id.org/cwl/cwl#SubworkflowFeatureRequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/SubworkflowFeatureRequirement/class		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/SubworkflowFeatureRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ToolTimeLimit	https://w3id.org/cwl/cwl#ToolTimeLimit	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ToolTimeLimit/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/ToolTimeLimitRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/ToolTimeLimit/timelimit	https://w3id.org/cwl/cwl#ToolTimeLimit/timelimit	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/ToolTimeLimitRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/WorkReuse	https://w3id.org/cwl/cwl#WorkReuse	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/WorkReuse/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/WorkReuseRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/WorkReuse/enableReuse	https://w3id.org/cwl/cwl#WorkReuse/enableReuse	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/WorkReuseRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/cwltool:CUDARequirement	http://commonwl.org/cwltool#CUDARequirement	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLRequirementsMap/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/cwltool:CUDARequirement/class		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/cwltool-CUDARequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/cwltool:CUDARequirement/cudaComputeCapability		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/cwltool-CUDARequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/cwltool:CUDARequirement/cudaDeviceCountMax		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/cwltool-CUDARequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/cwltool:CUDARequirement/cudaDeviceCountMin		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/cwltool-CUDARequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/0/cwltool:CUDARequirement/cudaVersionMin		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/cwltool-CUDARequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/1/class		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/UnknownRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/1/BuiltinRequirement		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLHints/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/1/BuiltinRequirement/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/BuiltinRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/1/BuiltinRequirement/process		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/BuiltinRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/1/OGCAPIRequirement		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLHints/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/1/OGCAPIRequirement/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/OGCAPIRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/1/OGCAPIRequirement/process		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/OGCAPIRequirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/1/WPS1Requirement		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/CWLHints/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/1/WPS1Requirement/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/WPS1Requirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/1/WPS1Requirement/process		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/WPS1Requirement/schema.yaml
+/$graph/hints/_oneOf/0/_anyOf/1/WPS1Requirement/provider		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/requirements/WPS1Requirement/schema.yaml
+/$graph/id	@id	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLProcessFields/schema.yaml
+/$graph/inputs	https://w3id.org/cwl/cwl#inputs	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLProcessFields/schema.yaml
+/$graph/inputs/_oneOf/0/default	https://w3id.org/cwl/salad#default	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLDefaultTypedConditional/schema.yaml
+/$graph/inputs/_oneOf/0/type	https://w3id.org/cwl/salad#type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLInputItem/schema.yaml
+/$graph/inputs/_oneOf/0/_then/default	https://w3id.org/cwl/salad#default	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLDefaultTypedConditional/schema.yaml
+/$graph/inputs/_oneOf/0/_then/default/basename	https://w3id.org/cwl/cwl#basename	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLDefaultLocation/schema.yaml
+/$graph/inputs/_oneOf/0/_then/default/class	@type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLDefaultLocation/schema.yaml
+/$graph/inputs/_oneOf/0/_then/default/location	@id	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLDefaultLocation/schema.yaml
+/$graph/inputs/_oneOf/0/_then/default/nameroot	https://w3id.org/cwl/cwl#File/nameroot	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLDefaultLocation/schema.yaml
+/$graph/inputs/_oneOf/0/_then/default/path	https://w3id.org/cwl/cwl#path	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLDefaultLocation/schema.yaml
+/$graph/inputs/_oneOf/0/doc	http://www.w3.org/2000/01/rdf-schema#comment	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLDocumentation/schema.yaml
+/$graph/inputs/_oneOf/0/label	http://www.w3.org/2000/01/rdf-schema#label	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLDocumentation/schema.yaml
+/$graph/inputs/_oneOf/0/id	@id	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLInputItem/schema.yaml
+/$graph/inputs/_oneOf/0/inputBinding	https://w3id.org/cwl/cwl#inputBinding	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLInputItem/schema.yaml
+/$graph/inputs/_oneOf/0/type/_oneOf/1/_oneOf/1/type		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLInputStdIn/schema.yaml
+/$graph/inputs/_oneOf/1/_oneOf/1/inputBinding	https://w3id.org/cwl/cwl#inputBinding	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLInputObject/schema.yaml
+/$graph/inputs/_oneOf/1/_oneOf/1/type		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLInputObject/schema.yaml
+/$graph/intent	https://w3id.org/cwl/cwl#Process/intent	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLProcessFields/schema.yaml
+/$graph/outputs	https://w3id.org/cwl/cwl#outputs	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLProcessFields/schema.yaml
+/$graph/outputs/_oneOf/0/id	@id	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLOutputItem/schema.yaml
+/$graph/outputs/_oneOf/0/outputBinding	https://w3id.org/cwl/cwl#outputBinding	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLOutputItem/schema.yaml
+/$graph/outputs/_oneOf/0/outputBinding/glob	https://w3id.org/cwl/cwl#CommandOutputBinding/glob	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/OutputBinding/schema.yaml
+/$graph/outputs/_oneOf/0/type	https://w3id.org/cwl/salad#type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLOutputItem/schema.yaml
+/$graph/outputs/_oneOf/0/type/_oneOf/1/_oneOf/1/type		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLOutputStdOut/schema.yaml
+/$graph/outputs/_oneOf/0/type/_oneOf/2/_oneOf/1/type		https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLOutputStdErr/schema.yaml
+/$graph/outputs/_oneOf/1/_oneOf/1/outputBinding	https://w3id.org/cwl/cwl#outputBinding	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLOutputObject/schema.yaml
+/$graph/outputs/_oneOf/1/_oneOf/1/type	https://w3id.org/cwl/salad#type	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLOutputObject/schema.yaml
+/$graph/requirements	https://w3id.org/cwl/cwl#requirements	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLProcessFields/schema.yaml
+/$graph/scatter	https://w3id.org/cwl/cwl#scatter	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLProcessFields/schema.yaml
+/$graph/scatterMethod	https://w3id.org/cwl/cwl#scatterMethod	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLProcessFields/schema.yaml
+/$graph/stderr	https://w3id.org/cwl/cwl#stderr	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLProcessFields/schema.yaml
+/$graph/stdin	https://w3id.org/cwl/cwl#stdin	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLProcessFields/schema.yaml
+/$graph/stdout	https://w3id.org/cwl/cwl#stdout	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLProcessFields/schema.yaml
+/$graph/s:keywords	https://schema.org/keywords	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLMetadata/schema.yaml
+/$graph/version	https://w3id.org/cwl/cwl#SoftwarePackage/version	https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLMetadata/schema.yaml
+/$graph/class	@type	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:name	https://schema.org/name	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:description	https://schema.org/description	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:dateCreated	https://schema.org/dateCreated	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:dateModified	https://schema.org/dateModified	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:softwareVersion	https://schema.org/softwareVersion	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:keywords	https://schema.org/keywords	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:keywords/_oneOf/0/_oneOf/1/s:name	https://schema.org/name	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:keywords/_oneOf/0/_oneOf/1/s:description	https://schema.org/description	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:keywords/_oneOf/0/_oneOf/1/s:termCode	https://schema.org/termCode	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:keywords/_oneOf/0/_oneOf/1/s:inDefinedTermSet	https://schema.org/inDefinedTermSet	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:license	https://schema.org/license	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:license/_oneOf/0/_oneOf/1/s:name	https://schema.org/name	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:license/_oneOf/0/_oneOf/1/s:url	https://schema.org/url	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:license/_oneOf/0/_oneOf/1/s:identifier	https://schema.org/identifier	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author	https://schema.org/author	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author/_oneOf/0/_oneOf/0/s:givenName	https://schema.org/givenName	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author/_oneOf/0/_oneOf/0/s:familyName	https://schema.org/familyName	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author/_oneOf/0/_oneOf/0/s:name	https://schema.org/name	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author/_oneOf/0/_oneOf/0/s:email	https://schema.org/email	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author/_oneOf/0/_oneOf/0/s:identifier	https://schema.org/identifier	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author/_oneOf/0/_oneOf/0/s:affiliation	https://schema.org/affiliation	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author/_oneOf/0/_oneOf/0/s:affiliation/_oneOf/0/s:name	https://schema.org/name	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author/_oneOf/0/_oneOf/0/s:affiliation/_oneOf/0/s:email	https://schema.org/email	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author/_oneOf/0/_oneOf/0/s:affiliation/_oneOf/0/s:identifier	https://schema.org/identifier	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author/_oneOf/0/_oneOf/1/s:roleName	https://schema.org/roleName	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author/_oneOf/0/_oneOf/1/s:startDate	https://schema.org/startDate	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author/_oneOf/0/_oneOf/1/s:additionalType	https://schema.org/additionalType	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author/_oneOf/0/_oneOf/1/s:author	https://schema.org/author	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:author/_oneOf/0/_oneOf/1/s:contributor	https://schema.org/contributor	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:contributor	https://schema.org/contributor	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:softwareHelp	https://schema.org/softwareHelp	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:publisher	https://schema.org/publisher	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:codeRepository	https://schema.org/codeRepository	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:downloadUrl	https://schema.org/downloadUrl	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:isPartOf	https://schema.org/isPartOf	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:isPartOf/s:identifier	https://schema.org/identifier	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml
+/s:isPartOf/s:name	https://schema.org/name	/github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml

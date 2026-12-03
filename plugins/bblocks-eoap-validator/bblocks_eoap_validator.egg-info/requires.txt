@@ -1,0 +1,1 @@
+eoap-validator @ git+https://github.com/eoap/eoap-validator.git@v0.4.0

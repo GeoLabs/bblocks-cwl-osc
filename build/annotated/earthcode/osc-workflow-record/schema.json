@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Open Science Catalogue workflow record",
+  "description": "ESA EarthCODE Open Science Catalogue (OSC) workflow record: an OGC API - Records GeoJSON record\n(`workflows/{id}/record.json`) profiled with the constraints enforced by\nESA-EarthCODE/open-science-catalog-validation (`schemas/workflows/children.json`, `records.json`,\n`catalog.json`, `themes.json`, `contacts.json`, `osc.json`, `license.json`), plus the\n`osc:type`/`osc:status` properties written by Terradue osc-client.\n",
+  "allOf": [
+    {
+      "$ref": "https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/v1/schemas/recordGeoJSON/schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "geometry",
+        "properties",
+        "links"
+      ],
+      "properties": {
+        "type": {
+          "const": "Feature"
+        },
+        "conformsTo": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "contains": {
+            "const": "http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core"
+          }
+        },
+        "properties": {
+          "type": "object",
+          "required": [
+            "type",
+            "title",
+            "osc:project"
+          ],
+          "properties": {
+            "type": {
+              "const": "workflow"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "created": {
+              "$ref": "#/$defs/utcDateTime"
+            },
+            "updated": {
+              "$ref": "#/$defs/utcDateTime"
+            },
+            "keywords": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "themes": {
+              "$ref": "#/$defs/themes"
+            },
+            "formats": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "anyOf": [
+                  {
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "mediaType"
+                    ]
+                  }
+                ]
+              }
+            },
+            "contacts": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "emails": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "value"
+                      ],
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "format": "email"
+                        }
+                      }
+                    }
+                  },
+                  "roles": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            },
+            "license": {
+              "description": "Must be one of the identifiers of the OSC license list (SPDX ids, `proprietary`, `various`, ...).",
+              "$ref": "https://raw.githubusercontent.com/ESA-EarthCODE/open-science-catalog-validation/main/schemas/license.json"
+            },
+            "osc:type": {
+              "const": "workflow"
+            },
+            "osc:project": {
+              "type": "string",
+              "minLength": 1
+            },
+            "osc:status": {
+              "enum": [
+                "planned",
+                "ongoing",
+                "completed"
+              ]
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/oscLink"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "utcDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(\\+00:00|Z)$"
+    },
+    "themes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "concepts",
+          "scheme"
+        ],
+        "properties": {
+          "scheme": {
+            "type": "string",
+            "minLength": 1
+          },
+          "concepts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "oscLink": {
+      "description": "Mirrors `catalog.json#/definitions/links_root_parent_child_2related_via_other` of the OSC validator:\nroot/parent/child/related(STAC) links must be `application/json`, web `related` links `text/html`,\n`via` links one of the listed media types; any other `rel` is free.\n",
+      "type": "object",
+      "required": [
+        "href",
+        "rel"
+      ],
+      "properties": {
+        "href": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rel": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "oneOf": [
+        {
+          "title": "Other link",
+          "properties": {
+            "rel": {
+              "not": {
+                "enum": [
+                  "root",
+                  "parent",
+                  "child",
+                  "related",
+                  "via"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Root/parent/child link",
+          "properties": {
+            "rel": {
+              "enum": [
+                "root",
+                "parent",
+                "child"
+              ]
+            },
+            "type": {
+              "enum": [
+                "application/json"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Related link (STAC)",
+          "properties": {
+            "rel": {
+              "const": "related"
+            },
+            "type": {
+              "enum": [
+                "application/json"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Related link (website)",
+          "properties": {
+            "rel": {
+              "const": "related"
+            },
+            "type": {
+              "enum": [
+                "text/html"
+              ]
+            }
+          }
+        },
+        {
+          "title": "Via link",
+          "properties": {
+            "rel": {
+              "const": "via"
+            },
+            "type": {
+              "enum": [
+                "application/json",
+                "application/pdf",
+                "application/zip",
+                "text/html",
+                "text/plain"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "x-bblocks-metadata": {
+    "itemIdentifier": "geolabs.earthcode.osc-workflow-record",
+    "register": "https://geolabs.github.io/bblocks-cwl-osc/build/register.json",
+    "version": "0.1",
+    "dateOfLastChange": "2026-12-03"
+  }
+}

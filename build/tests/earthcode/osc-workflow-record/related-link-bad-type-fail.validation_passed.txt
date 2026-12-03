@@ -1,0 +1,80 @@
+Validation report for geolabs.earthcode.osc-workflow-record - Open Science Catalogue workflow record
+Generated 2026-12-03T09:00:40.880028+00:00
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using related-link-bad-type-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD related-link-bad-type-fail.jsonld created
+Output Turtle related-link-bad-type-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: {'rel': 'related', 'href': '../../projects/earthcode-tutorial-examples/collection.json', 'type': 'application/geo+json', 'title': 'Project: EarthCODE Tutorial Workshops', 'hreflang': 'en-US'} is not valid under any of the given schemas
+
+Failed validating 'oneOf' in schema['allOf'][1]['properties']['links']['items']:
+    {'description': 'Mirrors '
+                    '`catalog.json#/definitions/links_root_parent_child_2related_via_other` '
+                    'of the OSC validator:\n'
+                    'root/parent/child/related(STAC) links must be '
+                    '`application/json`, web `related` links `text/html`,\n'
+                    '`via` links one of the listed media types; any other '
+                    '`rel` is free.\n',
+     'type': 'object',
+     'required': ['href', 'rel'],
+     'properties': {'href': {'type': 'string', 'minLength': 1},
+                    'rel': {'type': 'string'},
+                    'title': {'type': 'string', 'minLength': 1},
+                    'type': {'type': 'string'}},
+     'oneOf': [{'title': 'Other link',
+                'properties': {'rel': {'not': {'enum': ['root',
+                                                        'parent',
+                                                        'child',
+                                                        'related',
+                                                        'via']}}}},
+               {'title': 'Root/parent/child link',
+                'properties': {'rel': {'enum': ['root', 'parent', 'child']},
+                               'type': {'enum': ['application/json']}}},
+               {'title': 'Related link (STAC)',
+                'properties': {'rel': {'const': 'related'},
+                               'type': {'enum': ['application/json']}}},
+               {'title': 'Related link (website)',
+                'properties': {'rel': {'const': 'related'},
+                               'type': {'enum': ['text/html']}}},
+               {'title': 'Via link',
+                'properties': {'rel': {'const': 'via'},
+                               'type': {'enum': ['application/json',
+                                                 'application/pdf',
+                                                 'application/zip',
+                                                 'text/html',
+                                                 'text/plain']}}}]}
+
+On instance['links'][1]:
+    {'rel': 'related',
+     'href': '../../projects/earthcode-tutorial-examples/collection.json',
+     'type': 'application/geo+json',
+     'title': 'Project: EarthCODE Tutorial Workshops',
+     'hreflang': 'en-US'}
+=== End JSON Schema ===
+
+=== SHACL ===
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl
+Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results
+Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:
+ - Shape rec:testAllVarsInTemplate: *none*
+
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
+Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
+ - Shape geojson:LinkShape: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:FeatureShape: <file:///github/workspace/pattern-1>
+
+=== End SHACL ===
+

@@ -1,0 +1,587 @@
+{
+  "@context": [
+    {
+      "@base": "https://geolabs.github.io/bblocks-cwl-osc"
+    },
+    {
+      "bblocks": "https://www.opengis.net/def/bblocks/",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+      "skos": "http://www.w3.org/2004/02/skos/core#",
+      "dct": "http://purl.org/dc/terms/",
+      "xsd": "http://www.w3.org/2001/XMLSchema#",
+      "prof": "http://www.w3.org/ns/dx/prof/",
+      "dcat": "http://www.w3.org/ns/dcat#",
+      "modspec": "http://www.opengis.net/def/ont/modspec/",
+      "void": "http://rdfs.org/ns/void#",
+      "foaf": "http://xmlns.com/foaf/0.1/",
+      "role": "http://www.w3.org/ns/dx/prof/role/",
+      "shacl": "https://www.w3.org/TR/shacl/",
+      "owl": "http://www.w3.org/2002/07/owl#",
+      "baseURL": "@id",
+      "name": "rdfs:label",
+      "abstract": {
+        "@id": "dct:abstract",
+        "@type": "https://www.w3.org/ns/iana/media-types/text/markdown"
+      },
+      "description": {
+        "@id": "dct:description",
+        "@type": "https://www.w3.org/ns/iana/media-types/text/markdown"
+      },
+      "status": {
+        "@id": "bblocks:status",
+        "@type": "@id",
+        "@context": {
+          "@base": "http://www.opengis.net/def/status/"
+        }
+      },
+      "dateTimeAddition": {
+        "@id": "dct:created",
+        "@type": "xsd:dateTime"
+      },
+      "version": "dct:hasVersion",
+      "dateOfLastChange": {
+        "@id": "dct:modified",
+        "@type": "xsd:date"
+      },
+      "modified": {
+        "@id": "dct:modified",
+        "@type": "xsd:dateTime"
+      },
+      "scope": {
+        "@id": "bblocks:scope",
+        "@type": "@id",
+        "@context": {
+          "@base": "http://www.opengis.net/def/bblocks/scope/"
+        }
+      },
+      "sources": {
+        "@id": "dct:source",
+        "@context": {
+          "title": "rdfs:label",
+          "link": "@id"
+        }
+      },
+      "license": {
+        "@id": "dct:license",
+        "@context": {
+          "name": "rdfs:label",
+          "url": {
+            "@id": "rdfs:seeAlso",
+            "@type": "@id"
+          }
+        }
+      },
+      "schema": {
+        "@id": "prof:hasResource",
+        "@type": "@id"
+      },
+      "ldContext": {
+        "@id": "prof:hasResource",
+        "@type": "@id"
+      },
+      "sourceLdContext": {
+        "@id": "bblocks:hasSourceJsonLdContext",
+        "@type": "@id"
+      },
+      "documentation": {
+        "@id": "dct:description",
+        "@type": "@id",
+        "@container": "@index",
+        "@index": "dct:identifier",
+        "@context": {
+          "mediatype": "dct:format",
+          "url": {
+            "@id": "rdfs:isDefinedBy",
+            "@type": "@id"
+          }
+        }
+      },
+      "rdfs:isDefinedBy": {
+        "@type": "@id"
+      },
+      "hasConcepts": {
+        "@reverse": "skos:inScheme"
+      },
+      "dependsOn": {
+        "@id": "bblocks:dependsOn",
+        "@type": "@id"
+      },
+      "isProfileOf": {
+        "@id": "prof:isProfileOf",
+        "@type": "@id"
+      },
+      "isDescribedBy": {
+        "@id": "http://www.iana.org/assignments/relation/describedby",
+        "@type": "@id"
+      },
+      "hasFormat": {
+        "@id": "dct:hasFormat",
+        "@type": "@id"
+      },
+      "seeAlso": {
+        "@id": "rdfs:seeAlso",
+        "@type": "@id"
+      },
+      "tags": "dcat:keyword",
+      "shaclShapes": {
+        "@id": "prof:hasResource",
+        "@type": "@id"
+      },
+      "validationReport": {
+        "@id": "bblocks:hasValidationReport",
+        "@type": "@id"
+      },
+      "validationPassed": "bblocks:validationPassed",
+      "imports": {
+        "@id": "owl:imports",
+        "@type": "@id"
+      },
+      "conformanceClasses": {
+        "@id": "modspec:class",
+        "@type": "@id"
+      },
+      "requirementClasses": {
+        "@id": "modspec:requirementsClass",
+        "@type": "@id"
+      },
+      "sparqlEndpoint": {
+        "@id": "void:sparqlEndpoint",
+        "@type": "@id"
+      },
+      "viewerURL": {
+        "@id": "foaf:homepage",
+        "@type": "@id"
+      },
+      "dct:conformsTo": {
+        "@type": "@id"
+      },
+      "prof:hasRole": {
+        "@type": "@id"
+      },
+      "prof:hasArtifact": {
+        "@type": "@id"
+      },
+      "rdfs:seeAlso": {
+        "@type": "@id"
+      },
+      "ontology": {
+        "@id": "prof:hasResource",
+        "@type": "@id"
+      },
+      "links": {
+        "@id": "prof:hasResource",
+        "@context": "https://opengeospatial.github.io/bblocks/annotated-schemas/ogc-utils/json-link/context.jsonld"
+      },
+      "concept": {
+        "@id": "skos:closeMatch",
+        "@type": "@id"
+      },
+      "rdfType": {
+        "@id": "rdfs:subClassOf",
+        "@type": "@id"
+      },
+      "resources": {
+        "@id": "prof:hasResource",
+        "@context": {
+          "role": {
+            "@id": "prof:hasRole",
+            "@type": "@id"
+          },
+          "constraints": "role:constraints",
+          "example": "role:example",
+          "guidance": "role:guidance",
+          "mapping": "role:mapping",
+          "schema": "role:schema",
+          "specification": "role:specification",
+          "validation": "role:validation",
+          "vocabulary": "role:vocabulary",
+          "data": "role:data",
+          "requirements": "role:requirements",
+          "terms": "role:terms",
+          "references": "role:references",
+          "ref": {
+            "@id": "prof:hasArtifact",
+            "@type": "@id"
+          },
+          "format": "dct:format",
+          "conformsTo": {
+            "@id": "dct:conformsTo",
+            "@type": "@id"
+          }
+        }
+      }
+    }
+  ],
+  "metaRegistry": "https://w3id.org/ogc/bblocks/meta-register.json",
+  "name": "Building Blocks - EarthCODE CWL Application Package -> Open Science Catalogue building blocks",
+  "abstract": "CWL Application Packages annotated with Schema.org, and a jq transform producing ESA Open Science\nCatalogue workflow records (mapping of Terradue transpiler-mate + osc-client).\n",
+  "modified": "2026-12-03T09:00:09.301721",
+  "tooling": {
+    "bblocks-postprocess": {
+      "commitId": "e94ef29a0c8c541d8c4db2735288bb67960952eb",
+      "shortCommitId": "e94ef29",
+      "date": "2026-12-02T16:53:32+00:00"
+    }
+  },
+  "gitRepository": "https://github.com/GeoLabs/bblocks-cwl-osc",
+  "gitHubRepository": "https://github.com/GeoLabs/bblocks-cwl-osc/blob/master/",
+  "baseURL": "https://geolabs.github.io/bblocks-cwl-osc/",
+  "viewerURL": "https://geolabs.github.io/bblocks-cwl-osc/",
+  "license": {
+    "name": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0"
+  },
+  "validationReport": "https://geolabs.github.io/bblocks-cwl-osc/build/tests/report.html",
+  "validationReportJson": "https://geolabs.github.io/bblocks-cwl-osc/build/tests/report.json",
+  "imports": [
+    "https://opengeospatial.github.io/bblocks/register.json",
+    "https://ogcincubator.github.io/bblocks-cwl/build/register.json",
+    "https://ogcincubator.github.io/bblocks-ogcapi-records/build/register.json"
+  ],
+  "viewer": {
+    "showImported": 0
+  },
+  "validatorPlugins": [
+    {
+      "modules": [
+        {
+          "module": "bblocks_eoap_validator",
+          "validators": [
+            {
+              "class": "EoapValidator",
+              "mimeTypes": [
+                "application/json",
+                "application/x-yaml",
+                "application/cwl",
+                "application/cwl+yaml"
+              ],
+              "fileExtensions": [
+                ".cwl"
+              ]
+            }
+          ]
+        }
+      ],
+      "pip": "./plugins/bblocks-eoap-validator",
+      "urls": [
+        "https://github.com/eoap/eoap-validator"
+      ]
+    }
+  ],
+  "remoteCacheDir": "https://geolabs.github.io/bblocks-cwl-osc/build/annotated/_cache",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://geolabs.github.io/bblocks-cwl-osc/build/register.json",
+      "type": "application/json",
+      "title": "This Building Blocks Register in JSON format"
+    },
+    {
+      "rel": "self",
+      "href": "https://geolabs.github.io/bblocks-cwl-osc/build/bblocks.ttl",
+      "type": "text/turtle",
+      "title": "This Building Blocks Register in RDF Turtle format"
+    },
+    {
+      "rel": "self",
+      "href": "https://geolabs.github.io/bblocks-cwl-osc/build/bblocks.jsonld",
+      "type": "application/ld+json",
+      "title": "This Building Blocks Register in JSON-LD format"
+    }
+  ],
+  "@type": [
+    "skos:ConceptScheme",
+    "dcat:Catalog",
+    "bblocks:BBlocksRegister"
+  ],
+  "skos:prefLabel": "Building Blocks - EarthCODE CWL Application Package -> Open Science Catalogue building blocks",
+  "hasConcepts": [
+    {
+      "itemIdentifier": "geolabs.earthcode.osc-workflow-record",
+      "name": "Open Science Catalogue workflow record",
+      "abstract": "ESA EarthCODE Open Science Catalogue workflow record (`workflows/{id}/record.json`): an OGC API - Records GeoJSON record profiled with the rules of the OSC validator and the `osc:*` properties written by Terradue osc-client.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-03T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "tags": [
+        "EarthCODE",
+        "Open Science Catalogue",
+        "OGC API - Records",
+        "workflow"
+      ],
+      "group": "EarthCODE",
+      "isProfileOf": [
+        "bblocks://ogc.api.records.v1.schemas.recordGeoJSON"
+      ],
+      "sources": [
+        {
+          "title": "OSC validation schemas (ESA-EarthCODE/open-science-catalog-validation)",
+          "link": "https://github.com/ESA-EarthCODE/open-science-catalog-validation/tree/main/schemas"
+        },
+        {
+          "title": "OSC metadata repository (workflows)",
+          "link": "https://github.com/ESA-EarthCODE/open-science-catalog-metadata/tree/main/workflows"
+        },
+        {
+          "title": "OSC STAC extension",
+          "link": "https://github.com/stac-extensions/osc"
+        },
+        {
+          "title": "osc-client (Terradue) - models.py / workflow.py",
+          "link": "https://github.com/Terradue/osc-client"
+        },
+        {
+          "title": "EarthCODE - contribute to the OSC manually",
+          "link": "https://esa-earthcode.github.io/examples/osc-pr-manual"
+        }
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.api.records.v1.schemas.linkTemplate",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.api.records.v1.schemas.recordGeoJSON"
+      ],
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "dateOfLastChange": "2026-12-03",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/osc-workflow-record/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/osc-workflow-record/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://geolabs.github.io/bblocks-cwl-osc/_sources/osc-workflow-record/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/osc-workflow-record/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/osc-workflow-record/resolvedProperties.json",
+      "sourceFiles": "https://geolabs.github.io/bblocks-cwl-osc/_sources/osc-workflow-record/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/GeoLabs/bblocks-cwl-osc/blob/master/build/tests/earthcode/osc-workflow-record/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://geolabs.github.io/bblocks-cwl-osc/build/generateddocs/markdown/earthcode/osc-workflow-record/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://geolabs.github.io/bblocks-cwl-osc/build/generateddocs/json-full/earthcode/osc-workflow-record/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://geolabs.github.io/bblocks-cwl-osc/bblock/geolabs.earthcode.osc-workflow-record"
+        }
+      },
+      "@id": "bblocks://geolabs.earthcode.osc-workflow-record",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Open Science Catalogue workflow record",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://geolabs.github.io/bblocks-cwl-osc/"
+      }
+    },
+    {
+      "itemIdentifier": "geolabs.earthcode.cwl-app-package",
+      "name": "CWL Application Package with Schema.org metadata (OSC-ready)",
+      "abstract": "OGC EO Application Package (CWL `$graph` with a `Workflow`) annotated with root-level Schema.org `SoftwareApplication` metadata, as consumed by Terradue transpiler-mate / osc-client. Ships a jq transform producing an ESA Open Science Catalogue workflow record.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-03T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "tags": [
+        "CWL",
+        "Application Package",
+        "EarthCODE",
+        "Open Science Catalogue",
+        "schema.org"
+      ],
+      "group": "EarthCODE",
+      "sources": [
+        {
+          "title": "OGC Best Practice for Earth Observation Application Package (20-089r1)",
+          "link": "https://docs.ogc.org/bp/20-089r1.html"
+        },
+        {
+          "title": "Transpiler Mate - CWL metadata conventions",
+          "link": "https://terradue.github.io/transpiler-mate/explanation/cwl-metadata-conventions/"
+        },
+        {
+          "title": "Transpiler Mate - OGC API Records crosswalk",
+          "link": "https://terradue.github.io/transpiler-mate/reference/crosswalks/ogc-record/"
+        },
+        {
+          "title": "osc-client (Terradue)",
+          "link": "https://github.com/Terradue/osc-client"
+        },
+        {
+          "title": "EOAP application package patterns (pattern-1)",
+          "link": "https://eoap.github.io/application-package-patterns/pattern-1"
+        }
+      ],
+      "seeAlso": [
+        "bblocks://ogc.cwl.v1_2_1.CWL",
+        "bblocks://ogc.osc.application-package"
+      ],
+      "dependsOn": [
+        "bblocks://geolabs.earthcode.osc-workflow-record",
+        "bblocks://ogc.cwl.v1_2_1.CWLGraphItem"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.api.records.v1.schemas.linkTemplate",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      "dateOfLastChange": "2026-12-03",
+      "ldContext": {
+        "prof:hasArtifact": "https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/cwl-app-package/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/cwl-app-package/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/cwl-app-package/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://geolabs.github.io/bblocks-cwl-osc/_sources/cwl-app-package/schema.yaml",
+      "sourceLdContext": "https://geolabs.github.io/bblocks-cwl-osc/_sources/cwl-app-package/context.jsonld",
+      "resolvedSchemaProperties": "https://geolabs.github.io/bblocks-cwl-osc/build/annotated/earthcode/cwl-app-package/resolvedProperties.json",
+      "sourceFiles": "https://geolabs.github.io/bblocks-cwl-osc/_sources/cwl-app-package/",
+      "validationPassed": false,
+      "testOutputs": "https://github.com/GeoLabs/bblocks-cwl-osc/blob/master/build/tests/earthcode/cwl-app-package/",
+      "transforms": [
+        {
+          "id": "cwl-to-osc-workflow",
+          "description": "Converts a Schema.org-annotated CWL Application Package (JSON form) into an ESA Open Science\nCatalogue workflow record (OGC API Records GeoJSON + `osc:*` properties), reproducing the\nmapping of Terradue transpiler-mate (`ogcrecord`) followed by osc-client (`workflow`).\nDeterministic: no random UUID and no \"now\" timestamp (see the block description for all deviations).\n\nInput may also be a wrapper `{\"cwl\": <CWL>, \"osc\": {\"id\", \"project\": {\"id\", \"name\"}, \"source\",\n\"ogcApiProcessesEndpoint\", \"geobrowserEndpoint\", \"status\", \"updated\"}}` mirroring osc-client CLI options.\n",
+          "type": "jq",
+          "ref": "https://geolabs.github.io/bblocks-cwl-osc/_sources/cwl-app-package/transforms/cwl-to-osc-workflow.jq",
+          "inputs": {
+            "mediaTypes": [
+              {
+                "mimeType": "application/json",
+                "label": "JSON",
+                "defaultExtension": "json"
+              }
+            ]
+          },
+          "outputs": {
+            "mediaTypes": [
+              {
+                "mimeType": "application/geo+json",
+                "defaultExtension": "json",
+                "label": "GeoJSON"
+              }
+            ],
+            "profiles": [
+              "bblocks://geolabs.earthcode.osc-workflow-record"
+            ]
+          },
+          "code": "# CWL Application Package (schema.org-annotated) -> ESA Open Science Catalogue workflow record\n#\n# Re-implements, deterministically, the chain used by Terradue tools:\n#   1. transpiler-mate  OgcRecordsTranspiler.transpile()          (schema.org -> OGC API Records)\n#   2. osc-client       load_record_geojson()                     (geometry, languages, project/root links)\n#   3. osc-client       workflow.execute()                        (osc:* properties, parent/application/... links)\n#\n# Input: either the CWL document itself (JSON form), or a wrapper\n#   { \"cwl\": <CWL document>, \"osc\": { \"id\", \"project\": {\"id\",\"name\"}, \"source\",\n#     \"ogcApiProcessesEndpoint\", \"geobrowserEndpoint\", \"status\", \"updated\" } }\n# whose \"osc\" members play the role of osc-client's CLI options and take precedence over values\n# read from the CWL document.\n#\n# Deviations from transpiler-mate/osc-client (by design, to stay deterministic) are listed in\n# description.md. Items tagged [EXT] are NOT produced by the Terradue tools.\n\ndef as_array: if . == null then [] elif type == \"array\" then . else [.] end;\ndef prune: walk(if type == \"object\" then with_entries(select(.value != null)) else . end);\ndef to_dt:\n  if . == null then null\n  elif test(\"^[0-9]{4}-[0-9]{2}-[0-9]{2}$\") then . + \"T00:00:00Z\"\n  else . end;\ndef strip_hash: if type == \"string\" then ltrimstr(\"#\") else . end;\n\ndef GCMD_SCHEME: \"https://gcmd.earthdata.nasa.gov/kms/concepts/concept_scheme/sciencekeywords\";\ndef OSC_THEME_SCHEME: \"https://github.com/stac-extensions/osc#theme\";\n\n(if type == \"object\" and has(\"cwl\") and (has(\"cwlVersion\") | not)\n then {doc: .cwl, p: (.osc // {})}\n else {doc: ., p: {}} end) as $in\n| $in.doc as $doc\n| $in.p as $p\n\n# prefix bound to schema.org in $namespaces (transpiler-mate relies on $namespaces as JSON-LD expandContext)\n| (($doc[\"$namespaces\"] // {}) | to_entries\n   | map(select((.value | type) == \"string\" and (.value | test(\"^https?://schema\\\\.org/?$\"))))\n   | (.[0].key // \"s\")) as $s\n\n| def sv($k): .[$s + \":\" + $k];\n  def is_a($t): ((.[\"@type\"] // null) | as_array | any(. == ($s + \":\" + $t) or . == (\"https://schema.org/\" + $t) or . == (\"http://schema.org/\" + $t)));\n\n  # ---- main Workflow (process id) ----\n  (($doc[\"$graph\"] // [$doc]) | as_array) as $graph\n| ($graph | map(select(.class == \"Workflow\"))) as $wfs\n| ((if $p.id then ($wfs | map(select((.id | strip_hash) == $p.id)) | .[0]) else null end)\n   // $wfs[0] // $graph[0]) as $main\n| ($p.id // ($main.id | strip_hash)) as $id\n\n  # ---- dates ----\n| ($doc | sv(\"dateCreated\") | tostring? // null | to_dt) as $created\n| ($p.updated // ($doc | sv(\"dateModified\") | to_dt) // $created) as $updated\n\n  # ---- keywords / themes ----\n| ($doc | sv(\"keywords\") | as_array) as $kw\n| ($kw | map(select(type == \"string\"))) as $plain\n| ($kw | map(select(type == \"object\" and is_a(\"DefinedTerm\")\n                    and (sv(\"inDefinedTermSet\") == GCMD_SCHEME) and (sv(\"termCode\") != null)))) as $gcmd\n| ($kw | map(select(type == \"object\" and is_a(\"DefinedTerm\")\n                    and (sv(\"inDefinedTermSet\") == OSC_THEME_SCHEME) and (sv(\"termCode\") != null)))) as $osct\n| ( ($gcmd | map({scheme: GCMD_SCHEME,\n                  concepts: [{id: (sv(\"name\") // sv(\"termCode\")), title: (sv(\"name\") // sv(\"termCode\")),\n                              description: sv(\"description\")}]}))\n    + (if ($osct | length) > 0\n       then [{scheme: OSC_THEME_SCHEME, concepts: ($osct | map({id: sv(\"termCode\")}))}]   # [EXT]\n       else [] end) ) as $themes\n\n  # ---- contacts (s:author: Person or Role wrapping a Person) ----\n| ($doc | sv(\"author\") | as_array | map(\n      (if is_a(\"Role\") then {pos: sv(\"roleName\"), who: (sv(\"author\") | as_array | .[0])}\n       else {pos: null, who: .} end) as $r\n    | $r.who as $w\n    | {\n        identifier: ($w | sv(\"identifier\")),\n        name: (if ($w | sv(\"familyName\")) != null or ($w | sv(\"givenName\")) != null\n               then \"\\($w | sv(\"familyName\")), \\($w | sv(\"givenName\"))\"\n               else ($w | sv(\"name\")) end),\n        position: $r.pos,\n        organization: ($w | sv(\"affiliation\") | as_array | .[0] | if . == null then null else sv(\"name\") end),\n        emails: ($w | sv(\"email\") | if . == null then null else [{value: .}] end)\n      })) as $contacts\n\n  # ---- license ----\n| ($doc | sv(\"license\") | as_array | map(\n      if type == \"object\" then\n        (sv(\"identifier\")\n         // (sv(\"url\") | if . != null and test(\"spdx\\\\.org/licenses/\") then capture(\"licenses/(?<i>[^/]+?)(\\\\.html|\\\\.json)?$\").i else . end)\n         // sv(\"name\"))\n      else tostring end) | map(select(. != null))\n  | if length > 0 then join(\": \") else null end) as $license\n\n  # ---- OSC project (osc-client --project-id / --project-name, or s:isPartOf [EXT]) ----\n| ($doc | sv(\"isPartOf\") | as_array | map(select(type == \"object\")) | .[0]) as $partOf\n| ($p.project.id // ($partOf | if . == null then null else sv(\"identifier\") end)) as $projectId\n| ($p.project.name // ($partOf | if . == null then null else sv(\"name\") end) // $projectId) as $projectName\n\n| ($doc | sv(\"name\")) as $title\n| ($p.source // ($doc | sv(\"downloadUrl\")) // ($id + \".cwl\")) as $source\n| {code: \"en-US\", name: \"English (United States)\", alternate: \"English (United States)\"} as $lang\n\n  # ---- links, in the order the Terradue chain appends them ----\n| (\n    # transpiler-mate: s:softwareHelp -> rel=via\n    ($doc | sv(\"softwareHelp\") | as_array | map(\n       {rel: \"via\", hreflang: \"en\", title: sv(\"name\"), href: (sv(\"url\") | tostring),\n        created: $created, updated: $updated}))\n    # osc-client load_record_geojson\n    + (if $projectId then [{rel: \"related\", href: \"../../projects/\\($projectId)/collection.json\",\n                            type: \"application/json\", title: \"Project: \\($projectName)\", hreflang: \"en-US\"}]\n       else [] end)\n    + [{rel: \"root\", href: \"../../catalog.json\", type: \"application/json\",\n        title: \"Open Science Catalog\", hreflang: \"en-US\"}]\n    # osc-client workflow.execute\n    + [{rel: \"parent\", href: \"../catalog.json\", type: \"application/json\", title: \"Workflows\", hreflang: \"en-US\"},\n       {rel: \"application\", href: $source, type: \"application/cwl\", title: $title, hreflang: \"en-US\",\n        created: $created, updated: $created},\n       {rel: \"application-platform\", href: \"https://cwltool.readthedocs.io/en/latest/\", type: \"text/html\",\n        title: \"cwltool\", hreflang: \"en-US\"}]\n    + (if $p.ogcApiProcessesEndpoint then\n         [{rel: \"via\", href: \"\\($p.ogcApiProcessesEndpoint)/processes/\\($id)\", type: \"application/json\",\n           title: \"OGC API Processes - Process: \\($id)\", hreflang: \"en-US\"}] else [] end)\n    + (if $p.geobrowserEndpoint then\n         [{rel: \"alternate\", href: \"\\($p.geobrowserEndpoint)/processes/\\($id)\", type: \"text/html\",\n           title: \"GEP Geobrowser - Process: \\($id)\", hreflang: \"en-US\"}] else [] end)\n    # [EXT] OSC theme catalogs, as in records of the OSC metadata repository\n    + ($osct | map({rel: \"related\", href: \"../../themes/\\(sv(\"termCode\"))/catalog.json\", type: \"application/json\",\n                    title: \"Theme: \\(sv(\"name\") // sv(\"termCode\"))\"}))\n    # [EXT] source repository, as rel=vcs in records of the OSC metadata repository\n    + ($doc | sv(\"codeRepository\") | if . == null then [] else\n         [{rel: \"vcs\", href: ., title: \"Git source repository\", \"vcs:type\": \"git\"}] end)\n  ) as $links\n\n| {\n    id: $id,\n    type: \"Feature\",\n    geometry: {type: \"MultiPoint\", coordinates: [[-180.0, -90.0, 180.0, 90.0]]},\n    conformsTo: [\"http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core\"],\n    properties: {\n      version: \"1\",\n      created: $created,\n      updated: $updated,\n      type: \"workflow\",\n      title: $title,\n      description: ($doc | sv(\"description\") | if . == \"\" then null else . end),\n      keywords: (if ($plain | length) > 0 then $plain else null end),\n      themes: (if ($themes | length) > 0 then $themes else null end),\n      language: $lang,\n      languages: [$lang],\n      resourceLanguages: [$lang],\n      formats: [{name: \"CWL\", mediaType: \"application/cwl\"}],\n      contacts: (if ($contacts | length) > 0 then $contacts else null end),\n      license: $license,\n      \"osc:type\": \"workflow\",\n      \"osc:project\": $projectId,\n      \"osc:status\": ($p.status // \"completed\")\n    },\n    links: $links\n  }\n| prune\n"
+        }
+      ],
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://geolabs.github.io/bblocks-cwl-osc/build/generateddocs/markdown/earthcode/cwl-app-package/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://geolabs.github.io/bblocks-cwl-osc/build/generateddocs/json-full/earthcode/cwl-app-package/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://geolabs.github.io/bblocks-cwl-osc/bblock/geolabs.earthcode.cwl-app-package"
+        }
+      },
+      "@id": "bblocks://geolabs.earthcode.cwl-app-package",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "CWL Application Package with Schema.org metadata (OSC-ready)",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isProfileOf": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://geolabs.github.io/bblocks-cwl-osc/"
+      }
+    }
+  ],
+  "skos:hasTopConcept": [
+    {
+      "@id": "bblocks://geolabs.earthcode.osc-workflow-record"
+    },
+    {
+      "@id": "bblocks://geolabs.earthcode.cwl-app-package"
+    }
+  ]
+}

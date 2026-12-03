@@ -1,0 +1,80 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix ns1: <http://www.iana.org/assignments/> .
+@prefix ns2: <osc:> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rec: <https://www.opengis.net/def/ogc-api/records/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<file:///github/workspace/oilspill_pipeline_medslik_157> a <file:///github/workspace/workflow>,
+        geojson:Feature ;
+    dct:conformsTo <http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core> ;
+    dct:created "2024-12-01T00:00:00Z" ;
+    dct:description "Sentinel-1 Oil Spill Object Detection Pipeline using Deep Learning tecniques" ;
+    dct:modified "2026-12-03T09:42:08.860992Z" ;
+    dct:title "Sentinel-1 Oil Spill Object Detection Pipeline 1-2-3-5" ;
+    rdfs:seeAlso [ rdfs:label "Project: EH26 Application Package to OSC" ;
+            dct:format "application/json" ;
+            dct:language "en-US" ;
+            ns1:relation <http://www.iana.org/assignments/relation/related> ;
+            oa:hasTarget <file:///projects/eh26-proj-apkg-osc/collection.json> ],
+        [ rdfs:label "OGC API Processes - Process: oilspill_pipeline_medslik_157" ;
+            dct:format "application/json" ;
+            dct:language "en-US" ;
+            ns1:relation <http://www.iana.org/assignments/relation/via> ;
+            oa:hasTarget <https://earthcode.hackfest2026.geolabs.fr/ogc-api/processes/oilspill_pipeline_medslik_157> ],
+        [ rdfs:label "GEP Geobrowser - Process: oilspill_pipeline_medslik_157" ;
+            dct:format "text/html" ;
+            dct:language "en-US" ;
+            ns1:relation <http://www.iana.org/assignments/relation/alternate> ;
+            oa:hasTarget <https://earthcode.hackfest2026.geolabs.fr/geobrowser/processes/oilspill_pipeline_medslik_157> ],
+        [ rdfs:label "Help" ;
+            dct:created "2024-12-01T00:00:00Z" ;
+            dct:language "en" ;
+            dct:modified "2026-12-03T09:42:08.860974Z" ;
+            ns1:relation <http://www.iana.org/assignments/relation/via> ;
+            oa:hasTarget <https://inesctec.pt/> ],
+        [ rdfs:label "Open Science Catalog" ;
+            dct:format "application/json" ;
+            dct:language "en-US" ;
+            ns1:relation <http://www.iana.org/assignments/relation/root> ;
+            oa:hasTarget <file:///catalog.json> ],
+        [ rdfs:label "cwltool" ;
+            dct:format "text/html" ;
+            dct:language "en-US" ;
+            ns1:relation <http://www.iana.org/assignments/relation/application-platform> ;
+            oa:hasTarget <https://cwltool.readthedocs.io/en/latest/> ],
+        [ rdfs:label "Workflows" ;
+            dct:format "application/json" ;
+            dct:language "en-US" ;
+            ns1:relation <http://www.iana.org/assignments/relation/parent> ;
+            oa:hasTarget <file:///github/catalog.json> ],
+        [ rdfs:label "Sentinel-1 Oil Spill Object Detection Pipeline 1-2-3-5" ;
+            dct:created "2024-12-01T00:00:00Z" ;
+            dct:format "application/cwl" ;
+            dct:language "en-US" ;
+            dct:modified "2024-12-01T00:00:00Z" ;
+            ns1:relation <http://www.iana.org/assignments/relation/application> ;
+            oa:hasTarget <https://raw.githubusercontent.com/GeoLabs/bblocks-cwl-osc/master/_sources/cwl-app-package/examples/medslik-157.json> ] ;
+    dcat:contactPoint [ ],
+        [ ] ;
+    dcat:keyword "SAR",
+        "Sentinel-1",
+        "deep learning",
+        "object detection",
+        "oil spill" ;
+    dcat:license "MIT" ;
+    geojson:geometry [ a geojson:MultiPoint ;
+            geojson:coordinates ( ( -180 -90 180 90 ) ) ] ;
+    rec:format [ rec:mediaType "application/cwl" ;
+            rec:name "CWL" ] ;
+    rec:language [ ] ;
+    rec:languages [ ] ;
+    rec:resourceLanguages [ ] ;
+    ns2:project "eh26-proj-apkg-osc" ;
+    ns2:status "completed" ;
+    ns2:type "workflow" .
+

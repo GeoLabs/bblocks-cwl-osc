@@ -1,0 +1,9 @@
+path
+/properties/type
+/properties/contacts/name
+/properties/contacts/emails
+/properties/contacts/emails/value
+/properties/contacts/roles
+/properties/osc:type
+/properties/osc:project
+/properties/osc:status

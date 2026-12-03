@@ -1,0 +1,86 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix ns1: <osc:> .
+@prefix ns2: <http://www.iana.org/assignments/> .
+@prefix ns3: <vcs:> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rec: <https://www.opengis.net/def/ogc-api/records/> .
+@prefix thns: <https://w3id.org/ogc/stac/themes/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<file:///github/workspace/pattern-1> a <file:///github/workspace/workflow>,
+        geojson:Feature ;
+    dct:conformsTo <http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core> ;
+    dct:created "2025-01-01T00:00:00Z" ;
+    dct:description """* one input parameter of type `Directory`
+* one output parameter of type `Directory`
+
+  This scenario typically takes one input, applies an algorithm and produces a result
+
+Implementation: delineate water bodies using NDWI and Otsu automatic threshold taking as input a Landsat-8/9 acquisition
+""" ;
+    dct:modified "2025-01-01T00:00:00Z" ;
+    dct:title "Pattern 1 - Water bodies detection based on NDWI and the otsu threshold" ;
+    rdfs:seeAlso [ rdfs:label "Open Science Catalog" ;
+            dct:format "application/json" ;
+            dct:language "en-US" ;
+            ns2:relation <http://www.iana.org/assignments/relation/root> ;
+            oa:hasTarget <file:///catalog.json> ],
+        [ rdfs:label "Git source repository" ;
+            ns2:relation <http://www.iana.org/assignments/relation/vcs> ;
+            oa:hasTarget <https://github.com/eoap/application-package-patterns> ;
+            ns3:type "git" ],
+        [ rdfs:label "User Manual" ;
+            dct:created "2025-01-01T00:00:00Z" ;
+            dct:language "en" ;
+            dct:modified "2025-01-01T00:00:00Z" ;
+            ns2:relation <http://www.iana.org/assignments/relation/via> ;
+            oa:hasTarget <https://eoap.github.io/application-package-patterns/pattern-1/> ],
+        [ rdfs:label "cwltool" ;
+            dct:format "text/html" ;
+            dct:language "en-US" ;
+            ns2:relation <http://www.iana.org/assignments/relation/application-platform> ;
+            oa:hasTarget <https://cwltool.readthedocs.io/en/latest/> ],
+        [ rdfs:label "Workflows" ;
+            dct:format "application/json" ;
+            dct:language "en-US" ;
+            ns2:relation <http://www.iana.org/assignments/relation/parent> ;
+            oa:hasTarget <file:///github/catalog.json> ],
+        [ rdfs:label "Theme: Land" ;
+            dct:format "application/json" ;
+            ns2:relation <http://www.iana.org/assignments/relation/related> ;
+            oa:hasTarget <file:///themes/land/catalog.json> ],
+        [ rdfs:label "Pattern 1 - Water bodies detection based on NDWI and the otsu threshold" ;
+            dct:created "2025-01-01T00:00:00Z" ;
+            dct:format "application/cwl" ;
+            dct:language "en-US" ;
+            dct:modified "2025-01-01T00:00:00Z" ;
+            ns2:relation <http://www.iana.org/assignments/relation/application> ;
+            oa:hasTarget <https://raw.githubusercontent.com/eoap/application-package-patterns/main/cwl-workflow/pattern-1.cwl> ],
+        [ rdfs:label "Project: EarthCODE Tutorial Workshops" ;
+            dct:format "application/json" ;
+            dct:language "en-US" ;
+            ns2:relation <http://www.iana.org/assignments/relation/related> ;
+            oa:hasTarget <file:///projects/earthcode-tutorial-examples/collection.json> ] ;
+    dcat:contactPoint [ ],
+        [ ] ;
+    dcat:keyword "CWL",
+        "Earth Observation",
+        "Workflow" ;
+    dcat:license "Apache-2.0" ;
+    geojson:geometry [ a geojson:MultiPoint ;
+            geojson:coordinates ( ( -180 -90 180 90 ) ) ] ;
+    rec:format [ rec:mediaType "application/cwl" ;
+            rec:name "CWL" ] ;
+    rec:language [ ] ;
+    rec:languages [ ] ;
+    rec:resourceLanguages [ ] ;
+    rec:themes [ thns:concepts [ thns:id "land" ] ;
+            thns:scheme "https://github.com/stac-extensions/osc#theme" ] ;
+    ns1:project "earthcode-tutorial-examples" ;
+    ns1:status "completed" ;
+    ns1:type "workflow" .
+

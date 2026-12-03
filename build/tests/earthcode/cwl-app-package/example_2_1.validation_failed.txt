@@ -1,0 +1,188 @@
+Validation report for geolabs.earthcode.cwl-app-package - CWL Application Package with Schema.org metadata (OSC-ready)
+Generated 2026-12-03T09:00:52.113568+00:00
+=== Files ===
+Using examples/medslik-157.json from examples
+JSON-LD context is present - uplifting
+Output JSON-LD example_2_1.jsonld created
+Output Turtle example_2_1.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: 'expressionLib' is a required property
+
+Failed validating 'required' in schema[0]['properties']['InlineJavascriptRequirement']:
+    {'additionalProperties': False,
+     'description': 'Indicates that the workflow platform must support '
+                    'inline Javascript expressions.\n'
+                    '\n'
+                    'If this requirement is not present, the workflow '
+                    'platform must not perform expression interpolation\n'
+                    '(see also: '
+                    'https://www.commonwl.org/v1.2/CommandLineTool.html#InlineJavascriptRequirement).\n',
+     'properties': {'class': {'enum': ['InlineJavascriptRequirement'],
+                              'type': 'string',
+                              'x-jsonld-id': '@type'},
+                    'expressionLib': {'description': 'Additional code '
+                                                     'fragments that will '
+                                                     'also be inserted '
+                                                     'before executing the '
+                                                     'expression code.\n'
+                                                     'Allows for function '
+                                                     'definitions that may '
+                                                     'be called from CWL '
+                                                     'expressions.\n',
+                                      'items': {'oneOf': [{'type': 'string'},
+                                                          {'additionalProperties': False,
+                                                           'properties': {'$include': {'type': 'string'}},
+                                                           'required': ['$include'],
+                                                           'type': 'object'}],
+                                                'title': 'exp_lib'},
+                                      'title': 'InlineJavascriptLibraries',
+                                      'type': 'array',
+                                      'x-jsonld-id': 'https://w3id.org/cwl/cwl#InlineJavascriptRequirement/expressionLib'}},
+     'required': ['expressionLib'],
+     'title': 'InlineJavascriptRequirement',
+     'type': 'object',
+     'x-jsonld-prefixes': {'cwl': 'https://w3id.org/cwl/cwl#'},
+     'x-bblocks-metadata': {'itemIdentifier': 'ogc.cwl.v1_2_1.requirements.InlineJavascriptRequirement',
+                            'register': 'https://ogcincubator.github.io/bblocks-cwl/build/register.json',
+                            'version': '1.2.1',
+                            'dateOfLastChange': '2026-08-18'}}
+
+On instance['InlineJavascriptRequirement']:
+    {}
+=== End JSON Schema ===
+
+=== SHACL ===
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl
+ - https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLOntology/ontology.ttl
+ - https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/SchemaSaladOntology/ontology.ttl
+Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results
+Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:
+ - Shape rec:testAllVarsInTemplate: *none*
+
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
+Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
+ - Shape geojson:LinkShape: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:FeatureShape: *none*
+
+=== End SHACL ===
+
+=== Plugin ===
+
+--- Plugin: bblocks_eoap_validator.EoapValidator ---
+eoap-validator 0.4.0 on example_2_1.json (entrypoint 'oilspill_pipeline_medslik_157', profiles eoap-package, metadata): passed=213, failed=0, needs-review=106, not-applicable=0, blocked=0 -> OK
+[eoap-validator metadata/TM.METADATA.QUALITY] needs-review at metadata/https://schema.org/citation (line 1): https://schema.org/citation is empty despite satisfying its model type.
+[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.LABEL] needs-review at oilspill_pipeline_medslik_157/steps/step_data_search (line 279): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_data_search' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.DOC] needs-review at oilspill_pipeline_medslik_157/steps/step_data_search (line 279): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_data_search' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.LABEL] needs-review at oilspill_pipeline_medslik_157/steps/step_preprocessing (line 297): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_preprocessing' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.DOC] needs-review at oilspill_pipeline_medslik_157/steps/step_preprocessing (line 297): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_preprocessing' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.LABEL] needs-review at oilspill_pipeline_medslik_157/steps/step_object_detection (line 310): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_object_detection' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.DOC] needs-review at oilspill_pipeline_medslik_157/steps/step_object_detection (line 310): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_object_detection' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.LABEL] needs-review at oilspill_pipeline_medslik_157/steps/step_segmentation (line 324): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_segmentation' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.DOC] needs-review at oilspill_pipeline_medslik_157/steps/step_segmentation (line 324): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_segmentation' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.LABEL] needs-review at oilspill_pipeline_medslik_157/steps/step_medslik (line 338): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_medslik' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.DOC] needs-review at oilspill_pipeline_medslik_157/steps/step_medslik (line 338): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_medslik' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.LABEL] needs-review at oilspill_pipeline_medslik_157/steps/step_netcdf_metadata (line 368): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_netcdf_metadata' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.DOC] needs-review at oilspill_pipeline_medslik_157/steps/step_netcdf_metadata (line 368): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_netcdf_metadata' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.LABEL] needs-review at oilspill_pipeline_medslik_157/steps/step_2stac (line 377): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_2stac' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.DOC] needs-review at oilspill_pipeline_medslik_157/steps/step_2stac (line 377): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_2stac' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/bbox (line 441): CommandLineTool 'datasearch_tool' inputs entry 'bbox' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/use_case_directory (line 447): CommandLineTool 'datasearch_tool' inputs entry 'use_case_directory' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/start_date (line 453): CommandLineTool 'datasearch_tool' inputs entry 'start_date' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/time_interval (line 459): CommandLineTool 'datasearch_tool' inputs entry 'time_interval' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/end_date (line 465): CommandLineTool 'datasearch_tool' inputs entry 'end_date' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/verbose (line 471): CommandLineTool 'datasearch_tool' inputs entry 'verbose' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/debug (line 477): CommandLineTool 'datasearch_tool' inputs entry 'debug' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/asf_username (line 483): CommandLineTool 'datasearch_tool' inputs entry 'asf_username' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/asf_password (line 489): CommandLineTool 'datasearch_tool' inputs entry 'asf_password' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at datasearch_tool/outputs/results (line 497): CommandLineTool 'datasearch_tool' outputs entry 'results' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at datasearch_tool/outputs/results (line 497): CommandLineTool 'datasearch_tool' outputs entry 'results' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at datasearch_tool/outputs/sentinel_list (line 503): CommandLineTool 'datasearch_tool' outputs entry 'sentinel_list' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at datasearch_tool/outputs/sentinel_list (line 503): CommandLineTool 'datasearch_tool' outputs entry 'sentinel_list' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at preprocessing_tool/inputs/use_case_directory (line 627): CommandLineTool 'preprocessing_tool' inputs entry 'use_case_directory' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at preprocessing_tool/inputs/sentinel_list (line 633): CommandLineTool 'preprocessing_tool' inputs entry 'sentinel_list' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at preprocessing_tool/inputs/verbose (line 639): CommandLineTool 'preprocessing_tool' inputs entry 'verbose' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at preprocessing_tool/inputs/debug (line 645): CommandLineTool 'preprocessing_tool' inputs entry 'debug' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at preprocessing_tool/outputs/results (line 653): CommandLineTool 'preprocessing_tool' outputs entry 'results' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at preprocessing_tool/outputs/results (line 653): CommandLineTool 'preprocessing_tool' outputs entry 'results' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at preprocessing_tool/outputs/db_list (line 659): CommandLineTool 'preprocessing_tool' outputs entry 'db_list' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at preprocessing_tool/outputs/db_list (line 659): CommandLineTool 'preprocessing_tool' outputs entry 'db_list' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at object_detection_tool/inputs/use_case_directory (line 796): CommandLineTool 'object_detection_tool' inputs entry 'use_case_directory' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at object_detection_tool/inputs/db_list (line 802): CommandLineTool 'object_detection_tool' inputs entry 'db_list' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at object_detection_tool/inputs/range (line 808): CommandLineTool 'object_detection_tool' inputs entry 'range' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at object_detection_tool/inputs/verbose (line 814): CommandLineTool 'object_detection_tool' inputs entry 'verbose' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at object_detection_tool/inputs/debug (line 820): CommandLineTool 'object_detection_tool' inputs entry 'debug' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at object_detection_tool/outputs/results (line 828): CommandLineTool 'object_detection_tool' outputs entry 'results' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at object_detection_tool/outputs/results (line 828): CommandLineTool 'object_detection_tool' outputs entry 'results' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at object_detection_tool/outputs/png_output_path (line 834): CommandLineTool 'object_detection_tool' outputs entry 'png_output_path' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at object_detection_tool/outputs/png_output_path (line 834): CommandLineTool 'object_detection_tool' outputs entry 'png_output_path' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at object_detection_tool/outputs/csv_output_path (line 840): CommandLineTool 'object_detection_tool' outputs entry 'csv_output_path' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at object_detection_tool/outputs/csv_output_path (line 840): CommandLineTool 'object_detection_tool' outputs entry 'csv_output_path' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at segmentation_tool/inputs/use_case_directory (line 986): CommandLineTool 'segmentation_tool' inputs entry 'use_case_directory' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at segmentation_tool/inputs/sentinel_list (line 992): CommandLineTool 'segmentation_tool' inputs entry 'sentinel_list' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at segmentation_tool/inputs/png_output_path (line 998): CommandLineTool 'segmentation_tool' inputs entry 'png_output_path' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at segmentation_tool/inputs/csv_output_path (line 1004): CommandLineTool 'segmentation_tool' inputs entry 'csv_output_path' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at segmentation_tool/inputs/delete (line 1010): CommandLineTool 'segmentation_tool' inputs entry 'delete' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at segmentation_tool/inputs/verbose (line 1016): CommandLineTool 'segmentation_tool' inputs entry 'verbose' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at segmentation_tool/inputs/debug (line 1022): CommandLineTool 'segmentation_tool' inputs entry 'debug' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at segmentation_tool/outputs/results (line 1030): CommandLineTool 'segmentation_tool' outputs entry 'results' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at segmentation_tool/outputs/results (line 1030): CommandLineTool 'segmentation_tool' outputs entry 'results' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/use_case_directory (line 1191): CommandLineTool 'medslik_tool' inputs entry 'use_case_directory' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/cont_slick (line 1197): CommandLineTool 'medslik_tool' inputs entry 'cont_slick' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/cont_slick (line 1197): CommandLineTool 'medslik_tool' inputs entry 'cont_slick' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/sat (line 1201): CommandLineTool 'medslik_tool' inputs entry 'sat' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/sat (line 1201): CommandLineTool 'medslik_tool' inputs entry 'sat' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/use_high_res (line 1205): CommandLineTool 'medslik_tool' inputs entry 'use_high_res' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/use_high_res (line 1205): CommandLineTool 'medslik_tool' inputs entry 'use_high_res' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/min_lon (line 1209): CommandLineTool 'medslik_tool' inputs entry 'min_lon' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/min_lon (line 1209): CommandLineTool 'medslik_tool' inputs entry 'min_lon' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/max_lon (line 1213): CommandLineTool 'medslik_tool' inputs entry 'max_lon' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/max_lon (line 1213): CommandLineTool 'medslik_tool' inputs entry 'max_lon' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/min_lat (line 1217): CommandLineTool 'medslik_tool' inputs entry 'min_lat' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/min_lat (line 1217): CommandLineTool 'medslik_tool' inputs entry 'min_lat' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/max_lat (line 1221): CommandLineTool 'medslik_tool' inputs entry 'max_lat' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/max_lat (line 1221): CommandLineTool 'medslik_tool' inputs entry 'max_lat' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/lat_point (line 1225): CommandLineTool 'medslik_tool' inputs entry 'lat_point' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/lat_point (line 1225): CommandLineTool 'medslik_tool' inputs entry 'lat_point' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/lon_point (line 1229): CommandLineTool 'medslik_tool' inputs entry 'lon_point' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/lon_point (line 1229): CommandLineTool 'medslik_tool' inputs entry 'lon_point' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/date_spill (line 1233): CommandLineTool 'medslik_tool' inputs entry 'date_spill' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/date_spill (line 1233): CommandLineTool 'medslik_tool' inputs entry 'date_spill' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/spill_dur (line 1237): CommandLineTool 'medslik_tool' inputs entry 'spill_dur' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/spill_dur (line 1237): CommandLineTool 'medslik_tool' inputs entry 'spill_dur' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/spill_res (line 1240): CommandLineTool 'medslik_tool' inputs entry 'spill_res' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/spill_res (line 1240): CommandLineTool 'medslik_tool' inputs entry 'spill_res' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/spill_tons (line 1243): CommandLineTool 'medslik_tool' inputs entry 'spill_tons' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/spill_tons (line 1243): CommandLineTool 'medslik_tool' inputs entry 'spill_tons' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/username (line 1247): CommandLineTool 'medslik_tool' inputs entry 'username' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/username (line 1247): CommandLineTool 'medslik_tool' inputs entry 'username' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/password (line 1250): CommandLineTool 'medslik_tool' inputs entry 'password' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/password (line 1250): CommandLineTool 'medslik_tool' inputs entry 'password' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/ftp_server (line 1253): CommandLineTool 'medslik_tool' inputs entry 'ftp_server' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/ftp_server (line 1253): CommandLineTool 'medslik_tool' inputs entry 'ftp_server' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/ftp_user (line 1256): CommandLineTool 'medslik_tool' inputs entry 'ftp_user' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/ftp_user (line 1256): CommandLineTool 'medslik_tool' inputs entry 'ftp_user' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/ftp_password (line 1259): CommandLineTool 'medslik_tool' inputs entry 'ftp_password' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/ftp_password (line 1259): CommandLineTool 'medslik_tool' inputs entry 'ftp_password' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/remote_dir (line 1262): CommandLineTool 'medslik_tool' inputs entry 'remote_dir' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/remote_dir (line 1262): CommandLineTool 'medslik_tool' inputs entry 'remote_dir' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/cds_token (line 1265): CommandLineTool 'medslik_tool' inputs entry 'cds_token' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/cds_token (line 1265): CommandLineTool 'medslik_tool' inputs entry 'cds_token' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/results (line 1268): CommandLineTool 'medslik_tool' inputs entry 'results' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/results (line 1268): CommandLineTool 'medslik_tool' inputs entry 'results' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at medslik_tool/outputs/results (line 1276): CommandLineTool 'medslik_tool' outputs entry 'results' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at netcdf_metadata_medslik/inputs/medslik_result (line 1378): CommandLineTool 'netcdf_metadata_medslik' inputs entry 'medslik_result' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at netcdf_metadata_medslik/inputs/medslik_result (line 1378): CommandLineTool 'netcdf_metadata_medslik' inputs entry 'medslik_result' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at netcdf_metadata_medslik/outputs/metadata (line 1384): CommandLineTool 'netcdf_metadata_medslik' outputs entry 'metadata' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at netcdf_metadata_medslik/outputs/metadata (line 1384): CommandLineTool 'netcdf_metadata_medslik' outputs entry 'metadata' is missing a nonempty doc (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at 2stac2_medslik_pipeline/inputs/medslik_result (line 1461): CommandLineTool '2stac2_medslik_pipeline' inputs entry 'medslik_result' is missing a nonempty label (recommended).
+[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at 2stac2_medslik_pipeline/inputs/metadata (line 1466): CommandLineTool '2stac2_medslik_pipeline' inputs entry 'metadata' is missing a nonempty label (recommended).
+=== End Plugin ===
+

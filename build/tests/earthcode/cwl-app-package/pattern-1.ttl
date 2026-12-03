@@ -1,0 +1,203 @@
+@prefix cwl: <https://w3id.org/cwl/cwl#> .
+@prefix ns1: <https://w3id.org/cwl/cwl#CommandLineBinding/> .
+@prefix ns2: <https://w3id.org/cwl/cwl#SchemaDefRequirement/> .
+@prefix ns3: <https://w3id.org/cwl/cwl#ResourceRequirement/> .
+@prefix ns4: <https://w3id.org/cwl/cwl#DockerRequirement/> .
+@prefix ns5: <https://w3id.org/cwl/cwl#EnvVarRequirement/> .
+@prefix ns6: <https://w3id.org/cwl/cwl#CommandOutputBinding/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s: <https://schema.org/> .
+@prefix sld: <https://w3id.org/cwl/salad#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<file:///github/workspace/band> rdfs:label "band" ;
+    rdfs:comment "band." ;
+    sld:type [ cwl:inputBinding [ ns1:prefix "--band" ] ;
+            sld:type <file:///github/workspace/array> ] .
+
+<file:///github/workspace/bands> rdfs:label "bands used for the NDWI" ;
+    rdfs:comment "bands used for the NDWI" ;
+    sld:default "green",
+        "nir08" ;
+    sld:type <file:///github/workspace/#SpectralBand[]> .
+
+<file:///github/workspace/bbox> sld:type [ sld:items xsd:double ;
+            sld:type <file:///github/workspace/array> ],
+        [ sld:items xsd:double ;
+            sld:type <file:///github/workspace/array> ] .
+
+<file:///github/workspace/clt> a cwl:CommandLineTool ;
+    rdfs:label "clt" ;
+    rdfs:comment "application-package-patterns: clt." ;
+    cwl:arguments ( "pattern-1" ) ;
+    cwl:baseCommand ( "runner" ) ;
+    cwl:hints [ a cwl:DockerRequirement ;
+            ns4:dockerPull "ghcr.io/eoap/application-package-patterns/runner@sha256:e9650bd0a6c5fc25ee5e52fcfa5cad8e77bb75582ce3a628ee43dfd5f3155ab0" ] ;
+    cwl:inputs <file:///github/workspace/aoi>,
+        <file:///github/workspace/band>,
+        <file:///github/workspace/epsg>,
+        <file:///github/workspace/item> ;
+    cwl:outputs <file:///github/workspace/stac-catalog> ;
+    cwl:requirements [ a cwl:SchemaDefRequirement ;
+            ns2:types <file:///github/workspace/#BBox>,
+                <file:///github/workspace/#CRS>,
+                <file:///github/workspace/#SpectralBand>,
+                <file:///github/workspace/#VegetationIndex>,
+                <https://raw.githubusercontent.com/eoap/schemas/main/string_format.yaml#URI> ],
+        [ a cwl:EnvVarRequirement ;
+            ns5:envDef "/app/envs/runner/bin" ],
+        [ a cwl:ResourceRequirement ;
+            ns3:coresMax 1 ;
+            ns3:coresMin 1 ;
+            ns3:ramMax 2048 ;
+            ns3:ramMin 2048 ],
+        [ a cwl:InlineJavascriptRequirement ] .
+
+<file:///github/workspace/crs> sld:type xsd:string .
+
+<file:///github/workspace/pattern-1> a cwl:Workflow ;
+    rdfs:label "Water bodies detection based on NDWI and the otsu threshold" ;
+    rdfs:comment "Water bodies detection based on NDWI and otsu threshold applied to a single Landsat-8/9 acquisition" ;
+    cwl:inputs <file:///github/workspace/aoi>,
+        <file:///github/workspace/bands>,
+        <file:///github/workspace/epsg>,
+        <file:///github/workspace/item> ;
+    cwl:outputs <file:///github/workspace/water_bodies> ;
+    cwl:requirements [ a cwl:InlineJavascriptRequirement ],
+        [ a cwl:SchemaDefRequirement ;
+            ns2:types <file:///github/workspace/#BBox>,
+                <file:///github/workspace/#CRS>,
+                <file:///github/workspace/#SpectralBand>,
+                <file:///github/workspace/#VegetationIndex>,
+                <https://raw.githubusercontent.com/eoap/schemas/main/string_format.yaml#URI> ] .
+
+<file:///github/workspace/stac-catalog> rdfs:label "stac-catalog" ;
+    rdfs:comment "stac catalog." ;
+    cwl:outputBinding [ ns6:glob "." ] ;
+    sld:type cwl:Directory .
+
+<file:///github/workspace/value> sld:type xsd:string .
+
+<file:///github/workspace/water_bodies> rdfs:label "Water bodies detected" ;
+    rdfs:comment "Water bodies detected based on the NDWI and otsu threshold" ;
+    sld:type cwl:Directory .
+
+<file:///github/workspace/#SpectralBand> sld:type <file:///github/workspace/enum> .
+
+<file:///github/workspace/#VegetationIndex> sld:type <file:///github/workspace/enum> .
+
+<file:///github/workspace/aoi> rdfs:label "aoi",
+        "area of interest" ;
+    rdfs:comment "aoi.",
+        "area of interest as a bounding box" ;
+    cwl:inputBinding [ ns1:prefix "--aoi" ;
+            cwl:valueFrom "$(self.bbox.join(\",\"))" ] ;
+    sld:default [ ] ;
+    sld:type <file:///github/workspace/#BBox> .
+
+<file:///github/workspace/epsg> rdfs:label "EPSG code",
+        "epsg" ;
+    rdfs:comment "EPSG code",
+        "epsg." ;
+    cwl:inputBinding [ ns1:prefix "--epsg" ;
+            cwl:valueFrom "$(self === \"native\" ? self : \"EPSG:\" + self)" ] ;
+    sld:default "4326" ;
+    sld:type <file:///github/workspace/#CRS> .
+
+<file:///github/workspace/item> rdfs:label "Landsat-8/9 acquisition reference",
+        "item" ;
+    rdfs:comment "Landsat-8/9 acquisition reference",
+        "item." ;
+    cwl:inputBinding [ ns1:prefix "--input-item" ] ;
+    sld:type cwl:Directory .
+
+<https://raw.githubusercontent.com/eoap/schemas/main/string_format.yaml#URI> sld:fields <file:///github/workspace/value> ;
+    sld:type <file:///github/workspace/record> .
+
+<file:///github/workspace/#BBox> sld:fields <file:///github/workspace/bbox>,
+        <file:///github/workspace/crs> ;
+    sld:type <file:///github/workspace/record> .
+
+<file:///github/workspace/#CRS> sld:type <file:///github/workspace/enum> .
+
+[] a s:SoftwareApplication ;
+    s:applicationCategory "Earth Observation application package" ;
+    s:author [ a s:Role ;
+            s:additionalType <https://credit.niso.org/contributor-roles/project-administration/> ;
+            s:author [ a s:Person ;
+                    s:affiliation [ a s:Organization ;
+                            s:email "info@meoga.com" ;
+                            s:identifier "https://ror.org/9999cx000" ;
+                            s:name "Make Earth Observation Great Again" ] ;
+                    s:email "lois.lane@meoga.com" ;
+                    s:familyName "Lane" ;
+                    s:givenName "Lois" ;
+                    s:identifier "https://orcid.org/0000-9999-0000-9999" ] ;
+            s:roleName "Project administration" ;
+            s:startDate "2025-01-01" ],
+        [ a s:Role ;
+            s:additionalType <https://credit.niso.org/contributor-roles/supervision/> ;
+            s:author [ a s:Person ;
+                    s:affiliation [ a s:Organization ;
+                            s:email "info@meoga.com" ;
+                            s:identifier "https://ror.org/9999cx000" ;
+                            s:name "Make Earth Observation Great Again" ] ;
+                    s:email "clark.kent@meoga.com" ;
+                    s:familyName "Kent" ;
+                    s:givenName "Clark" ;
+                    s:identifier "https://orcid.org/9999-0000-9999-0000" ] ;
+            s:roleName "Supervision" ;
+            s:startDate "2025-01-01" ] ;
+    s:codeRepository <https://github.com/eoap/application-package-patterns> ;
+    s:contributor [ a s:Role ;
+            s:additionalType <https://credit.niso.org/contributor-roles/software/> ;
+            s:contributor [ a s:Person ;
+                    s:affiliation [ a s:Organization ;
+                            s:email "info@meoga.com" ;
+                            s:identifier "https://ror.org/9999cx000" ;
+                            s:name "Make Earth Observation Great Again" ] ;
+                    s:email "lex.luthor@meoga.com" ;
+                    s:familyName "Luthor" ;
+                    s:givenName "Lex" ] ;
+            s:roleName "Software" ;
+            s:startDate "2025-01-01" ] ;
+    s:dateCreated "2025-01-01" ;
+    s:description """* one input parameter of type `Directory`
+* one output parameter of type `Directory`
+
+  This scenario typically takes one input, applies an algorithm and produces a result
+
+Implementation: delineate water bodies using NDWI and Otsu automatic threshold taking as input a Landsat-8/9 acquisition
+""" ;
+    s:hasPart <file:///github/workspace/clt>,
+        <file:///github/workspace/pattern-1> ;
+    s:keywords "CWL",
+        "Earth Observation",
+        "Workflow" ;
+    s:license [ a s:CreativeWork ;
+            s:identifier "Apache-2.0" ;
+            s:name "Apache License 2.0" ;
+            s:url <https://spdx.org/licenses/Apache-2.0.html> ] ;
+    s:name "Pattern 1 - Water bodies detection based on NDWI and the otsu threshold" ;
+    s:operatingSystem "Linux",
+        "macOS",
+        "macOS Server" ;
+    s:publisher [ a s:Organization ;
+            s:email "info@meoga.com" ;
+            s:identifier "https://ror.org/9999cx000" ;
+            s:name "Make Earth Observation Great Again" ] ;
+    s:softwareHelp [ a s:CreativeWork ;
+            s:name "User Manual" ;
+            s:url <https://eoap.github.io/application-package-patterns/pattern-1/> ] ;
+    s:softwareRequirements "https://cwltool.readthedocs.io/en/latest/",
+        "https://www.python.org/" ;
+    s:softwareVersion "2.0.0" ;
+    s:thumbnail [ a s:ImageObject ;
+            s:caption "Water bodies detected based on the NDWI and otsu threshold" ;
+            s:contentUrl "https://s3.waw3-2.cloudferro.com/swift/v1/stac-png/S2_L2A.jpg" ;
+            s:encodingFormat "image/jpeg" ;
+            s:height "360" ;
+            s:width "640" ] ;
+    cwl:cwlVersion "v1.2" .
+

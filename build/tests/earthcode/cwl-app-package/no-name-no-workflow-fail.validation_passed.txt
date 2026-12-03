@@ -1,0 +1,414 @@
+Validation report for geolabs.earthcode.cwl-app-package - CWL Application Package with Schema.org metadata (OSC-ready)
+Generated 2026-12-03T09:00:45.529583+00:00
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using no-name-no-workflow-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD no-name-no-workflow-fail.jsonld created
+Output Turtle no-name-no-workflow-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: 's:name' is a required property
+
+Failed validating 'required' in schema:
+    {'$schema': 'https://json-schema.org/draft/2020-12/schema',
+     'title': 'CWL Application Package with Schema.org software metadata',
+     'description': 'An OGC EO Application Package (CWL `$graph` document '
+                    'holding at least one `Workflow`)\n'
+                    'carrying the root-level Schema.org '
+                    '`SoftwareApplication` annotations read by Terradue\n'
+                    'transpiler-mate / osc-client to build Open Science '
+                    'Catalogue workflow records.\n'
+                    '\n'
+                    'The schema assumes the conventional `s:` prefix bound '
+                    'to `https://schema.org/` in `$namespaces`\n'
+                    '(JSON Schema cannot follow arbitrary JSON-LD '
+                    'prefixes; the jq transform can).\n'
+                    'Each `$graph` item reuses '
+                    '`ogc.cwl.v1_2_1.CWLGraphItem`. `ogc.cwl.v1_2_1.CWL` '
+                    'itself is NOT reused\n'
+                    'because its `CWLGraph` branch restricts `$graph` to a '
+                    'single item (`maxItems: 1`), which rejects\n'
+                    'the usual Workflow + CommandLineTool Application '
+                    'Package layout.\n',
+     'type': 'object',
+     'required': ['cwlVersion',
+                  '$namespaces',
+                  '$graph',
+                  '@type',
+                  's:name',
+                  's:description',
+                  's:dateCreated',
+                  's:license',
+                  's:softwareVersion',
+                  's:author'],
+     'properties': {'cwlVersion': {'type': 'string',
+                                   'pattern': '^v1\\.[0-2](\\.[0-9]+)?$',
+                                   'x-jsonld-id': 'https://w3id.org/cwl/cwl#cwlVersion'},
+                    '$namespaces': {'type': 'object',
+                                    'required': ['s'],
+                                    'properties': {'s': {'type': 'string',
+                                                         'pattern': '^https?://schema\\.org/?$',
+                                                         'x-jsonld-id': 'https://schema.org/'}},
+                                    'additionalProperties': {'type': 'string'}},
+                    '$graph': {'type': 'array',
+                               'minItems': 1,
+                               'items': {'$ref': 'https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLGraphItem/schema.yaml'},
+                               'contains': {'type': 'object',
+                                            'required': ['class', 'id'],
+                                            'properties': {'class': {'const': 'Workflow',
+                                                                     'x-jsonld-id': '@type'}}},
+                               'x-jsonld-id': 'https://schema.org/hasPart',
+                               'x-jsonld-container': '@set'},
+                    '@type': {'const': 's:SoftwareApplication'},
+                    's:name': {'type': 'string',
+                               'minLength': 1,
+                               'x-jsonld-id': 'https://schema.org/name'},
+                    's:description': {'type': 'string',
+                                      'minLength': 1,
+                                      'x-jsonld-id': 'https://schema.org/description'},
+                    's:dateCreated': {'type': 'string',
+                                      'pattern': '^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9:.]+(Z|[+-][0-9]{2}:[0-9]{2}))?$',
+                                      'x-jsonld-id': 'https://schema.org/dateCreated'},
+                    's:dateModified': {'type': 'string',
+                                       'x-jsonld-id': 'https://schema.org/dateModified'},
+                    's:softwareVersion': {'type': 'string',
+                                          'minLength': 1,
+                                          'x-jsonld-id': 'https://schema.org/softwareVersion'},
+                    's:keywords': {'oneOf': [{'$ref': '#/$defs/Keyword'},
+                                             {'type': 'array',
+                                              'items': {'$ref': '#/$defs/Keyword'}}],
+                                   'x-jsonld-id': 'https://schema.org/keywords'},
+                    's:license': {'oneOf': [{'$ref': '#/$defs/License'},
+                                            {'type': 'array',
+                                             'minItems': 1,
+                                             'items': {'$ref': '#/$defs/License'}}],
+                                  'x-jsonld-id': 'https://schema.org/license'},
+                    's:author': {'oneOf': [{'$ref': '#/$defs/Agent'},
+                                           {'type': 'array',
+                                            'minItems': 1,
+                                            'items': {'$ref': '#/$defs/Agent'}}],
+                                 'x-jsonld-id': 'https://schema.org/author'},
+                    's:contributor': {'oneOf': [{'$ref': '#/$defs/Agent'},
+                                                {'type': 'array',
+                                                 'items': {'$ref': '#/$defs/Agent'}}],
+                                      'x-jsonld-id': 'https://schema.org/contributor'},
+                    's:softwareHelp': {'oneOf': [{'$ref': '#/$defs/CreativeWork'},
+                                                 {'type': 'array',
+                                                  'items': {'$ref': '#/$defs/CreativeWork'}}],
+                                       'x-jsonld-id': 'https://schema.org/softwareHelp'},
+                    's:publisher': {'$ref': '#/$defs/Organization',
+                                    'x-jsonld-id': 'https://schema.org/publisher'},
+                    's:codeRepository': {'type': 'string',
+                                         'format': 'uri',
+                                         'x-jsonld-type': '@id',
+                                         'x-jsonld-id': 'https://schema.org/codeRepository'},
+                    's:downloadUrl': {'description': 'URL of the CWL '
+                                                     'document itself; '
+                                                     'used as the '
+                                                     '`application` link '
+                                                     'of the OSC record.',
+                                      'type': 'string',
+                                      'format': 'uri',
+                                      'x-jsonld-type': '@id',
+                                      'x-jsonld-id': 'https://schema.org/downloadUrl'},
+                    's:isPartOf': {'description': 'OSC project the '
+                                                  'workflow belongs to '
+                                                  '(`s:identifier` = OSC '
+                                                  'project id, `s:name` = '
+                                                  'project title).\n'
+                                                  'GeoLabs convention '
+                                                  "replacing osc-client's "
+                                                  '`--project-id/--project-name` '
+                                                  'options.\n',
+                                   'type': 'object',
+                                   'required': ['s:identifier'],
+                                   'properties': {'@type': {'enum': ['s:ResearchProject',
+                                                                     's:Project']},
+                                                  's:identifier': {'type': 'string',
+                                                                   'minLength': 1,
+                                                                   'x-jsonld-id': 'https://schema.org/identifier'},
+                                                  's:name': {'type': 'string',
+                                                             'x-jsonld-id': 'https://schema.org/name'}},
+                                   'x-jsonld-id': 'https://schema.org/isPartOf'}},
+     '$defs': {'Keyword': {'oneOf': [{'type': 'string', 'minLength': 1},
+                                     {'$ref': '#/$defs/DefinedTerm'}]},
+               'DefinedTerm': {'type': 'object',
+                               'required': ['@type'],
+                               'properties': {'@type': {'const': 's:DefinedTerm'},
+                                              's:name': {'type': 'string',
+                                                         'x-jsonld-id': 'https://schema.org/name'},
+                                              's:description': {'type': 'string',
+                                                                'x-jsonld-id': 'https://schema.org/description'},
+                                              's:termCode': {'type': 'string',
+                                                             'x-jsonld-id': 'https://schema.org/termCode'},
+                                              's:inDefinedTermSet': {'type': 'string',
+                                                                     'format': 'uri',
+                                                                     'x-jsonld-type': '@id',
+                                                                     'x-jsonld-id': 'https://schema.org/inDefinedTermSet'}}},
+               'CreativeWork': {'type': 'object',
+                                'properties': {'@type': {'const': 's:CreativeWork'},
+                                               's:name': {'type': 'string',
+                                                          'x-jsonld-id': 'https://schema.org/name'},
+                                               's:url': {'type': 'string',
+                                                         'format': 'uri',
+                                                         'x-jsonld-type': '@id',
+                                                         'x-jsonld-id': 'https://schema.org/url'},
+                                               's:identifier': {'type': 'string',
+                                                                'x-jsonld-id': 'https://schema.org/identifier'}}},
+               'License': {'oneOf': [{'type': 'string', 'format': 'uri'},
+                                     {'allOf': [{'$ref': '#/$defs/CreativeWork'},
+                                                {'anyOf': [{'required': ['s:identifier']},
+                                                           {'required': ['s:url']}]}]}]},
+               'Organization': {'type': 'object',
+                                'required': ['s:name'],
+                                'properties': {'@type': {'const': 's:Organization'},
+                                               's:name': {'type': 'string',
+                                                          'x-jsonld-id': 'https://schema.org/name'},
+                                               's:email': {'type': 'string',
+                                                           'x-jsonld-id': 'https://schema.org/email'},
+                                               's:identifier': {'type': 'string',
+                                                                'x-jsonld-id': 'https://schema.org/identifier'}}},
+               'Person': {'type': 'object',
+                          'required': ['@type'],
+                          'properties': {'@type': {'const': 's:Person'},
+                                         's:givenName': {'type': 'string',
+                                                         'x-jsonld-id': 'https://schema.org/givenName'},
+                                         's:familyName': {'type': 'string',
+                                                          'x-jsonld-id': 'https://schema.org/familyName'},
+                                         's:name': {'type': 'string',
+                                                    'x-jsonld-id': 'https://schema.org/name'},
+                                         's:email': {'type': 'string',
+                                                     'x-jsonld-id': 'https://schema.org/email'},
+                                         's:identifier': {'type': 'string',
+                                                          'x-jsonld-id': 'https://schema.org/identifier'},
+                                         's:affiliation': {'oneOf': [{'$ref': '#/$defs/Organization'},
+                                                                     {'type': 'array',
+                                                                      'items': {'$ref': '#/$defs/Organization'}}],
+                                                           'x-jsonld-id': 'https://schema.org/affiliation'}},
+                          'anyOf': [{'required': ['s:familyName']},
+                                    {'required': ['s:name']}]},
+               'Role': {'description': 'schema.org Role wrapping the '
+                                       'Person under the same property '
+                                       'name (s:author / s:contributor).',
+                        'type': 'object',
+                        'required': ['@type'],
+                        'properties': {'@type': {'const': 's:Role'},
+                                       's:roleName': {'type': 'string',
+                                                      'x-jsonld-id': 'https://schema.org/roleName'},
+                                       's:startDate': {'type': 'string',
+                                                       'x-jsonld-id': 'https://schema.org/startDate'},
+                                       's:additionalType': {'type': 'string',
+                                                            'format': 'uri',
+                                                            'x-jsonld-type': '@id',
+                                                            'x-jsonld-id': 'https://schema.org/additionalType'},
+                                       's:author': {'$ref': '#/$defs/Person',
+                                                    'x-jsonld-id': 'https://schema.org/author'},
+                                       's:contributor': {'$ref': '#/$defs/Person',
+                                                         'x-jsonld-id': 'https://schema.org/contributor'}}},
+               'Agent': {'oneOf': [{'$ref': '#/$defs/Person'},
+                                   {'$ref': '#/$defs/Role'}]}},
+     'x-jsonld-extra-terms': {'id': '@id',
+                              'Workflow': 'https://w3id.org/cwl/cwl#Workflow',
+                              'CommandLineTool': 'https://w3id.org/cwl/cwl#CommandLineTool',
+                              'ExpressionTool': 'https://w3id.org/cwl/cwl#ExpressionTool',
+                              'label': 'http://www.w3.org/2000/01/rdf-schema#label',
+                              'doc': 'http://www.w3.org/2000/01/rdf-schema#comment',
+                              's:additionalType': {'x-jsonld-type': '@id'},
+                              's:inDefinedTermSet': {'x-jsonld-type': '@id'}},
+     'x-jsonld-prefixes': {'s': 'https://schema.org/',
+                           'cwl': 'https://w3id.org/cwl/cwl#',
+                           'rdfs': 'http://www.w3.org/2000/01/rdf-schema#'},
+     'x-bblocks-metadata': {'itemIdentifier': 'geolabs.earthcode.cwl-app-package',
+                            'register': 'https://geolabs.github.io/bblocks-cwl-osc/build/register.json',
+                            'version': '0.1',
+                            'dateOfLastChange': '2026-12-03'},
+     '$id': 'file:///github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml'}
+
+On instance:
+    {'cwlVersion': 'v1.2',
+     '$namespaces': {'s': 'https://schema.org/'},
+     's:softwareVersion': '2.0.0',
+     's:applicationCategory': 'Earth Observation application package',
+     's:keywords': ['CWL', 'Workflow', 'Earth Observation'],
+     's:thumbnail': {'@type': 's:ImageObject',
+                     's:contentUrl': 'https://s3.waw3-2.cloudferro.com/swift/v1/stac-png/S2_L2A.jpg',
+                     's:caption': 'Water bodies detected based on the NDWI '
+                                  'and otsu threshold',
+                     's:encodingFormat': 'image/jpeg',
+                     's:height': '360',
+                     's:width': '640'},
+     's:license': {'@type': 's:CreativeWork',
+                   's:identifier': 'Apache-2.0',
+                   's:name': 'Apache License 2.0',
+                   's:url': 'https://spdx.org/licenses/Apache-2.0.html'},
+     's:softwareHelp': [{'@type': 's:CreativeWork',
+                         's:name': 'User Manual',
+                         's:url': 'https://eoap.github.io/application-package-patterns/pattern-1/'}],
+     's:author': [{'@type': 's:Role',
+                   's:roleName': 'Project administration',
+                   's:startDate': '2025-01-01',
+                   's:additionalType': 'https://credit.niso.org/contributor-roles/project-administration/',
+                   's:author': {'@type': 's:Person',
+                                's:givenName': 'Lois',
+                                's:familyName': 'Lane',
+                                's:email': 'lois.lane@meoga.com',
+                                's:identifier': 'https://orcid.org/0000-9999-0000-9999',
+                                's:affiliation': {'@type': 's:Organization',
+                                                  's:name': 'Make Earth '
+                                                            'Observation '
+                                                            'Great Again',
+                                                  's:email': 'info@meoga.com',
+                                                  's:identifier': 'https://ror.org/9999cx000'}}},
+                  {'@type': 's:Role',
+                   's:roleName': 'Supervision',
+                   's:startDate': '2025-01-01',
+                   's:additionalType': 'https://credit.niso.org/contributor-roles/supervision/',
+                   's:author': {'@type': 's:Person',
+                                's:givenName': 'Clark',
+                                's:familyName': 'Kent',
+                                's:email': 'clark.kent@meoga.com',
+                                's:identifier': 'https://orcid.org/9999-0000-9999-0000',
+                                's:affiliation': {'@type': 's:Organization',
+                                                  's:name': 'Make Earth '
+                                                            'Observation '
+                                                            'Great Again',
+                                                  's:email': 'info@meoga.com',
+                                                  's:identifier': 'https://ror.org/9999cx000'}}}],
+     '$graph': [{'class': 'CommandLineTool',
+                 'id': 'clt',
+                 'requirements': {'InlineJavascriptRequirement': {},
+                                  'EnvVarRequirement': {'envDef': {'PATH': '/app/envs/runner/bin'}},
+                                  'ResourceRequirement': {'coresMin': 1,
+                                                          'ramMin': 2048,
+                                                          'coresMax': 1,
+                                                          'ramMax': 2048},
+                                  'SchemaDefRequirement': {'types': [{'name': 'https://raw.githubusercontent.com/eoap/schemas/main/string_format.yaml#URI',
+                                                                      'type': 'record',
+                                                                      'fields': [{'name': 'value',
+                                                                                  'type': 'string'}]},
+                                                                     {'name': '#BBox',
+                                                                      'type': 'record',
+                                                                      'fields': [{'name': 'bbox',
+                                                                                  'type': {'type': 'array',
+                                                                                           'items': 'double'}},
+                                                                                 {'name': 'crs',
+                                                                                  'type': 'string'}]},
+                                                                     {'name': '#SpectralBand',
+                                                                      'type': 'enum',
+                                                                      'symbols': ['red',
+                                                                                  'green',
+                                                                                  'blue',
+                                                                                  'nir',
+                                                                                  'nir08',
+                                                                                  'swir16',
+                                                                                  'swir22']},
+                                                                     {'name': '#CRS',
+                                                                      'type': 'enum',
+                                                                      'symbols': ['4326',
+                                                                                  '3857',
+                                                                                  '32610',
+                                                                                  '32611',
+                                                                                  'native']},
+                                                                     {'name': '#VegetationIndex',
+                                                                      'type': 'enum',
+                                                                      'symbols': ['ndvi',
+                                                                                  'ndwi',
+                                                                                  'none']}]}},
+                 'hints': {'DockerRequirement': {'dockerPull': 'ghcr.io/eoap/application-package-patterns/runner@sha256:e9650bd0a6c5fc25ee5e52fcfa5cad8e77bb75582ce3a628ee43dfd5f3155ab0'}},
+                 'baseCommand': ['runner'],
+                 'arguments': ['pattern-1'],
+                 'inputs': {'item': {'type': 'Directory',
+                                     'inputBinding': {'prefix': '--input-item'},
+                                     'label': 'item',
+                                     'doc': 'item.'},
+                            'aoi': {'type': '#BBox',
+                                    'inputBinding': {'prefix': '--aoi',
+                                                     'valueFrom': '$(self.bbox.join(","))'},
+                                    'label': 'aoi',
+                                    'doc': 'aoi.'},
+                            'epsg': {'type': '#CRS',
+                                     'inputBinding': {'prefix': '--epsg',
+                                                      'valueFrom': '$(self '
+                                                                   '=== '
+                                                                   '"native" '
+                                                                   '? self '
+                                                                   ': '
+                                                                   '"EPSG:" '
+                                                                   '+ '
+                                                                   'self)'},
+                                     'label': 'epsg',
+                                     'doc': 'epsg.'},
+                            'band': {'type': [{'type': 'array',
+                                               'items': '#SpectralBand',
+                                               'inputBinding': {'prefix': '--band'}}],
+                                     'label': 'band',
+                                     'doc': 'band.'}},
+                 'outputs': {'stac-catalog': {'outputBinding': {'glob': '.'},
+                                              'type': 'Directory',
+                                              'label': 'stac-catalog',
+                                              'doc': 'stac catalog.'}},
+                 'label': 'clt',
+                 'doc': 'application-package-patterns: clt.'}],
+     's:codeRepository': 'https://github.com/eoap/application-package-patterns',
+     '@type': 's:SoftwareApplication',
+     's:description': '* one input parameter of type `Directory`\n'
+                      '* one output parameter of type `Directory`\n'
+                      '\n'
+                      '  This scenario typically takes one input, applies '
+                      'an algorithm and produces a result\n'
+                      '\n'
+                      'Implementation: delineate water bodies using NDWI '
+                      'and Otsu automatic threshold taking as input a '
+                      'Landsat-8/9 acquisition\n',
+     's:dateCreated': '2025-01-01',
+     's:operatingSystem': ['Linux', 'macOS', 'macOS Server'],
+     's:softwareRequirements': ['https://cwltool.readthedocs.io/en/latest/',
+                                'https://www.python.org/'],
+     's:publisher': {'@type': 's:Organization',
+                     's:name': 'Make Earth Observation Great Again',
+                     's:email': 'info@meoga.com',
+                     's:identifier': 'https://ror.org/9999cx000'},
+     's:contributor': [{'@type': 's:Role',
+                        's:roleName': 'Software',
+                        's:startDate': '2025-01-01',
+                        's:additionalType': 'https://credit.niso.org/contributor-roles/software/',
+                        's:contributor': {'@type': 's:Person',
+                                          's:givenName': 'Lex',
+                                          's:familyName': 'Luthor',
+                                          's:email': 'lex.luthor@meoga.com',
+                                          's:affiliation': {'@type': 's:Organization',
+                                                            's:name': 'Make '
+                                                                      'Earth '
+                                                                      'Observation '
+                                                                      'Great '
+                                                                      'Again',
+                                                            's:email': 'info@meoga.com',
+                                                            's:identifier': 'https://ror.org/9999cx000'}}}]}
+=== End JSON Schema ===
+
+=== SHACL ===
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl
+ - https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLOntology/ontology.ttl
+ - https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/SchemaSaladOntology/ontology.ttl
+Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results
+Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:
+ - Shape rec:testAllVarsInTemplate: *none*
+
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
+Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
+ - Shape geojson:LinkShape: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:FeatureShape: *none*
+
+=== End SHACL ===
+

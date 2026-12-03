@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: bblocks-eoap-validator
+Version: 0.1.0
+Summary: OGC Building Blocks validator plugin running eoap-validator on CWL Application Package examples.
+License-Expression: Apache-2.0
+Requires-Python: >=3.11
+Requires-Dist: eoap-validator @ git+https://github.com/eoap/eoap-validator.git@v0.4.0

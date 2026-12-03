@@ -1,0 +1,798 @@
+@prefix cwl: <https://w3id.org/cwl/cwl#> .
+@prefix ns1: <https://w3id.org/cwl/cwl#ResourceRequirement/> .
+@prefix ns2: <https://w3id.org/cwl/cwl#CommandOutputBinding/> .
+@prefix ns3: <https://w3id.org/cwl/cwl#EnvVarRequirement/> .
+@prefix ns4: <https://w3id.org/cwl/cwl#NetworkAccess/> .
+@prefix ns5: <https://w3id.org/cwl/cwl#CommandLineBinding/> .
+@prefix ns6: <https://w3id.org/cwl/cwl#DockerRequirement/> .
+@prefix ns7: <https://w3id.org/cwl/cwl#InplaceUpdateRequirement/> .
+@prefix ns8: <https://w3id.org/cwl/cwl#Dirent/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix s: <https://schema.org/> .
+@prefix sld: <https://w3id.org/cwl/salad#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<file:///github/workspace/2stac2_medslik_pipeline> a cwl:CommandLineTool ;
+    s:author [ a s:Person ;
+            s:email "miguel.r.correia@inesctec.pt" ;
+            s:name "Miguel Correia" ] ;
+    s:codeRepository <https://pipe-drive.inesctec.pt/application-packages/tools/2stac2/2stac2_medslik_pipeline_0_2_0.cwl> ;
+    s:dateCreated "2025-06-08T23:17:18Z" ;
+    s:description "2stac2 tool to transform Medslik result into a STAC" ;
+    s:keywords "metadata",
+        "stac" ;
+    s:name "2stac2_medslik_pipeline" ;
+    s:programmingLanguage "python" ;
+    s:softwareVersion "0.2.0" ;
+    s:sourceOrganization [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "PT" ] ;
+            s:name "INESCTEC" ;
+            s:url <https://inesctec.pt> ] ;
+    cwl:arguments ( "/opt/2stac2.py" "--file" [ cwl:valueFrom """${
+  function findNetcdfFile(dir) {
+    if (dir.class === 'File' && dir.basename.endsWith('.nc')) return dir.path;
+    if (dir.class === 'Directory' && dir.listing) {
+      for (const f of dir.listing) {
+        const found = findNetcdfFile(f);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+  const ncPath = findNetcdfFile(inputs.medslik_result);
+  if (!ncPath) throw new Error('No NetCDF file found in directory');
+  return ncPath;
+}
+""" ] "--metadata" [ cwl:valueFrom "$(runtime.outdir + '/multiple_metadata.json')" ] ) ;
+    cwl:baseCommand ( "python" ) ;
+    cwl:inputs <file:///github/workspace/medslik_result>,
+        <file:///github/workspace/metadata> ;
+    cwl:outputs <file:///github/workspace/stac_result> ;
+    cwl:requirements [ a cwl:InitialWorkDirRequirement ;
+            cwl:listing """${
+  const content = JSON.parse(inputs.metadata.contents);
+  const metadata = [{...JSON.parse(inputs.metadata.contents), filename: 'spill_properties.nc'}];
+  return [{"class": "File", "basename": "multiple_metadata.json", "contents": JSON.stringify(metadata) }];
+}
+""" ],
+        [ a cwl:DockerRequirement ;
+            ns6:dockerPull "iliad-repository.inesctec.pt/2stac2:0.2.0" ],
+        [ a cwl:InplaceUpdateRequirement ;
+            ns7:inplaceUpdate true ],
+        [ a cwl:EnvVarRequirement ;
+            ns3:envDef "/opt/conda/envs/application/bin:/opt/conda/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" ],
+        [ a cwl:InlineJavascriptRequirement ],
+        [ a cwl:ResourceRequirement ;
+            ns1:coresMax 1 ;
+            ns1:coresMin 1 ;
+            ns1:ramMax 1024 ;
+            ns1:ramMin 512 ] .
+
+<file:///github/workspace/datasearch_tool> a cwl:CommandLineTool ;
+    s:author [ a s:Person ;
+            s:email "outmani@meeo.it" ;
+            s:name "Sabrina Outmani" ],
+        [ a s:Person ;
+            s:email "fazzini@meeo.it" ;
+            s:name "Noemi Fazzini" ] ;
+    s:citation "" ;
+    s:dateCreated "2024-12-01" ;
+    s:description "ASF search for SAR images from Sentinel-1" ;
+    s:keywords "ASF",
+        "SAR",
+        "Sentinel-1",
+        "oil spill" ;
+    s:license "https://opensource.org/licenses/MIT" ;
+    s:name "Sentinel-1 Oil Spill Detection Data Search" ;
+    s:producer [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "IT" ] ;
+            s:name "MEEO SRL" ;
+            s:url <https://meeo.it/> ] ;
+    s:programmingLanguage "python" ;
+    s:softwareVersion "1.0.0" ;
+    s:sourceOrganization [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "IT" ] ;
+            s:name "MEEO SRL" ;
+            s:url <https://meeo.it/> ],
+        [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "GR" ] ;
+            s:name "FORTH" ;
+            s:url <https://www.forth.gr/> ],
+        [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "PT" ] ;
+            s:name "INESCTEC" ;
+            s:url <https://inesctec.pt> ] ;
+    s:spatialCoverage [ a s:GeoShape ;
+            s:box "-90 -180 90 180" ] ;
+    s:temporalCoverage "2014-01-01T00:00:00Z/" ;
+    cwl:arguments ( [ ns5:prefix "--bbox" ;
+                cwl:valueFrom "$(inputs.bbox)" ] "--use-case-directory" [ cwl:valueFrom "$(inputs.use_case_directory)" ] "--start-date" [ cwl:valueFrom "$(inputs.start_date)" ] [ ns5:prefix "--time-interval" ;
+                cwl:valueFrom "$(inputs.time_interval)" ] [ cwl:valueFrom """${ return inputs.end_date ? '--end-date ' + inputs.end_date : '' }
+""" ] [ cwl:valueFrom """${ return inputs.verbose ? '--verbose' : '' }
+""" ] [ cwl:valueFrom """${ return inputs.debug ? '--debug' : '' }
+""" ] "--asf-username" [ cwl:valueFrom "$(inputs.asf_username)" ] "--asf-password" [ cwl:valueFrom "$(inputs.asf_password)" ] ) ;
+    cwl:baseCommand ( "/srv/miniconda3/envs/oilspill001/bin/python" "-m" "oilspill001.main" ) ;
+    cwl:inputs <file:///github/workspace/asf_password>,
+        <file:///github/workspace/asf_username>,
+        <file:///github/workspace/bbox>,
+        <file:///github/workspace/debug>,
+        <file:///github/workspace/end_date>,
+        <file:///github/workspace/start_date>,
+        <file:///github/workspace/time_interval>,
+        <file:///github/workspace/use_case_directory>,
+        <file:///github/workspace/verbose> ;
+    cwl:outputs <file:///github/workspace/results>,
+        <file:///github/workspace/sentinel_list> ;
+    cwl:requirements [ a cwl:NetworkAccess ;
+            ns4:networkAccess true ],
+        [ a cwl:InlineJavascriptRequirement ],
+        [ a cwl:DockerRequirement ;
+            ns6:dockerPull "iliad-repository.inesctec.pt/meeo-oilspill001:1.0.0" ],
+        [ a cwl:ResourceRequirement ;
+            ns1:coresMax 1 ;
+            ns1:coresMin 1 ;
+            ns1:ramMax 1024 ;
+            ns1:ramMin 512 ] .
+
+<file:///github/workspace/delete> rdfs:comment "Enable deletion of generated auxiliary files" ;
+    s:description "Enable deletion of generated auxiliary files" ;
+    sld:type <file:///github/workspace/int> .
+
+<file:///github/workspace/medslik_tool> a cwl:CommandLineTool ;
+    s:author [ a s:Person ;
+            s:email "antonisparasyris@iacm.forth.gr" ;
+            s:name "Antonios Parasyris" ] ;
+    s:contributor [ a s:Person ;
+            s:email "miguel.r.correia@inesctec.pt" ;
+            s:name "Miguel Correia" ] ;
+    s:dateCreated "2025-01-27T16:00:00Z" ;
+    s:description "medslik" ;
+    s:keywords "medslik",
+        "oil spill" ;
+    s:mantainer [ a s:Person ;
+            s:email "vasmeth@iacm.forth.gr" ;
+            s:name "Vassiliki Metheniti" ] ;
+    s:name "medslik" ;
+    s:producer [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "IT" ] ;
+            s:name "MEEO SRL" ;
+            s:url <https://meeo.it/> ] ;
+    s:programmingLanguage "python" ;
+    s:softwareVersion "0.1.0" ;
+    s:sourceOrganization [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "GR" ] ;
+            s:name "FORTH" ;
+            s:url <https://www.forth.gr/> ] ;
+    cwl:arguments ( "--use_case_directory" [ cwl:valueFrom "$(inputs.use_case_directory.path)" ] "--cont_slick" "$(inputs.cont_slick)" "--sat" "$(inputs.sat)" "--use_high_res" "$(inputs.use_high_res)" "--min_lon" "$(inputs.min_lon)" "--max_lon" "$(inputs.max_lon)" "--min_lat" "$(inputs.min_lat)" "--max_lat" "$(inputs.max_lat)" "--lat_point" "$(inputs.lat_point)" "--lon_point" "$(inputs.lon_point)" "--date_spill" "$(inputs.date_spill)" "--spill_dur" "$(inputs.spill_dur)" "--spill_res" "$(inputs.spill_res)" "--spill_tons" "$(inputs.spill_tons)" "--username" "$(inputs.username)" "--password" "$(inputs.password)" "--ftp_server" "$(inputs.ftp_server)" "--ftp_user" "$(inputs.ftp_user)" "--ftp_password" "$(inputs.ftp_password)" "--remote_dir" "$(inputs.remote_dir)" "--cds_token" "$(inputs.cds_token)" ) ;
+    cwl:baseCommand ( "/opt/miniconda3/envs/application/bin/python" "/opt/MEDSLIK/RUN_medslik.py" ) ;
+    cwl:inputs <file:///github/workspace/cds_token>,
+        <file:///github/workspace/cont_slick>,
+        <file:///github/workspace/date_spill>,
+        <file:///github/workspace/ftp_password>,
+        <file:///github/workspace/ftp_server>,
+        <file:///github/workspace/ftp_user>,
+        <file:///github/workspace/lat_point>,
+        <file:///github/workspace/lon_point>,
+        <file:///github/workspace/max_lat>,
+        <file:///github/workspace/max_lon>,
+        <file:///github/workspace/min_lat>,
+        <file:///github/workspace/min_lon>,
+        <file:///github/workspace/password>,
+        <file:///github/workspace/remote_dir>,
+        <file:///github/workspace/results>,
+        <file:///github/workspace/sat>,
+        <file:///github/workspace/spill_dur>,
+        <file:///github/workspace/spill_res>,
+        <file:///github/workspace/spill_tons>,
+        <file:///github/workspace/use_case_directory>,
+        <file:///github/workspace/use_high_res>,
+        <file:///github/workspace/username> ;
+    cwl:outputs <file:///github/workspace/results> ;
+    cwl:requirements [ a cwl:ResourceRequirement ;
+            ns1:coresMax 2 ;
+            ns1:coresMin 1 ;
+            ns1:ramMax 4096 ;
+            ns1:ramMin 2048 ],
+        [ a cwl:DockerRequirement ;
+            ns6:dockerPull "iliad-repository.inesctec.pt/forth-medslik-1.0" ],
+        [ a cwl:NetworkAccess ;
+            ns4:networkAccess true ],
+        [ a cwl:InlineJavascriptRequirement ],
+        [ a cwl:EnvVarRequirement ;
+            ns3:envDef "/opt/miniconda3/envs/application/bin:/opt/conda/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" ] .
+
+<file:///github/workspace/netcdf_metadata_medslik> a cwl:CommandLineTool ;
+    s:author [ a s:Person ;
+            s:email "miguel.r.correia@inesctec.pt" ;
+            s:name "Miguel Correia" ] ;
+    s:codeRepository <https://pipe-drive.inesctec.pt/application-packages/tools/netcdf-metadata/netcdf_metadata_medslik_pipeline_0_1_0.cwl> ;
+    s:dateCreated "2025-06-08T22:08:27Z" ;
+    s:description "Extract metadata from NetCDF file" ;
+    s:keywords "metadata",
+        "netcdf" ;
+    s:name "netcdf_metadata" ;
+    s:producer [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "PT" ] ;
+            s:name "INESCTEC" ;
+            s:url <https://inesctec.pt> ] ;
+    s:programmingLanguage "python" ;
+    s:softwareVersion "0.1.0" ;
+    s:sourceOrganization [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "PT" ] ;
+            s:name "INESCTEC" ;
+            s:url <https://inesctec.pt> ] ;
+    cwl:arguments ( "/opt/parse.py" "--netcdf_file" [ cwl:valueFrom """${
+  // Find the first .nc file in the input directory (recursively if needed)
+  function findNetcdfFile(dir) {
+    console.log("Searching for NetCDF file in:", dir);
+    if (dir.class === 'File' && dir.basename.endsWith('.nc')) return dir.path;
+    if (dir.class === 'Directory' && dir.listing) {
+      for (const f of dir.listing) {
+        const found = findNetcdfFile(f);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+  const ncPath = findNetcdfFile(inputs.medslik_result);
+  if (!ncPath) throw new Error('No NetCDF file found in directory');
+  return ncPath;
+}
+""" ] "--extra_props" [ cwl:valueFrom "$(runtime.outdir + '/extra_props.json')" ] ) ;
+    cwl:baseCommand ( "python" ) ;
+    cwl:inputs <file:///github/workspace/medslik_result> ;
+    cwl:outputs <file:///github/workspace/metadata> ;
+    cwl:requirements [ a cwl:InitialWorkDirRequirement ;
+            cwl:listing """${
+  return [{
+    "class": "File",
+    "basename": "extra_props.json",
+    "contents": JSON.stringify({
+      "description": "Medslik simulation NetCDF file",
+      "keywords": ["metadata", "medslik", "netcdf"],
+    })}];
+}
+""" ],
+        [ a cwl:InlineJavascriptRequirement ],
+        [ a cwl:MultipleInputFeatureRequirement ],
+        [ a cwl:DockerRequirement ;
+            ns6:dockerPull "iliad-repository.inesctec.pt/netcdf-metadata:0.1.0" ],
+        [ a cwl:ResourceRequirement ;
+            ns1:coresMax 1 ;
+            ns1:coresMin 1 ;
+            ns1:ramMax 1024 ;
+            ns1:ramMin 512 ] .
+
+<file:///github/workspace/object_detection_tool> a cwl:CommandLineTool ;
+    s:author [ a s:Person ;
+            s:email "fazzini@meeo.it" ;
+            s:name "Noemi Fazzini" ],
+        [ a s:Person ;
+            s:email "outmani@meeo.it" ;
+            s:name "Sabrina Outmani" ] ;
+    s:citation "" ;
+    s:dateCreated "2024-12-01" ;
+    s:description "Deep learning model designed for detecting oil spill signals globally from pre-processedSAR images from Sentinel-1." ;
+    s:keywords "SAR",
+        "Sentinel-1",
+        "deep learning",
+        "object detection",
+        "oil spill" ;
+    s:license "https://opensource.org/licenses/MIT" ;
+    s:name "Sentinel-1 Oil Spill Object Detection Pipeline" ;
+    s:producer [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "IT" ] ;
+            s:name "MEEO SRL" ;
+            s:url <https://meeo.it/> ] ;
+    s:programmingLanguage "python" ;
+    s:softwareVersion "1.0.0" ;
+    s:sourceOrganization [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "IT" ] ;
+            s:name "MEEO SRL" ;
+            s:url <https://meeo.it/> ],
+        [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "GR" ] ;
+            s:name "FORTH" ;
+            s:url <https://www.forth.gr/> ],
+        [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "PT" ] ;
+            s:name "INESCTEC" ;
+            s:url <https://inesctec.pt> ] ;
+    s:spatialCoverage [ a s:GeoShape ;
+            s:box "-90 -180 90 180" ] ;
+    s:temporalCoverage "2014-01-01T00:00:00Z/" ;
+    cwl:arguments ( "--use-case-directory" [ cwl:valueFrom "$(inputs.use_case_directory.path)" ] "--db-list" [ cwl:valueFrom "$(inputs.db_list.path)" ] [ ns5:shellQuote false ;
+                cwl:valueFrom """${ return inputs.range ? '--range' : ''; }
+""" ] [ ns5:shellQuote false ;
+                cwl:valueFrom """${ return inputs.verbose ? '--verbose' : ''; }
+""" ] [ ns5:shellQuote false ;
+                cwl:valueFrom """${ return inputs.debug ? '--debug' : ''; }
+""" ] ) ;
+    cwl:baseCommand ( "/srv/miniconda3/envs/oilspill003/bin/python" "-m" "oilspill003.main" ) ;
+    cwl:inputs <file:///github/workspace/db_list>,
+        <file:///github/workspace/debug>,
+        <file:///github/workspace/range>,
+        <file:///github/workspace/use_case_directory>,
+        <file:///github/workspace/verbose> ;
+    cwl:outputs <file:///github/workspace/csv_output_path>,
+        <file:///github/workspace/png_output_path>,
+        <file:///github/workspace/results> ;
+    cwl:requirements [ a cwl:NetworkAccess ;
+            ns4:networkAccess true ],
+        [ a cwl:InitialWorkDirRequirement ;
+            cwl:listing [ ns8:writable true ] ],
+        [ a cwl:DockerRequirement ;
+            ns6:dockerPull "iliad-repository.inesctec.pt/meeo-oilspill003:2.0.0" ],
+        [ a cwl:InlineJavascriptRequirement ],
+        [ a cwl:ResourceRequirement ;
+            ns1:coresMax 4 ;
+            ns1:coresMin 1 ;
+            ns1:ramMax 8192 ;
+            ns1:ramMin 4096 ] .
+
+<file:///github/workspace/oilspill_pipeline_medslik_157> a cwl:Workflow ;
+    rdfs:label "Oil Spill Detection and Analysis Pipeline 1-2-3-5" ;
+    rdfs:comment "Oil Spill Detection and Analysis Pipeline 1-2-3-5, Medslik forecasting" ;
+    cwl:inputs <file:///github/workspace/asf_password>,
+        <file:///github/workspace/asf_username>,
+        <file:///github/workspace/bbox>,
+        <file:///github/workspace/cds_token>,
+        <file:///github/workspace/cont_slick>,
+        <file:///github/workspace/date_spill>,
+        <file:///github/workspace/debug>,
+        <file:///github/workspace/end_date>,
+        <file:///github/workspace/ftp_password>,
+        <file:///github/workspace/ftp_server>,
+        <file:///github/workspace/ftp_user>,
+        <file:///github/workspace/lat_point>,
+        <file:///github/workspace/lon_point>,
+        <file:///github/workspace/max_lat>,
+        <file:///github/workspace/max_lon>,
+        <file:///github/workspace/min_lat>,
+        <file:///github/workspace/min_lon>,
+        <file:///github/workspace/password>,
+        <file:///github/workspace/remote_dir>,
+        <file:///github/workspace/sat>,
+        <file:///github/workspace/spill_dur>,
+        <file:///github/workspace/spill_res>,
+        <file:///github/workspace/spill_tons>,
+        <file:///github/workspace/start_date>,
+        <file:///github/workspace/time_interval>,
+        <file:///github/workspace/use_case_directory>,
+        <file:///github/workspace/use_high_res>,
+        <file:///github/workspace/username>,
+        <file:///github/workspace/verbose> ;
+    cwl:outputs <file:///github/workspace/pipeline_output> .
+
+<file:///github/workspace/pipeline_output> rdfs:label "Pipeline output" ;
+    rdfs:comment "STAC catalog and related outputs generated by the pipeline." ;
+    sld:type cwl:Directory .
+
+<file:///github/workspace/preprocessing_tool> a cwl:CommandLineTool ;
+    s:author [ a s:Person ;
+            s:email "fazzini@meeo.it" ;
+            s:name "Noemi Fazzini" ],
+        [ a s:Person ;
+            s:email "outmani@meeo.it" ;
+            s:name "Sabrina Outmani" ] ;
+    s:citation "" ;
+    s:dateCreated "2024-12-01" ;
+    s:description "Pre-processing of SAR images from Sentinel-1" ;
+    s:keywords "SAR",
+        "Sentinel-1",
+        "oil spill",
+        "snappy" ;
+    s:license "https://opensource.org/licenses/MIT" ;
+    s:name "Sentinel-1 Oil Spill Detection Pipeline Preprocessing Tool" ;
+    s:producer [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "IT" ] ;
+            s:name "MEEO SRL" ;
+            s:url <https://meeo.it/> ] ;
+    s:programmingLanguage "python" ;
+    s:softwareVersion "1.0.0" ;
+    s:sourceOrganization [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "IT" ] ;
+            s:name "MEEO SRL" ;
+            s:url <https://meeo.it/> ],
+        [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "GR" ] ;
+            s:name "FORTH" ;
+            s:url <https://www.forth.gr/> ],
+        [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "PT" ] ;
+            s:name "INESCTEC" ;
+            s:url <https://inesctec.pt> ] ;
+    s:spatialCoverage [ a s:GeoShape ;
+            s:box "-90 -180 90 180" ] ;
+    s:temporalCoverage "2014-01-01T00:00:00Z/" ;
+    cwl:arguments ( "--use-case-directory" [ cwl:valueFrom "$(inputs.use_case_directory.path)" ] "--sentinel-list" [ cwl:valueFrom "$(inputs.sentinel_list.path)" ] [ ns5:shellQuote false ;
+                cwl:valueFrom """${ return inputs.verbose ? '--verbose' : ''; }
+""" ] [ ns5:shellQuote false ;
+                cwl:valueFrom """${ return inputs.debug ? '--debug' : ''; }
+""" ] ) ;
+    cwl:baseCommand ( "/srv/miniconda3/envs/oilspill002/bin/python" "-m" "oilspill002.main" ) ;
+    cwl:inputs <file:///github/workspace/debug>,
+        <file:///github/workspace/sentinel_list>,
+        <file:///github/workspace/use_case_directory>,
+        <file:///github/workspace/verbose> ;
+    cwl:outputs <file:///github/workspace/db_list>,
+        <file:///github/workspace/results> ;
+    cwl:requirements [ a cwl:NetworkAccess ;
+            ns4:networkAccess true ],
+        [ a cwl:DockerRequirement ;
+            ns6:dockerPull "iliad-repository.inesctec.pt/meeo-oilspill002:1.0.0" ],
+        [ a cwl:InitialWorkDirRequirement ;
+            cwl:listing [ ns8:writable true ] ],
+        [ a cwl:ResourceRequirement ;
+            ns1:coresMax 2 ;
+            ns1:coresMin 1 ;
+            ns1:ramMax 4096 ;
+            ns1:ramMin 2048 ],
+        [ a cwl:InlineJavascriptRequirement ] .
+
+<file:///github/workspace/range> rdfs:comment "optional range 0-100 for image contrast enhancement" ;
+    s:description "optional range 0-100 for image contrast enhancement" ;
+    s:name "Range" ;
+    sld:type <file:///github/workspace/string> .
+
+<file:///github/workspace/segmentation_tool> a cwl:CommandLineTool ;
+    s:author [ a s:Person ;
+            s:email "outmani@meeo.it" ;
+            s:name "Sabrina Outmani" ],
+        [ a s:Person ;
+            s:email "fazzini@meeo.it" ;
+            s:name "Noemi Fazzini" ] ;
+    s:citation "" ;
+    s:dateCreated "2024-12-01" ;
+    s:description "Deep learning model for detection and segmentation oil spills in Sentinel-1 SAR images." ;
+    s:keywords "SAR",
+        "Sentinel-1",
+        "deep learning",
+        "oil spill",
+        "segmentation" ;
+    s:license "https://opensource.org/licenses/MIT" ;
+    s:name "Sentinel-1 Oil Spill Detection and Segmentation Pipeline" ;
+    s:producer [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "IT" ] ;
+            s:name "MEEO SRL" ;
+            s:url <https://meeo.it/> ] ;
+    s:programmingLanguage "python" ;
+    s:softwareVersion "1.0.0" ;
+    s:sourceOrganization [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "PT" ] ;
+            s:name "INESCTEC" ;
+            s:url <https://inesctec.pt> ],
+        [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "IT" ] ;
+            s:name "MEEO SRL" ;
+            s:url <https://meeo.it/> ],
+        [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "GR" ] ;
+            s:name "FORTH" ;
+            s:url <https://www.forth.gr/> ] ;
+    s:spatialCoverage [ a s:GeoShape ;
+            s:box "-90 -180 90 180" ] ;
+    s:temporalCoverage "2014-01-01T00:00:00Z/" ;
+    cwl:arguments ( "--use-case-directory" [ cwl:valueFrom "$(inputs.use_case_directory.path)" ] "--sentinel-list" [ cwl:valueFrom "$(inputs.sentinel_list.path)" ] "--png-output-path" [ cwl:valueFrom "$(inputs.png_output_path.path)" ] "--csv-output-path" [ cwl:valueFrom "$(inputs.csv_output_path.path)" ] [ ns5:shellQuote false ;
+                cwl:valueFrom """${ return inputs.delete ? '--delete' : ''; }
+""" ] [ ns5:shellQuote false ;
+                cwl:valueFrom """${ return inputs.verbose ? '--verbose' : ''; }
+""" ] [ ns5:shellQuote false ;
+                cwl:valueFrom """${ return inputs.debug ? '--debug' : ''; }
+""" ] ) ;
+    cwl:baseCommand ( "/srv/miniconda3/envs/oilspill005/bin/python" "-m" "oilspill005.main" ) ;
+    cwl:inputs <file:///github/workspace/csv_output_path>,
+        <file:///github/workspace/debug>,
+        <file:///github/workspace/delete>,
+        <file:///github/workspace/png_output_path>,
+        <file:///github/workspace/sentinel_list>,
+        <file:///github/workspace/use_case_directory>,
+        <file:///github/workspace/verbose> ;
+    cwl:outputs <file:///github/workspace/results> ;
+    cwl:requirements [ a cwl:DockerRequirement ;
+            ns6:dockerPull "iliad-repository.inesctec.pt/meeo-oilspill005:2.0.0" ],
+        [ a cwl:InitialWorkDirRequirement ;
+            cwl:listing [ ns8:writable true ] ],
+        [ a cwl:ResourceRequirement ;
+            ns1:coresMax 4 ;
+            ns1:coresMin 1 ;
+            ns1:ramMax 8192 ;
+            ns1:ramMin 2048 ],
+        [ a cwl:InlineJavascriptRequirement ],
+        [ a cwl:NetworkAccess ;
+            ns4:networkAccess true ] .
+
+<file:///github/workspace/stac_result> rdfs:label "STAC result" ;
+    rdfs:comment "STAC output" ;
+    cwl:outputBinding [ ns2:glob "stac_result" ] ;
+    sld:type cwl:Directory .
+
+<file:///github/workspace/asf_password> rdfs:label "ASF Password" ;
+    rdfs:comment "Password for ASF",
+        "Password for accessing ASF service" ;
+    s:description "Password for the ASF platform authentication." ;
+    s:name "ASF Password" ;
+    sld:type xsd:string .
+
+<file:///github/workspace/asf_username> rdfs:label "ASF Username" ;
+    rdfs:comment "Username for ASF",
+        "Username for accessing ASF service" ;
+    s:description "Username for the ASF platform authentication." ;
+    s:name "ASF Username" ;
+    sld:type xsd:string .
+
+<file:///github/workspace/bbox> rdfs:label "Bounding box" ;
+    rdfs:comment "Bounding box for image search" ;
+    s:description "Optional bounding box to restrict the image search." ;
+    s:name "Bounding Box" ;
+    sld:type <file:///github/workspace/string> .
+
+<file:///github/workspace/cds_token> rdfs:label "CDS Token" ;
+    rdfs:comment "Token for accessing the CDS service" ;
+    sld:type <file:///github/workspace/string> .
+
+<file:///github/workspace/cont_slick> rdfs:label "Continuous slick" ;
+    rdfs:comment "Continuous slick option" ;
+    sld:default "NO" ;
+    sld:type xsd:string .
+
+<file:///github/workspace/csv_output_path> rdfs:comment ".txt file containing csv data paths (output from application package 3) - csv_paths.txt" ;
+    s:description "Text file containing sentinel data paths (output from application package 3) - csv_paths.txt" ;
+    s:name "Csv list file" ;
+    cwl:outputBinding [ ns2:glob "$(inputs.use_case_directory.path)/intermediate_dir/csv_paths.txt" ] ;
+    sld:type cwl:File .
+
+<file:///github/workspace/date_spill> rdfs:label "Date of spill" ;
+    rdfs:comment "Date and time when the spill occurred." ;
+    sld:default "2024-11-07T06:22:00Z" ;
+    sld:type <file:///github/workspace/string> .
+
+<file:///github/workspace/db_list> rdfs:comment ".txt file containing paths of preprocessed sentinel-1 images (output from application package 2) - db_paths.txt" ;
+    s:description ".txt file containing paths of preprocessed sentinel-1 images (output from application package 2) - db_paths.txt" ;
+    s:name "Db list file" ;
+    cwl:outputBinding [ ns2:glob "$(inputs.use_case_directory.path)/intermediate_dir/db_paths.txt" ] ;
+    sld:type cwl:File .
+
+<file:///github/workspace/end_date> rdfs:label "End date" ;
+    rdfs:comment "End date for data search" ;
+    s:description "The end date for data search (optional)." ;
+    s:name "End Date" ;
+    sld:type <file:///github/workspace/string> .
+
+<file:///github/workspace/ftp_password> rdfs:label "FTP Password" ;
+    rdfs:comment "FTP password for uploading results" ;
+    sld:type xsd:string .
+
+<file:///github/workspace/ftp_server> rdfs:label "FTP Server" ;
+    rdfs:comment "FTP server for uploading results" ;
+    sld:type xsd:string .
+
+<file:///github/workspace/ftp_user> rdfs:label "FTP User" ;
+    rdfs:comment "FTP user for uploading results" ;
+    sld:type xsd:string .
+
+<file:///github/workspace/lat_point> rdfs:label "Latitude point" ;
+    rdfs:comment "Latitude of the spill location." ;
+    sld:default 3.5496e+01 ;
+    sld:type <file:///github/workspace/float> .
+
+<file:///github/workspace/lon_point> rdfs:label "Longitude point" ;
+    rdfs:comment "Longitude of the spill location." ;
+    sld:default -1.57433e+01 ;
+    sld:type <file:///github/workspace/float> .
+
+<file:///github/workspace/max_lat> rdfs:label "Maximum latitude" ;
+    rdfs:comment "Maximum latitude of the geographic area to process." ;
+    sld:default 3.599064e+01 ;
+    sld:type <file:///github/workspace/float> .
+
+<file:///github/workspace/max_lon> rdfs:label "Maximum longitude" ;
+    rdfs:comment "Maximum longitude of the geographic area to process." ;
+    sld:default 2.499034e+01 ;
+    sld:type <file:///github/workspace/float> .
+
+<file:///github/workspace/medslik_result> rdfs:comment "Medslik simulation result" ;
+    sld:type cwl:Directory .
+
+<file:///github/workspace/metadata> rdfs:comment "metadata file description" ;
+    cwl:outputBinding [ ns2:glob "./metadata.json" ] ;
+    sld:type cwl:File .
+
+<file:///github/workspace/min_lat> rdfs:label "Minimum latitude" ;
+    rdfs:comment "Minimum latitude of the geographic area to process." ;
+    sld:default 3.509663e+01 ;
+    sld:type <file:///github/workspace/float> .
+
+<file:///github/workspace/min_lon> rdfs:label "Minimum longitude" ;
+    rdfs:comment "Minimum longitude of the geographic area to process." ;
+    sld:default 2.406912e+01 ;
+    sld:type <file:///github/workspace/float> .
+
+<file:///github/workspace/password> rdfs:label "Password" ;
+    rdfs:comment "Password for accessing the service" ;
+    sld:type xsd:string .
+
+<file:///github/workspace/png_output_path> rdfs:comment ".txt file containing png data paths (output from application package 3) - png_paths.txt" ;
+    s:description "Text file containing sentinel data paths (output from application package 3) - png_paths.txt" ;
+    s:name "Png list file" ;
+    cwl:outputBinding [ ns2:glob "$(inputs.use_case_directory.path)/intermediate_dir/png_paths.txt" ] ;
+    sld:type cwl:File .
+
+<file:///github/workspace/remote_dir> rdfs:label "Remote Directory" ;
+    rdfs:comment "Remote directory for FTP upload" ;
+    sld:type xsd:string .
+
+<file:///github/workspace/sat> rdfs:label "Satellite" ;
+    rdfs:comment "Satellite option" ;
+    sld:default "NO" ;
+    sld:type xsd:string .
+
+<file:///github/workspace/spill_dur> rdfs:label "Spill duration" ;
+    rdfs:comment "Duration of the spill" ;
+    sld:type xsd:string .
+
+<file:///github/workspace/spill_res> rdfs:label "Spill resolution" ;
+    rdfs:comment "Resolution of the spill" ;
+    sld:type xsd:string .
+
+<file:///github/workspace/spill_tons> rdfs:label "Spill tons" ;
+    rdfs:comment "Amount of spill in tons" ;
+    sld:default 1.4e+00 ;
+    sld:type xsd:float .
+
+<file:///github/workspace/start_date> rdfs:label "Start date" ;
+    rdfs:comment "Start date for data search" ;
+    s:description "The start date to search for data." ;
+    s:name "Start Date" ;
+    sld:type <file:///github/workspace/string> .
+
+<file:///github/workspace/time_interval> rdfs:label "Time interval" ;
+    rdfs:comment "Time interval (n of days) for data search" ;
+    s:description "Number of days for the data search interval." ;
+    s:name "Time Interval" ;
+    sld:type <file:///github/workspace/int> .
+
+<file:///github/workspace/use_high_res> rdfs:label "Use high resolution" ;
+    rdfs:comment "Use high resolution option" ;
+    sld:default "NO" ;
+    sld:type xsd:string .
+
+<file:///github/workspace/username> rdfs:label "Username" ;
+    rdfs:comment "Username for accessing the service" ;
+    sld:type xsd:string .
+
+<file:///github/workspace/sentinel_list> rdfs:comment ".txt file containing sentinel data paths (output from application package 1) - sentinel_paths.txt" ;
+    s:description "Text file containing sentinel data paths (output from application package 1) - sentinel_paths.txt" ;
+    s:name "Sentinel list file" ;
+    cwl:outputBinding [ ns2:glob "$(inputs.use_case_directory)/raw_sentinel/sentinel_paths.txt" ] ;
+    sld:type cwl:File .
+
+<file:///github/workspace/debug> rdfs:label "Debug" ;
+    rdfs:comment "Enable debug mode" ;
+    s:description "Flag to enable debug mode for additional logging." ;
+    s:name "Debug Mode" ;
+    sld:type <file:///github/workspace/boolean> .
+
+<file:///github/workspace/verbose> rdfs:label "Verbose" ;
+    rdfs:comment "Enable verbose logging" ;
+    s:description "Flag to enable verbose logging." ;
+    s:name "Verbose Logging" ;
+    sld:type <file:///github/workspace/boolean> .
+
+<file:///github/workspace/results> rdfs:comment "NetCDF output file with the Medslik simulation results" ;
+    cwl:inputBinding [ ns5:position 1 ] ;
+    cwl:outputBinding [ ns2:glob "$(runtime.outdir)/OUT/" ],
+        [ ns2:glob "$(inputs.use_case_directory.path)" ],
+        [ ns2:glob "$(inputs.use_case_directory)" ],
+        [ ns2:glob "$(inputs.use_case_directory.path)" ],
+        [ ns2:glob "$(inputs.use_case_directory.path)" ] ;
+    sld:type cwl:Directory .
+
+<file:///github/workspace/use_case_directory> rdfs:label "Use case directory" ;
+    rdfs:comment "Directory where to find input files and store outputs",
+        "Path to directory as a string where to find input files and where to store outputs" ;
+    s:description "Directory to store input and output files." ;
+    s:name "Use Case Directory" ;
+    sld:type xsd:string,
+        cwl:Directory .
+
+[] a s:SoftwareApplication ;
+    s:author [ a s:Role ;
+            s:additionalType <https://credit.niso.org/contributor-roles/project-administration/> ;
+            s:author [ a s:Person ;
+                    s:affiliation [ a s:Organization ;
+                            s:identifier "https://ror.org/04s5n7912" ;
+                            s:name "MEEO SRL" ] ;
+                    s:email "outmani@meeo.it" ;
+                    s:familyName "Outmani" ;
+                    s:givenName "Sabrina" ] ;
+            s:roleName "Project administration" ],
+        [ a s:Role ;
+            s:additionalType <https://credit.niso.org/contributor-roles/project-administration/> ;
+            s:author [ a s:Person ;
+                    s:affiliation [ a s:Organization ;
+                            s:identifier "https://ror.org/04s5n7912" ;
+                            s:name "MEEO SRL" ] ;
+                    s:email "fazzini@meeo.it" ;
+                    s:familyName "Fazzini" ;
+                    s:givenName "Noemi" ] ;
+            s:roleName "Project administration" ] ;
+    s:citation "" ;
+    s:dateCreated "2024-12-01" ;
+    s:description "Sentinel-1 Oil Spill Object Detection Pipeline using Deep Learning tecniques" ;
+    s:downloadUrl <https://raw.githubusercontent.com/GeoLabs/bblocks-cwl-osc/master/_sources/cwl-app-package/examples/medslik-157.json> ;
+    s:hasPart <file:///github/workspace/2stac2_medslik_pipeline>,
+        <file:///github/workspace/datasearch_tool>,
+        <file:///github/workspace/medslik_tool>,
+        <file:///github/workspace/netcdf_metadata_medslik>,
+        <file:///github/workspace/object_detection_tool>,
+        <file:///github/workspace/oilspill_pipeline_medslik_157>,
+        <file:///github/workspace/preprocessing_tool>,
+        <file:///github/workspace/segmentation_tool> ;
+    s:isPartOf [ a s:ResearchProject ;
+            s:identifier "eh26-proj-apkg-osc" ;
+            s:name "EH26 Application Package to OSC" ] ;
+    s:keywords "SAR",
+        "Sentinel-1",
+        "deep learning",
+        "object detection",
+        "oil spill" ;
+    s:license [ a s:CreativeWork ;
+            s:identifier "MIT" ;
+            s:name "MIT License" ;
+            s:url <https://spdx.org/licenses/MIT.html> ] ;
+    s:name "Sentinel-1 Oil Spill Object Detection Pipeline 1-2-3-5" ;
+    s:producer [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "IT" ] ;
+            s:name "MEEO SRL" ;
+            s:url <https://meeo.it/> ] ;
+    s:programmingLanguage "python" ;
+    s:publisher [ a s:Organization ;
+            s:name "INESCTEC" ] ;
+    s:softwareHelp [ a s:CreativeWork ;
+            s:name "Help" ;
+            s:url <https://inesctec.pt> ] ;
+    s:softwareVersion "1.0.0" ;
+    s:sourceOrganization [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "PT" ] ;
+            s:name "INESCTEC" ;
+            s:url <https://inesctec.pt> ],
+        [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "IT" ] ;
+            s:name "MEEO SRL" ;
+            s:url <https://meeo.it/> ],
+        [ a s:Organization ;
+            s:address [ a s:PostalAddress ;
+                    s:addressCountry "GR" ] ;
+            s:name "FORTH" ;
+            s:url <https://www.forth.gr/> ] ;
+    s:spatialCoverage [ a s:GeoShape ;
+            s:box "-90 -180 90 180" ] ;
+    s:temporalCoverage "2014-01-01T00:00:00Z/" ;
+    cwl:cwlVersion "v1.2" .
+

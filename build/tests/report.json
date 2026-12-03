@@ -1,0 +1,2473 @@
+{
+  "summary": {
+    "total": 2,
+    "passed": 1,
+    "failed": 1,
+    "result": false
+  },
+  "bblocks": {
+    "geolabs.earthcode.osc-workflow-record": {
+      "title": "Validation report for geolabs.earthcode.osc-workflow-record - Open Science Catalogue workflow record",
+      "bblockName": "Open Science Catalogue workflow record",
+      "bblockId": "geolabs.earthcode.osc-workflow-record",
+      "generated": "2026-12-03T09:00:41.209719+00:00",
+      "result": true,
+      "items": [
+        {
+          "source": {
+            "type": "TEST_RESOURCE",
+            "requireFail": true,
+            "filename": "_sources/osc-workflow-record/tests/compound-license-fail.json",
+            "url": "https://geolabs.github.io/bblocks-cwl-osc/_sources/osc-workflow-record/tests/compound-license-fail.json",
+            "language": "json"
+          },
+          "result": true,
+          "hasWarnings": false,
+          "sections": [
+            {
+              "name": "GENERAL",
+              "title": "General",
+              "entries": [
+                {
+                  "op": "require-fail",
+                  "isError": false,
+                  "message": "Test was expected to fail and it did."
+                }
+              ]
+            },
+            {
+              "name": "FILES",
+              "title": "Files",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using compound-license-fail.json from test resources"
+                },
+                {
+                  "op": "jsonld-uplift",
+                  "isError": false,
+                  "message": "JSON-LD context is present - uplifting"
+                },
+                {
+                  "op": "jsonld-create",
+                  "filename": "compound-license-fail.jsonld",
+                  "isError": false,
+                  "message": "Output JSON-LD compound-license-fail.jsonld created"
+                },
+                {
+                  "op": "ttl-create",
+                  "empty": false,
+                  "filename": "compound-license-fail.ttl",
+                  "size": 88,
+                  "isError": false,
+                  "message": "Output Turtle compound-license-fail.ttl created"
+                }
+              ]
+            },
+            {
+              "name": "JSON_SCHEMA",
+              "title": "JSON Schema",
+              "entries": [
+                {
+                  "op": "validation",
+                  "result": false,
+                  "exception": "ValidationError",
+                  "errorMessage": "'Apache-2.0: MIT' does not match '^\\\\(*\\\\s*[A-Za-z0-9.\\\\-:]+\\\\+?(\\\\s+WITH\\\\s+[A-Za-z0-9.\\\\-:]+\\\\+?)?\\\\s*\\\\)*(\\\\s+(AND|OR)\\\\s+\\\\(*\\\\s*[A-Za-z0-9.\\\\-:]+\\\\+?(\\\\s+WITH\\\\s+[A-Za-z0-9.\\\\-:]+\\\\+?)?\\\\s*\\\\)*)*$'",
+                  "isError": true,
+                  "message": "ValidationError: 'Apache-2.0: MIT' does not match '^\\\\(*\\\\s*[A-Za-z0-9.\\\\-:]+\\\\+?(\\\\s+WITH\\\\s+[A-Za-z0-9.\\\\-:]+\\\\+?)?\\\\s*\\\\)*(\\\\s+(AND|OR)\\\\s+\\\\(*\\\\s*[A-Za-z0-9.\\\\-:]+\\\\+?(\\\\s+WITH\\\\s+[A-Za-z0-9.\\\\-:]+\\\\+?)?\\\\s*\\\\)*)*$'\n\nFailed validating 'pattern' in schema['allOf'][0]['properties']['properties']['properties']['license']:\n    {'type': 'string',\n     'pattern': '^\\\\(*\\\\s*[A-Za-z0-9.\\\\-:]+\\\\+?(\\\\s+WITH\\\\s+[A-Za-z0-9.\\\\-:]+\\\\+?)?\\\\s*\\\\)*(\\\\s+(AND|OR)\\\\s+\\\\(*\\\\s*[A-Za-z0-9.\\\\-:]+\\\\+?(\\\\s+WITH\\\\s+[A-Za-z0-9.\\\\-:]+\\\\+?)?\\\\s*\\\\)*)*$',\n     'description': 'A legal document under which the resource is made '\n                    'available.\\n'\n                    'If the resource is being made available under a '\n                    'common license\\n'\n                    'then use an SPDX license id '\n                    '(https://spdx.org/licenses/).\\n'\n                    'If the resource is being made available under '\n                    'multiple common\\n'\n                    'licenses then use an SPDX license expression v2.3 '\n                    'string\\n'\n                    '(https://spdx.github.io/spdx-spec/v2.3/SPDX-license-expressions/)\\n'\n                    'If the resource is being made available under one or '\n                    'more licenses\\n'\n                    \"that haven't been assigned an SPDX identifier or one \"\n                    'or more custom\\n'\n                    \"licenses then use a string value of 'other' and \"\n                    'include one or more\\n'\n                    'links (rel=\"license\") in the `link` section of the '\n                    'record to the\\n'\n                    'file(s) that contains the text of the license(s).\\n'\n                    'There is also the case of a resource that is private '\n                    'or unpublished\\n'\n                    'and is thus unlicensed; in this case do not register '\n                    'such a resource\\n'\n                    'in the catalog in the first place since there is no '\n                    'point in making\\n'\n                    'such a resource discoverable.',\n     'x-bblocks-metadata': {'itemIdentifier': 'ogc.api.records.v1.schemas.license',\n                            'register': 'https://ogcincubator.github.io/bblocks-ogcapi-records/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2024-04-23'}}\n\nOn instance['properties']['license']:\n    'Apache-2.0: MIT'"
+                }
+              ]
+            },
+            {
+              "name": "SHACL",
+              "title": "SHACL",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "focusNodes": {
+                    "rec:testAllVarsInTemplate": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:\n - Shape rec:testAllVarsInTemplate: *none*\n"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "focusNodes": {
+                    "geojson:LinkShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:FeatureShape": {
+                      "nodes": [
+                        "<file:///github/workspace/pattern-1>"
+                      ]
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:LinkShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: <file:///github/workspace/pattern-1>\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": {
+            "type": "TEST_RESOURCE",
+            "requireFail": true,
+            "filename": "_sources/osc-workflow-record/tests/missing-project-fail.json",
+            "url": "https://geolabs.github.io/bblocks-cwl-osc/_sources/osc-workflow-record/tests/missing-project-fail.json",
+            "language": "json"
+          },
+          "result": true,
+          "hasWarnings": false,
+          "sections": [
+            {
+              "name": "GENERAL",
+              "title": "General",
+              "entries": [
+                {
+                  "op": "require-fail",
+                  "isError": false,
+                  "message": "Test was expected to fail and it did."
+                }
+              ]
+            },
+            {
+              "name": "FILES",
+              "title": "Files",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using missing-project-fail.json from test resources"
+                },
+                {
+                  "op": "jsonld-uplift",
+                  "isError": false,
+                  "message": "JSON-LD context is present - uplifting"
+                },
+                {
+                  "op": "jsonld-create",
+                  "filename": "missing-project-fail.jsonld",
+                  "isError": false,
+                  "message": "Output JSON-LD missing-project-fail.jsonld created"
+                },
+                {
+                  "op": "ttl-create",
+                  "empty": false,
+                  "filename": "missing-project-fail.ttl",
+                  "size": 87,
+                  "isError": false,
+                  "message": "Output Turtle missing-project-fail.ttl created"
+                }
+              ]
+            },
+            {
+              "name": "JSON_SCHEMA",
+              "title": "JSON Schema",
+              "entries": [
+                {
+                  "op": "validation",
+                  "result": false,
+                  "exception": "ValidationError",
+                  "errorMessage": "'osc:project' is a required property",
+                  "isError": true,
+                  "message": "ValidationError: 'osc:project' is a required property\n\nFailed validating 'required' in schema['allOf'][1]['properties']['properties']:\n    {'type': 'object',\n     'required': ['type', 'title', 'osc:project'],\n     'properties': {'type': {'const': 'workflow'},\n                    'title': {'type': 'string', 'minLength': 1},\n                    'description': {'type': 'string', 'minLength': 1},\n                    'created': {'$ref': '#/$defs/utcDateTime'},\n                    'updated': {'$ref': '#/$defs/utcDateTime'},\n                    'keywords': {'type': 'array',\n                                 'items': {'type': 'string',\n                                           'minLength': 1}},\n                    'themes': {'$ref': '#/$defs/themes'},\n                    'formats': {'type': 'array',\n                                'items': {'type': 'object',\n                                          'anyOf': [{'required': ['name']},\n                                                    {'required': ['mediaType']}]}},\n                    'contacts': {'type': 'array',\n                                 'minItems': 1,\n                                 'items': {'type': 'object',\n                                           'required': ['name'],\n                                           'properties': {'name': {'type': 'string'},\n                                                          'emails': {'type': 'array',\n                                                                     'items': {'type': 'object',\n                                                                               'required': ['value'],\n                                                                               'properties': {'value': {'type': 'string',\n                                                                                                        'format': 'email'}}}},\n                                                          'roles': {'type': 'array',\n                                                                    'items': {'type': 'string',\n                                                                              'minLength': 1}}}}},\n                    'license': {'description': 'Must be one of the '\n                                               'identifiers of the OSC '\n                                               'license list (SPDX ids, '\n                                               '`proprietary`, `various`, '\n                                               '...).',\n                                '$ref': 'https://raw.githubusercontent.com/ESA-EarthCODE/open-science-catalog-validation/main/schemas/license.json'},\n                    'osc:type': {'const': 'workflow'},\n                    'osc:project': {'type': 'string', 'minLength': 1},\n                    'osc:status': {'enum': ['planned',\n                                            'ongoing',\n                                            'completed']}}}\n\nOn instance['properties']:\n    {'version': '1',\n     'created': '2025-01-01T00:00:00Z',\n     'updated': '2025-01-01T00:00:00Z',\n     'type': 'workflow',\n     'title': 'Pattern 1 - Water bodies detection based on NDWI and the '\n              'otsu threshold',\n     'description': '* one input parameter of type `Directory`\\n'\n                    '* one output parameter of type `Directory`\\n'\n                    '\\n'\n                    '  This scenario typically takes one input, applies an '\n                    'algorithm and produces a result\\n'\n                    '\\n'\n                    'Implementation: delineate water bodies using NDWI and '\n                    'Otsu automatic threshold taking as input a '\n                    'Landsat-8/9 acquisition\\n',\n     'keywords': ['CWL', 'Workflow', 'Earth Observation'],\n     'themes': [{'scheme': 'https://github.com/stac-extensions/osc#theme',\n                 'concepts': [{'id': 'land'}]}],\n     'language': {'code': 'en-US',\n                  'name': 'English (United States)',\n                  'alternate': 'English (United States)'},\n     'languages': [{'code': 'en-US',\n                    'name': 'English (United States)',\n                    'alternate': 'English (United States)'}],\n     'resourceLanguages': [{'code': 'en-US',\n                            'name': 'English (United States)',\n                            'alternate': 'English (United States)'}],\n     'formats': [{'name': 'CWL', 'mediaType': 'application/cwl'}],\n     'contacts': [{'identifier': 'https://orcid.org/0000-9999-0000-9999',\n                   'name': 'Lane, Lois',\n                   'position': 'Project administration',\n                   'organization': 'Make Earth Observation Great Again',\n                   'emails': [{'value': 'lois.lane@meoga.com'}]},\n                  {'identifier': 'https://orcid.org/9999-0000-9999-0000',\n                   'name': 'Kent, Clark',\n                   'position': 'Supervision',\n                   'organization': 'Make Earth Observation Great Again',\n                   'emails': [{'value': 'clark.kent@meoga.com'}]}],\n     'license': 'Apache-2.0',\n     'osc:type': 'workflow',\n     'osc:status': 'completed'}"
+                }
+              ]
+            },
+            {
+              "name": "SHACL",
+              "title": "SHACL",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "focusNodes": {
+                    "rec:testAllVarsInTemplate": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:\n - Shape rec:testAllVarsInTemplate: *none*\n"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "focusNodes": {
+                    "geojson:LinkShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:FeatureShape": {
+                      "nodes": [
+                        "<file:///github/workspace/pattern-1>"
+                      ]
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:LinkShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: <file:///github/workspace/pattern-1>\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": {
+            "type": "TEST_RESOURCE",
+            "requireFail": true,
+            "filename": "_sources/osc-workflow-record/tests/non-utc-created-fail.json",
+            "url": "https://geolabs.github.io/bblocks-cwl-osc/_sources/osc-workflow-record/tests/non-utc-created-fail.json",
+            "language": "json"
+          },
+          "result": true,
+          "hasWarnings": false,
+          "sections": [
+            {
+              "name": "GENERAL",
+              "title": "General",
+              "entries": [
+                {
+                  "op": "require-fail",
+                  "isError": false,
+                  "message": "Test was expected to fail and it did."
+                }
+              ]
+            },
+            {
+              "name": "FILES",
+              "title": "Files",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using non-utc-created-fail.json from test resources"
+                },
+                {
+                  "op": "jsonld-uplift",
+                  "isError": false,
+                  "message": "JSON-LD context is present - uplifting"
+                },
+                {
+                  "op": "jsonld-create",
+                  "filename": "non-utc-created-fail.jsonld",
+                  "isError": false,
+                  "message": "Output JSON-LD non-utc-created-fail.jsonld created"
+                },
+                {
+                  "op": "ttl-create",
+                  "empty": false,
+                  "filename": "non-utc-created-fail.ttl",
+                  "size": 88,
+                  "isError": false,
+                  "message": "Output Turtle non-utc-created-fail.ttl created"
+                }
+              ]
+            },
+            {
+              "name": "JSON_SCHEMA",
+              "title": "JSON Schema",
+              "entries": [
+                {
+                  "op": "validation",
+                  "result": false,
+                  "exception": "ValidationError",
+                  "errorMessage": "'2025-01-01T00:00:00+02:00' does not match '(\\\\+00:00|Z)$'",
+                  "isError": true,
+                  "message": "ValidationError: '2025-01-01T00:00:00+02:00' does not match '(\\\\+00:00|Z)$'\n\nFailed validating 'pattern' in schema['allOf'][1]['properties']['properties']['properties']['created']:\n    {'type': 'string', 'format': 'date-time', 'pattern': '(\\\\+00:00|Z)$'}\n\nOn instance['properties']['created']:\n    '2025-01-01T00:00:00+02:00'"
+                }
+              ]
+            },
+            {
+              "name": "SHACL",
+              "title": "SHACL",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "focusNodes": {
+                    "rec:testAllVarsInTemplate": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:\n - Shape rec:testAllVarsInTemplate: *none*\n"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "focusNodes": {
+                    "geojson:LinkShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:FeatureShape": {
+                      "nodes": [
+                        "<file:///github/workspace/pattern-1>"
+                      ]
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:LinkShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: <file:///github/workspace/pattern-1>\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": {
+            "type": "TEST_RESOURCE",
+            "requireFail": true,
+            "filename": "_sources/osc-workflow-record/tests/related-link-bad-type-fail.json",
+            "url": "https://geolabs.github.io/bblocks-cwl-osc/_sources/osc-workflow-record/tests/related-link-bad-type-fail.json",
+            "language": "json"
+          },
+          "result": true,
+          "hasWarnings": false,
+          "sections": [
+            {
+              "name": "GENERAL",
+              "title": "General",
+              "entries": [
+                {
+                  "op": "require-fail",
+                  "isError": false,
+                  "message": "Test was expected to fail and it did."
+                }
+              ]
+            },
+            {
+              "name": "FILES",
+              "title": "Files",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using related-link-bad-type-fail.json from test resources"
+                },
+                {
+                  "op": "jsonld-uplift",
+                  "isError": false,
+                  "message": "JSON-LD context is present - uplifting"
+                },
+                {
+                  "op": "jsonld-create",
+                  "filename": "related-link-bad-type-fail.jsonld",
+                  "isError": false,
+                  "message": "Output JSON-LD related-link-bad-type-fail.jsonld created"
+                },
+                {
+                  "op": "ttl-create",
+                  "empty": false,
+                  "filename": "related-link-bad-type-fail.ttl",
+                  "size": 88,
+                  "isError": false,
+                  "message": "Output Turtle related-link-bad-type-fail.ttl created"
+                }
+              ]
+            },
+            {
+              "name": "JSON_SCHEMA",
+              "title": "JSON Schema",
+              "entries": [
+                {
+                  "op": "validation",
+                  "result": false,
+                  "exception": "ValidationError",
+                  "errorMessage": "{'rel': 'related', 'href': '../../projects/earthcode-tutorial-examples/collection.json', 'type': 'application/geo+json', 'title': 'Project: EarthCODE Tutorial Workshops', 'hreflang': 'en-US'} is not valid under any of the given schemas",
+                  "isError": true,
+                  "message": "ValidationError: {'rel': 'related', 'href': '../../projects/earthcode-tutorial-examples/collection.json', 'type': 'application/geo+json', 'title': 'Project: EarthCODE Tutorial Workshops', 'hreflang': 'en-US'} is not valid under any of the given schemas\n\nFailed validating 'oneOf' in schema['allOf'][1]['properties']['links']['items']:\n    {'description': 'Mirrors '\n                    '`catalog.json#/definitions/links_root_parent_child_2related_via_other` '\n                    'of the OSC validator:\\n'\n                    'root/parent/child/related(STAC) links must be '\n                    '`application/json`, web `related` links `text/html`,\\n'\n                    '`via` links one of the listed media types; any other '\n                    '`rel` is free.\\n',\n     'type': 'object',\n     'required': ['href', 'rel'],\n     'properties': {'href': {'type': 'string', 'minLength': 1},\n                    'rel': {'type': 'string'},\n                    'title': {'type': 'string', 'minLength': 1},\n                    'type': {'type': 'string'}},\n     'oneOf': [{'title': 'Other link',\n                'properties': {'rel': {'not': {'enum': ['root',\n                                                        'parent',\n                                                        'child',\n                                                        'related',\n                                                        'via']}}}},\n               {'title': 'Root/parent/child link',\n                'properties': {'rel': {'enum': ['root', 'parent', 'child']},\n                               'type': {'enum': ['application/json']}}},\n               {'title': 'Related link (STAC)',\n                'properties': {'rel': {'const': 'related'},\n                               'type': {'enum': ['application/json']}}},\n               {'title': 'Related link (website)',\n                'properties': {'rel': {'const': 'related'},\n                               'type': {'enum': ['text/html']}}},\n               {'title': 'Via link',\n                'properties': {'rel': {'const': 'via'},\n                               'type': {'enum': ['application/json',\n                                                 'application/pdf',\n                                                 'application/zip',\n                                                 'text/html',\n                                                 'text/plain']}}}]}\n\nOn instance['links'][1]:\n    {'rel': 'related',\n     'href': '../../projects/earthcode-tutorial-examples/collection.json',\n     'type': 'application/geo+json',\n     'title': 'Project: EarthCODE Tutorial Workshops',\n     'hreflang': 'en-US'}"
+                }
+              ]
+            },
+            {
+              "name": "SHACL",
+              "title": "SHACL",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "focusNodes": {
+                    "rec:testAllVarsInTemplate": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:\n - Shape rec:testAllVarsInTemplate: *none*\n"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "focusNodes": {
+                    "geojson:LinkShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:FeatureShape": {
+                      "nodes": [
+                        "<file:///github/workspace/pattern-1>"
+                      ]
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:LinkShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: <file:///github/workspace/pattern-1>\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": {
+            "type": "EXAMPLE",
+            "requireFail": false,
+            "filename": "build/tests/earthcode/osc-workflow-record/example_1_1.json",
+            "url": "https://geolabs.github.io/bblocks-cwl-osc/build/tests/earthcode/osc-workflow-record/example_1_1.json",
+            "exampleIndex": 1,
+            "snippetIndex": 1,
+            "language": "application/json"
+          },
+          "result": true,
+          "hasWarnings": false,
+          "sections": [
+            {
+              "name": "FILES",
+              "title": "Files",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using examples/pattern-1-osc-record.json from examples"
+                },
+                {
+                  "op": "jsonld-uplift",
+                  "isError": false,
+                  "message": "JSON-LD context is present - uplifting"
+                },
+                {
+                  "op": "jsonld-create",
+                  "filename": "example_1_1.jsonld",
+                  "isError": false,
+                  "message": "Output JSON-LD example_1_1.jsonld created"
+                },
+                {
+                  "op": "ttl-create",
+                  "empty": false,
+                  "filename": "example_1_1.ttl",
+                  "size": 88,
+                  "isError": false,
+                  "message": "Output Turtle example_1_1.ttl created"
+                }
+              ]
+            },
+            {
+              "name": "JSON_SCHEMA",
+              "title": "JSON Schema",
+              "entries": [
+                {
+                  "op": "validation",
+                  "result": true,
+                  "isError": false,
+                  "message": "Validation passed"
+                }
+              ]
+            },
+            {
+              "name": "SHACL",
+              "title": "SHACL",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "focusNodes": {
+                    "rec:testAllVarsInTemplate": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:\n - Shape rec:testAllVarsInTemplate: *none*\n"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "focusNodes": {
+                    "geojson:LinkShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:FeatureShape": {
+                      "nodes": [
+                        "<file:///github/workspace/pattern-1>"
+                      ]
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:LinkShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: <file:///github/workspace/pattern-1>\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": {
+            "type": "EXAMPLE",
+            "requireFail": false,
+            "filename": "build/tests/earthcode/osc-workflow-record/example_2_1.json",
+            "url": "https://geolabs.github.io/bblocks-cwl-osc/build/tests/earthcode/osc-workflow-record/example_2_1.json",
+            "exampleIndex": 2,
+            "snippetIndex": 1,
+            "language": "application/json"
+          },
+          "result": true,
+          "hasWarnings": false,
+          "sections": [
+            {
+              "name": "FILES",
+              "title": "Files",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using examples/delta-nbr-workflow-record.json from examples"
+                },
+                {
+                  "op": "jsonld-uplift",
+                  "isError": false,
+                  "message": "JSON-LD context is present - uplifting"
+                },
+                {
+                  "op": "jsonld-create",
+                  "filename": "example_2_1.jsonld",
+                  "isError": false,
+                  "message": "Output JSON-LD example_2_1.jsonld created"
+                },
+                {
+                  "op": "ttl-create",
+                  "empty": false,
+                  "filename": "example_2_1.ttl",
+                  "size": 77,
+                  "isError": false,
+                  "message": "Output Turtle example_2_1.ttl created"
+                }
+              ]
+            },
+            {
+              "name": "JSON_SCHEMA",
+              "title": "JSON Schema",
+              "entries": [
+                {
+                  "op": "validation",
+                  "result": true,
+                  "isError": false,
+                  "message": "Validation passed"
+                }
+              ]
+            },
+            {
+              "name": "SHACL",
+              "title": "SHACL",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "focusNodes": {
+                    "rec:testAllVarsInTemplate": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:\n - Shape rec:testAllVarsInTemplate: *none*\n"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "focusNodes": {
+                    "geojson:LinkShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:FeatureShape": {
+                      "nodes": [
+                        "<file:///github/workspace/delta-nbr-workflow-example>"
+                      ]
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:LinkShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: <file:///github/workspace/delta-nbr-workflow-example>\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": {
+            "type": "EXAMPLE",
+            "requireFail": false,
+            "filename": "build/tests/earthcode/osc-workflow-record/example_3_1.json",
+            "url": "https://geolabs.github.io/bblocks-cwl-osc/build/tests/earthcode/osc-workflow-record/example_3_1.json",
+            "exampleIndex": 3,
+            "snippetIndex": 1,
+            "language": "application/json"
+          },
+          "result": true,
+          "hasWarnings": false,
+          "sections": [
+            {
+              "name": "FILES",
+              "title": "Files",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using examples/medslik-157-osc-metadata-client.json from examples"
+                },
+                {
+                  "op": "jsonld-uplift",
+                  "isError": false,
+                  "message": "JSON-LD context is present - uplifting"
+                },
+                {
+                  "op": "jsonld-create",
+                  "filename": "example_3_1.jsonld",
+                  "isError": false,
+                  "message": "Output JSON-LD example_3_1.jsonld created"
+                },
+                {
+                  "op": "ttl-create",
+                  "empty": false,
+                  "filename": "example_3_1.ttl",
+                  "size": 88,
+                  "isError": false,
+                  "message": "Output Turtle example_3_1.ttl created"
+                }
+              ]
+            },
+            {
+              "name": "JSON_SCHEMA",
+              "title": "JSON Schema",
+              "entries": [
+                {
+                  "op": "validation",
+                  "result": true,
+                  "isError": false,
+                  "message": "Validation passed"
+                }
+              ]
+            },
+            {
+              "name": "SHACL",
+              "title": "SHACL",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "focusNodes": {
+                    "rec:testAllVarsInTemplate": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:\n - Shape rec:testAllVarsInTemplate: *none*\n"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "focusNodes": {
+                    "geojson:LinkShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:FeatureShape": {
+                      "nodes": [
+                        "<file:///github/workspace/oilspill_pipeline_medslik_157>"
+                      ]
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:LinkShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: <file:///github/workspace/oilspill_pipeline_medslik_157>\n"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "globalErrors": {},
+      "hasWarnings": false,
+      "counts": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0
+      }
+    },
+    "geolabs.earthcode.cwl-app-package": {
+      "title": "Validation report for geolabs.earthcode.cwl-app-package - CWL Application Package with Schema.org metadata (OSC-ready)",
+      "bblockName": "CWL Application Package with Schema.org metadata (OSC-ready)",
+      "bblockId": "geolabs.earthcode.cwl-app-package",
+      "generated": "2026-12-03T09:00:52.113742+00:00",
+      "result": false,
+      "items": [
+        {
+          "source": {
+            "type": "TEST_RESOURCE",
+            "requireFail": true,
+            "filename": "_sources/cwl-app-package/tests/no-name-no-workflow-fail.json",
+            "url": "https://geolabs.github.io/bblocks-cwl-osc/_sources/cwl-app-package/tests/no-name-no-workflow-fail.json",
+            "language": "json"
+          },
+          "result": true,
+          "hasWarnings": false,
+          "sections": [
+            {
+              "name": "GENERAL",
+              "title": "General",
+              "entries": [
+                {
+                  "op": "require-fail",
+                  "isError": false,
+                  "message": "Test was expected to fail and it did."
+                }
+              ]
+            },
+            {
+              "name": "FILES",
+              "title": "Files",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using no-name-no-workflow-fail.json from test resources"
+                },
+                {
+                  "op": "jsonld-uplift",
+                  "isError": false,
+                  "message": "JSON-LD context is present - uplifting"
+                },
+                {
+                  "op": "jsonld-create",
+                  "filename": "no-name-no-workflow-fail.jsonld",
+                  "isError": false,
+                  "message": "Output JSON-LD no-name-no-workflow-fail.jsonld created"
+                },
+                {
+                  "op": "ttl-create",
+                  "empty": false,
+                  "filename": "no-name-no-workflow-fail.ttl",
+                  "size": 160,
+                  "isError": false,
+                  "message": "Output Turtle no-name-no-workflow-fail.ttl created"
+                }
+              ]
+            },
+            {
+              "name": "JSON_SCHEMA",
+              "title": "JSON Schema",
+              "entries": [
+                {
+                  "op": "validation",
+                  "result": false,
+                  "exception": "ValidationError",
+                  "errorMessage": "'s:name' is a required property",
+                  "isError": true,
+                  "message": "ValidationError: 's:name' is a required property\n\nFailed validating 'required' in schema:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'title': 'CWL Application Package with Schema.org software metadata',\n     'description': 'An OGC EO Application Package (CWL `$graph` document '\n                    'holding at least one `Workflow`)\\n'\n                    'carrying the root-level Schema.org '\n                    '`SoftwareApplication` annotations read by Terradue\\n'\n                    'transpiler-mate / osc-client to build Open Science '\n                    'Catalogue workflow records.\\n'\n                    '\\n'\n                    'The schema assumes the conventional `s:` prefix bound '\n                    'to `https://schema.org/` in `$namespaces`\\n'\n                    '(JSON Schema cannot follow arbitrary JSON-LD '\n                    'prefixes; the jq transform can).\\n'\n                    'Each `$graph` item reuses '\n                    '`ogc.cwl.v1_2_1.CWLGraphItem`. `ogc.cwl.v1_2_1.CWL` '\n                    'itself is NOT reused\\n'\n                    'because its `CWLGraph` branch restricts `$graph` to a '\n                    'single item (`maxItems: 1`), which rejects\\n'\n                    'the usual Workflow + CommandLineTool Application '\n                    'Package layout.\\n',\n     'type': 'object',\n     'required': ['cwlVersion',\n                  '$namespaces',\n                  '$graph',\n                  '@type',\n                  's:name',\n                  's:description',\n                  's:dateCreated',\n                  's:license',\n                  's:softwareVersion',\n                  's:author'],\n     'properties': {'cwlVersion': {'type': 'string',\n                                   'pattern': '^v1\\\\.[0-2](\\\\.[0-9]+)?$',\n                                   'x-jsonld-id': 'https://w3id.org/cwl/cwl#cwlVersion'},\n                    '$namespaces': {'type': 'object',\n                                    'required': ['s'],\n                                    'properties': {'s': {'type': 'string',\n                                                         'pattern': '^https?://schema\\\\.org/?$',\n                                                         'x-jsonld-id': 'https://schema.org/'}},\n                                    'additionalProperties': {'type': 'string'}},\n                    '$graph': {'type': 'array',\n                               'minItems': 1,\n                               'items': {'$ref': 'https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLGraphItem/schema.yaml'},\n                               'contains': {'type': 'object',\n                                            'required': ['class', 'id'],\n                                            'properties': {'class': {'const': 'Workflow',\n                                                                     'x-jsonld-id': '@type'}}},\n                               'x-jsonld-id': 'https://schema.org/hasPart',\n                               'x-jsonld-container': '@set'},\n                    '@type': {'const': 's:SoftwareApplication'},\n                    's:name': {'type': 'string',\n                               'minLength': 1,\n                               'x-jsonld-id': 'https://schema.org/name'},\n                    's:description': {'type': 'string',\n                                      'minLength': 1,\n                                      'x-jsonld-id': 'https://schema.org/description'},\n                    's:dateCreated': {'type': 'string',\n                                      'pattern': '^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9:.]+(Z|[+-][0-9]{2}:[0-9]{2}))?$',\n                                      'x-jsonld-id': 'https://schema.org/dateCreated'},\n                    's:dateModified': {'type': 'string',\n                                       'x-jsonld-id': 'https://schema.org/dateModified'},\n                    's:softwareVersion': {'type': 'string',\n                                          'minLength': 1,\n                                          'x-jsonld-id': 'https://schema.org/softwareVersion'},\n                    's:keywords': {'oneOf': [{'$ref': '#/$defs/Keyword'},\n                                             {'type': 'array',\n                                              'items': {'$ref': '#/$defs/Keyword'}}],\n                                   'x-jsonld-id': 'https://schema.org/keywords'},\n                    's:license': {'oneOf': [{'$ref': '#/$defs/License'},\n                                            {'type': 'array',\n                                             'minItems': 1,\n                                             'items': {'$ref': '#/$defs/License'}}],\n                                  'x-jsonld-id': 'https://schema.org/license'},\n                    's:author': {'oneOf': [{'$ref': '#/$defs/Agent'},\n                                           {'type': 'array',\n                                            'minItems': 1,\n                                            'items': {'$ref': '#/$defs/Agent'}}],\n                                 'x-jsonld-id': 'https://schema.org/author'},\n                    's:contributor': {'oneOf': [{'$ref': '#/$defs/Agent'},\n                                                {'type': 'array',\n                                                 'items': {'$ref': '#/$defs/Agent'}}],\n                                      'x-jsonld-id': 'https://schema.org/contributor'},\n                    's:softwareHelp': {'oneOf': [{'$ref': '#/$defs/CreativeWork'},\n                                                 {'type': 'array',\n                                                  'items': {'$ref': '#/$defs/CreativeWork'}}],\n                                       'x-jsonld-id': 'https://schema.org/softwareHelp'},\n                    's:publisher': {'$ref': '#/$defs/Organization',\n                                    'x-jsonld-id': 'https://schema.org/publisher'},\n                    's:codeRepository': {'type': 'string',\n                                         'format': 'uri',\n                                         'x-jsonld-type': '@id',\n                                         'x-jsonld-id': 'https://schema.org/codeRepository'},\n                    's:downloadUrl': {'description': 'URL of the CWL '\n                                                     'document itself; '\n                                                     'used as the '\n                                                     '`application` link '\n                                                     'of the OSC record.',\n                                      'type': 'string',\n                                      'format': 'uri',\n                                      'x-jsonld-type': '@id',\n                                      'x-jsonld-id': 'https://schema.org/downloadUrl'},\n                    's:isPartOf': {'description': 'OSC project the '\n                                                  'workflow belongs to '\n                                                  '(`s:identifier` = OSC '\n                                                  'project id, `s:name` = '\n                                                  'project title).\\n'\n                                                  'GeoLabs convention '\n                                                  \"replacing osc-client's \"\n                                                  '`--project-id/--project-name` '\n                                                  'options.\\n',\n                                   'type': 'object',\n                                   'required': ['s:identifier'],\n                                   'properties': {'@type': {'enum': ['s:ResearchProject',\n                                                                     's:Project']},\n                                                  's:identifier': {'type': 'string',\n                                                                   'minLength': 1,\n                                                                   'x-jsonld-id': 'https://schema.org/identifier'},\n                                                  's:name': {'type': 'string',\n                                                             'x-jsonld-id': 'https://schema.org/name'}},\n                                   'x-jsonld-id': 'https://schema.org/isPartOf'}},\n     '$defs': {'Keyword': {'oneOf': [{'type': 'string', 'minLength': 1},\n                                     {'$ref': '#/$defs/DefinedTerm'}]},\n               'DefinedTerm': {'type': 'object',\n                               'required': ['@type'],\n                               'properties': {'@type': {'const': 's:DefinedTerm'},\n                                              's:name': {'type': 'string',\n                                                         'x-jsonld-id': 'https://schema.org/name'},\n                                              's:description': {'type': 'string',\n                                                                'x-jsonld-id': 'https://schema.org/description'},\n                                              's:termCode': {'type': 'string',\n                                                             'x-jsonld-id': 'https://schema.org/termCode'},\n                                              's:inDefinedTermSet': {'type': 'string',\n                                                                     'format': 'uri',\n                                                                     'x-jsonld-type': '@id',\n                                                                     'x-jsonld-id': 'https://schema.org/inDefinedTermSet'}}},\n               'CreativeWork': {'type': 'object',\n                                'properties': {'@type': {'const': 's:CreativeWork'},\n                                               's:name': {'type': 'string',\n                                                          'x-jsonld-id': 'https://schema.org/name'},\n                                               's:url': {'type': 'string',\n                                                         'format': 'uri',\n                                                         'x-jsonld-type': '@id',\n                                                         'x-jsonld-id': 'https://schema.org/url'},\n                                               's:identifier': {'type': 'string',\n                                                                'x-jsonld-id': 'https://schema.org/identifier'}}},\n               'License': {'oneOf': [{'type': 'string', 'format': 'uri'},\n                                     {'allOf': [{'$ref': '#/$defs/CreativeWork'},\n                                                {'anyOf': [{'required': ['s:identifier']},\n                                                           {'required': ['s:url']}]}]}]},\n               'Organization': {'type': 'object',\n                                'required': ['s:name'],\n                                'properties': {'@type': {'const': 's:Organization'},\n                                               's:name': {'type': 'string',\n                                                          'x-jsonld-id': 'https://schema.org/name'},\n                                               's:email': {'type': 'string',\n                                                           'x-jsonld-id': 'https://schema.org/email'},\n                                               's:identifier': {'type': 'string',\n                                                                'x-jsonld-id': 'https://schema.org/identifier'}}},\n               'Person': {'type': 'object',\n                          'required': ['@type'],\n                          'properties': {'@type': {'const': 's:Person'},\n                                         's:givenName': {'type': 'string',\n                                                         'x-jsonld-id': 'https://schema.org/givenName'},\n                                         's:familyName': {'type': 'string',\n                                                          'x-jsonld-id': 'https://schema.org/familyName'},\n                                         's:name': {'type': 'string',\n                                                    'x-jsonld-id': 'https://schema.org/name'},\n                                         's:email': {'type': 'string',\n                                                     'x-jsonld-id': 'https://schema.org/email'},\n                                         's:identifier': {'type': 'string',\n                                                          'x-jsonld-id': 'https://schema.org/identifier'},\n                                         's:affiliation': {'oneOf': [{'$ref': '#/$defs/Organization'},\n                                                                     {'type': 'array',\n                                                                      'items': {'$ref': '#/$defs/Organization'}}],\n                                                           'x-jsonld-id': 'https://schema.org/affiliation'}},\n                          'anyOf': [{'required': ['s:familyName']},\n                                    {'required': ['s:name']}]},\n               'Role': {'description': 'schema.org Role wrapping the '\n                                       'Person under the same property '\n                                       'name (s:author / s:contributor).',\n                        'type': 'object',\n                        'required': ['@type'],\n                        'properties': {'@type': {'const': 's:Role'},\n                                       's:roleName': {'type': 'string',\n                                                      'x-jsonld-id': 'https://schema.org/roleName'},\n                                       's:startDate': {'type': 'string',\n                                                       'x-jsonld-id': 'https://schema.org/startDate'},\n                                       's:additionalType': {'type': 'string',\n                                                            'format': 'uri',\n                                                            'x-jsonld-type': '@id',\n                                                            'x-jsonld-id': 'https://schema.org/additionalType'},\n                                       's:author': {'$ref': '#/$defs/Person',\n                                                    'x-jsonld-id': 'https://schema.org/author'},\n                                       's:contributor': {'$ref': '#/$defs/Person',\n                                                         'x-jsonld-id': 'https://schema.org/contributor'}}},\n               'Agent': {'oneOf': [{'$ref': '#/$defs/Person'},\n                                   {'$ref': '#/$defs/Role'}]}},\n     'x-jsonld-extra-terms': {'id': '@id',\n                              'Workflow': 'https://w3id.org/cwl/cwl#Workflow',\n                              'CommandLineTool': 'https://w3id.org/cwl/cwl#CommandLineTool',\n                              'ExpressionTool': 'https://w3id.org/cwl/cwl#ExpressionTool',\n                              'label': 'http://www.w3.org/2000/01/rdf-schema#label',\n                              'doc': 'http://www.w3.org/2000/01/rdf-schema#comment',\n                              's:additionalType': {'x-jsonld-type': '@id'},\n                              's:inDefinedTermSet': {'x-jsonld-type': '@id'}},\n     'x-jsonld-prefixes': {'s': 'https://schema.org/',\n                           'cwl': 'https://w3id.org/cwl/cwl#',\n                           'rdfs': 'http://www.w3.org/2000/01/rdf-schema#'},\n     'x-bblocks-metadata': {'itemIdentifier': 'geolabs.earthcode.cwl-app-package',\n                            'register': 'https://geolabs.github.io/bblocks-cwl-osc/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-12-03'},\n     '$id': 'file:///github/workspace/build/annotated/earthcode/cwl-app-package/schema.yaml'}\n\nOn instance:\n    {'cwlVersion': 'v1.2',\n     '$namespaces': {'s': 'https://schema.org/'},\n     's:softwareVersion': '2.0.0',\n     's:applicationCategory': 'Earth Observation application package',\n     's:keywords': ['CWL', 'Workflow', 'Earth Observation'],\n     's:thumbnail': {'@type': 's:ImageObject',\n                     's:contentUrl': 'https://s3.waw3-2.cloudferro.com/swift/v1/stac-png/S2_L2A.jpg',\n                     's:caption': 'Water bodies detected based on the NDWI '\n                                  'and otsu threshold',\n                     's:encodingFormat': 'image/jpeg',\n                     's:height': '360',\n                     's:width': '640'},\n     's:license': {'@type': 's:CreativeWork',\n                   's:identifier': 'Apache-2.0',\n                   's:name': 'Apache License 2.0',\n                   's:url': 'https://spdx.org/licenses/Apache-2.0.html'},\n     's:softwareHelp': [{'@type': 's:CreativeWork',\n                         's:name': 'User Manual',\n                         's:url': 'https://eoap.github.io/application-package-patterns/pattern-1/'}],\n     's:author': [{'@type': 's:Role',\n                   's:roleName': 'Project administration',\n                   's:startDate': '2025-01-01',\n                   's:additionalType': 'https://credit.niso.org/contributor-roles/project-administration/',\n                   's:author': {'@type': 's:Person',\n                                's:givenName': 'Lois',\n                                's:familyName': 'Lane',\n                                's:email': 'lois.lane@meoga.com',\n                                's:identifier': 'https://orcid.org/0000-9999-0000-9999',\n                                's:affiliation': {'@type': 's:Organization',\n                                                  's:name': 'Make Earth '\n                                                            'Observation '\n                                                            'Great Again',\n                                                  's:email': 'info@meoga.com',\n                                                  's:identifier': 'https://ror.org/9999cx000'}}},\n                  {'@type': 's:Role',\n                   's:roleName': 'Supervision',\n                   's:startDate': '2025-01-01',\n                   's:additionalType': 'https://credit.niso.org/contributor-roles/supervision/',\n                   's:author': {'@type': 's:Person',\n                                's:givenName': 'Clark',\n                                's:familyName': 'Kent',\n                                's:email': 'clark.kent@meoga.com',\n                                's:identifier': 'https://orcid.org/9999-0000-9999-0000',\n                                's:affiliation': {'@type': 's:Organization',\n                                                  's:name': 'Make Earth '\n                                                            'Observation '\n                                                            'Great Again',\n                                                  's:email': 'info@meoga.com',\n                                                  's:identifier': 'https://ror.org/9999cx000'}}}],\n     '$graph': [{'class': 'CommandLineTool',\n                 'id': 'clt',\n                 'requirements': {'InlineJavascriptRequirement': {},\n                                  'EnvVarRequirement': {'envDef': {'PATH': '/app/envs/runner/bin'}},\n                                  'ResourceRequirement': {'coresMin': 1,\n                                                          'ramMin': 2048,\n                                                          'coresMax': 1,\n                                                          'ramMax': 2048},\n                                  'SchemaDefRequirement': {'types': [{'name': 'https://raw.githubusercontent.com/eoap/schemas/main/string_format.yaml#URI',\n                                                                      'type': 'record',\n                                                                      'fields': [{'name': 'value',\n                                                                                  'type': 'string'}]},\n                                                                     {'name': '#BBox',\n                                                                      'type': 'record',\n                                                                      'fields': [{'name': 'bbox',\n                                                                                  'type': {'type': 'array',\n                                                                                           'items': 'double'}},\n                                                                                 {'name': 'crs',\n                                                                                  'type': 'string'}]},\n                                                                     {'name': '#SpectralBand',\n                                                                      'type': 'enum',\n                                                                      'symbols': ['red',\n                                                                                  'green',\n                                                                                  'blue',\n                                                                                  'nir',\n                                                                                  'nir08',\n                                                                                  'swir16',\n                                                                                  'swir22']},\n                                                                     {'name': '#CRS',\n                                                                      'type': 'enum',\n                                                                      'symbols': ['4326',\n                                                                                  '3857',\n                                                                                  '32610',\n                                                                                  '32611',\n                                                                                  'native']},\n                                                                     {'name': '#VegetationIndex',\n                                                                      'type': 'enum',\n                                                                      'symbols': ['ndvi',\n                                                                                  'ndwi',\n                                                                                  'none']}]}},\n                 'hints': {'DockerRequirement': {'dockerPull': 'ghcr.io/eoap/application-package-patterns/runner@sha256:e9650bd0a6c5fc25ee5e52fcfa5cad8e77bb75582ce3a628ee43dfd5f3155ab0'}},\n                 'baseCommand': ['runner'],\n                 'arguments': ['pattern-1'],\n                 'inputs': {'item': {'type': 'Directory',\n                                     'inputBinding': {'prefix': '--input-item'},\n                                     'label': 'item',\n                                     'doc': 'item.'},\n                            'aoi': {'type': '#BBox',\n                                    'inputBinding': {'prefix': '--aoi',\n                                                     'valueFrom': '$(self.bbox.join(\",\"))'},\n                                    'label': 'aoi',\n                                    'doc': 'aoi.'},\n                            'epsg': {'type': '#CRS',\n                                     'inputBinding': {'prefix': '--epsg',\n                                                      'valueFrom': '$(self '\n                                                                   '=== '\n                                                                   '\"native\" '\n                                                                   '? self '\n                                                                   ': '\n                                                                   '\"EPSG:\" '\n                                                                   '+ '\n                                                                   'self)'},\n                                     'label': 'epsg',\n                                     'doc': 'epsg.'},\n                            'band': {'type': [{'type': 'array',\n                                               'items': '#SpectralBand',\n                                               'inputBinding': {'prefix': '--band'}}],\n                                     'label': 'band',\n                                     'doc': 'band.'}},\n                 'outputs': {'stac-catalog': {'outputBinding': {'glob': '.'},\n                                              'type': 'Directory',\n                                              'label': 'stac-catalog',\n                                              'doc': 'stac catalog.'}},\n                 'label': 'clt',\n                 'doc': 'application-package-patterns: clt.'}],\n     's:codeRepository': 'https://github.com/eoap/application-package-patterns',\n     '@type': 's:SoftwareApplication',\n     's:description': '* one input parameter of type `Directory`\\n'\n                      '* one output parameter of type `Directory`\\n'\n                      '\\n'\n                      '  This scenario typically takes one input, applies '\n                      'an algorithm and produces a result\\n'\n                      '\\n'\n                      'Implementation: delineate water bodies using NDWI '\n                      'and Otsu automatic threshold taking as input a '\n                      'Landsat-8/9 acquisition\\n',\n     's:dateCreated': '2025-01-01',\n     's:operatingSystem': ['Linux', 'macOS', 'macOS Server'],\n     's:softwareRequirements': ['https://cwltool.readthedocs.io/en/latest/',\n                                'https://www.python.org/'],\n     's:publisher': {'@type': 's:Organization',\n                     's:name': 'Make Earth Observation Great Again',\n                     's:email': 'info@meoga.com',\n                     's:identifier': 'https://ror.org/9999cx000'},\n     's:contributor': [{'@type': 's:Role',\n                        's:roleName': 'Software',\n                        's:startDate': '2025-01-01',\n                        's:additionalType': 'https://credit.niso.org/contributor-roles/software/',\n                        's:contributor': {'@type': 's:Person',\n                                          's:givenName': 'Lex',\n                                          's:familyName': 'Luthor',\n                                          's:email': 'lex.luthor@meoga.com',\n                                          's:affiliation': {'@type': 's:Organization',\n                                                            's:name': 'Make '\n                                                                      'Earth '\n                                                                      'Observation '\n                                                                      'Great '\n                                                                      'Again',\n                                                            's:email': 'info@meoga.com',\n                                                            's:identifier': 'https://ror.org/9999cx000'}}}]}"
+                }
+              ]
+            },
+            {
+              "name": "SHACL",
+              "title": "SHACL",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl\n - https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLOntology/ontology.ttl\n - https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/SchemaSaladOntology/ontology.ttl"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "focusNodes": {
+                    "rec:testAllVarsInTemplate": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:\n - Shape rec:testAllVarsInTemplate: *none*\n"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "focusNodes": {
+                    "geojson:LinkShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:FeatureShape": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:LinkShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: *none*\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": {
+            "type": "TEST_RESOURCE",
+            "requireFail": false,
+            "filename": "_sources/cwl-app-package/tests/pattern-1.json",
+            "url": "https://geolabs.github.io/bblocks-cwl-osc/_sources/cwl-app-package/tests/pattern-1.json",
+            "language": "json"
+          },
+          "result": false,
+          "hasWarnings": false,
+          "sections": [
+            {
+              "name": "FILES",
+              "title": "Files",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using pattern-1.json from test resources"
+                },
+                {
+                  "op": "jsonld-uplift",
+                  "isError": false,
+                  "message": "JSON-LD context is present - uplifting"
+                },
+                {
+                  "op": "jsonld-create",
+                  "filename": "pattern-1.jsonld",
+                  "isError": false,
+                  "message": "Output JSON-LD pattern-1.jsonld created"
+                },
+                {
+                  "op": "ttl-create",
+                  "empty": false,
+                  "filename": "pattern-1.ttl",
+                  "size": 198,
+                  "isError": false,
+                  "message": "Output Turtle pattern-1.ttl created"
+                }
+              ]
+            },
+            {
+              "name": "JSON_SCHEMA",
+              "title": "JSON Schema",
+              "entries": [
+                {
+                  "op": "validation",
+                  "result": false,
+                  "exception": "ValidationError",
+                  "errorMessage": "'expressionLib' is a required property",
+                  "isError": true,
+                  "message": "ValidationError: 'expressionLib' is a required property\n\nFailed validating 'required' in schema[0]['properties']['InlineJavascriptRequirement']:\n    {'additionalProperties': False,\n     'description': 'Indicates that the workflow platform must support '\n                    'inline Javascript expressions.\\n'\n                    '\\n'\n                    'If this requirement is not present, the workflow '\n                    'platform must not perform expression interpolation\\n'\n                    '(see also: '\n                    'https://www.commonwl.org/v1.2/CommandLineTool.html#InlineJavascriptRequirement).\\n',\n     'properties': {'class': {'enum': ['InlineJavascriptRequirement'],\n                              'type': 'string',\n                              'x-jsonld-id': '@type'},\n                    'expressionLib': {'description': 'Additional code '\n                                                     'fragments that will '\n                                                     'also be inserted '\n                                                     'before executing the '\n                                                     'expression code.\\n'\n                                                     'Allows for function '\n                                                     'definitions that may '\n                                                     'be called from CWL '\n                                                     'expressions.\\n',\n                                      'items': {'oneOf': [{'type': 'string'},\n                                                          {'additionalProperties': False,\n                                                           'properties': {'$include': {'type': 'string'}},\n                                                           'required': ['$include'],\n                                                           'type': 'object'}],\n                                                'title': 'exp_lib'},\n                                      'title': 'InlineJavascriptLibraries',\n                                      'type': 'array',\n                                      'x-jsonld-id': 'https://w3id.org/cwl/cwl#InlineJavascriptRequirement/expressionLib'}},\n     'required': ['expressionLib'],\n     'title': 'InlineJavascriptRequirement',\n     'type': 'object',\n     'x-jsonld-prefixes': {'cwl': 'https://w3id.org/cwl/cwl#'},\n     'x-bblocks-metadata': {'itemIdentifier': 'ogc.cwl.v1_2_1.requirements.InlineJavascriptRequirement',\n                            'register': 'https://ogcincubator.github.io/bblocks-cwl/build/register.json',\n                            'version': '1.2.1',\n                            'dateOfLastChange': '2026-08-18'}}\n\nOn instance['InlineJavascriptRequirement']:\n    {}"
+                }
+              ]
+            },
+            {
+              "name": "SHACL",
+              "title": "SHACL",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl\n - https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLOntology/ontology.ttl\n - https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/SchemaSaladOntology/ontology.ttl"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "focusNodes": {
+                    "rec:testAllVarsInTemplate": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:\n - Shape rec:testAllVarsInTemplate: *none*\n"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "focusNodes": {
+                    "geojson:LinkShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:FeatureShape": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:LinkShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: *none*\n"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": {
+            "type": "EXAMPLE",
+            "requireFail": false,
+            "filename": "build/tests/earthcode/cwl-app-package/example_1_1.json",
+            "url": "https://geolabs.github.io/bblocks-cwl-osc/build/tests/earthcode/cwl-app-package/example_1_1.json",
+            "exampleIndex": 1,
+            "snippetIndex": 1,
+            "language": "application/json"
+          },
+          "result": false,
+          "hasWarnings": false,
+          "sections": [
+            {
+              "name": "FILES",
+              "title": "Files",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using examples/pattern-1-osc.json from examples"
+                },
+                {
+                  "op": "jsonld-uplift",
+                  "isError": false,
+                  "message": "JSON-LD context is present - uplifting"
+                },
+                {
+                  "op": "jsonld-create",
+                  "filename": "example_1_1.jsonld",
+                  "isError": false,
+                  "message": "Output JSON-LD example_1_1.jsonld created"
+                },
+                {
+                  "op": "ttl-create",
+                  "empty": false,
+                  "filename": "example_1_1.ttl",
+                  "size": 208,
+                  "isError": false,
+                  "message": "Output Turtle example_1_1.ttl created"
+                }
+              ]
+            },
+            {
+              "name": "JSON_SCHEMA",
+              "title": "JSON Schema",
+              "entries": [
+                {
+                  "op": "validation",
+                  "result": false,
+                  "exception": "ValidationError",
+                  "errorMessage": "'expressionLib' is a required property",
+                  "isError": true,
+                  "message": "ValidationError: 'expressionLib' is a required property\n\nFailed validating 'required' in schema[0]['properties']['InlineJavascriptRequirement']:\n    {'additionalProperties': False,\n     'description': 'Indicates that the workflow platform must support '\n                    'inline Javascript expressions.\\n'\n                    '\\n'\n                    'If this requirement is not present, the workflow '\n                    'platform must not perform expression interpolation\\n'\n                    '(see also: '\n                    'https://www.commonwl.org/v1.2/CommandLineTool.html#InlineJavascriptRequirement).\\n',\n     'properties': {'class': {'enum': ['InlineJavascriptRequirement'],\n                              'type': 'string',\n                              'x-jsonld-id': '@type'},\n                    'expressionLib': {'description': 'Additional code '\n                                                     'fragments that will '\n                                                     'also be inserted '\n                                                     'before executing the '\n                                                     'expression code.\\n'\n                                                     'Allows for function '\n                                                     'definitions that may '\n                                                     'be called from CWL '\n                                                     'expressions.\\n',\n                                      'items': {'oneOf': [{'type': 'string'},\n                                                          {'additionalProperties': False,\n                                                           'properties': {'$include': {'type': 'string'}},\n                                                           'required': ['$include'],\n                                                           'type': 'object'}],\n                                                'title': 'exp_lib'},\n                                      'title': 'InlineJavascriptLibraries',\n                                      'type': 'array',\n                                      'x-jsonld-id': 'https://w3id.org/cwl/cwl#InlineJavascriptRequirement/expressionLib'}},\n     'required': ['expressionLib'],\n     'title': 'InlineJavascriptRequirement',\n     'type': 'object',\n     'x-jsonld-prefixes': {'cwl': 'https://w3id.org/cwl/cwl#'},\n     'x-bblocks-metadata': {'itemIdentifier': 'ogc.cwl.v1_2_1.requirements.InlineJavascriptRequirement',\n                            'register': 'https://ogcincubator.github.io/bblocks-cwl/build/register.json',\n                            'version': '1.2.1',\n                            'dateOfLastChange': '2026-08-18'}}\n\nOn instance['InlineJavascriptRequirement']:\n    {}"
+                }
+              ]
+            },
+            {
+              "name": "SHACL",
+              "title": "SHACL",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl\n - https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLOntology/ontology.ttl\n - https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/SchemaSaladOntology/ontology.ttl"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "focusNodes": {
+                    "rec:testAllVarsInTemplate": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:\n - Shape rec:testAllVarsInTemplate: *none*\n"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "focusNodes": {
+                    "geojson:LinkShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:FeatureShape": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:LinkShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: *none*\n"
+                }
+              ]
+            },
+            {
+              "name": "PLUGIN",
+              "title": "Plugin",
+              "entries": [
+                {
+                  "counts": {
+                    "passed": 47,
+                    "failed": 0,
+                    "needs-review": 1,
+                    "not-applicable": 0,
+                    "blocked": 0
+                  },
+                  "exit_code": 0,
+                  "tool_versions": {
+                    "cwltool": "3.3.20261106131234",
+                    "cwl-loader": "0.29.0",
+                    "transpiler-mate-api": "1.0.1"
+                  },
+                  "non_passing": {
+                    "needs-review": 1
+                  },
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "eoap-validator 0.4.0 on example_1_1.json (entrypoint 'pattern-1', profiles eoap-package, metadata): passed=47, failed=0, needs-review=1, not-applicable=0, blocked=0 -> OK"
+                },
+                {
+                  "rule_id": "EOAP.CONTAINER.HINT",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": null,
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CONTAINER.HINT] needs-review at clt/hints (line 298): Container is advisory (a hint), not an execution requirement."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": {
+            "type": "EXAMPLE",
+            "requireFail": false,
+            "filename": "build/tests/earthcode/cwl-app-package/example_2_1.json",
+            "url": "https://geolabs.github.io/bblocks-cwl-osc/build/tests/earthcode/cwl-app-package/example_2_1.json",
+            "exampleIndex": 2,
+            "snippetIndex": 1,
+            "language": "application/json"
+          },
+          "result": false,
+          "hasWarnings": false,
+          "sections": [
+            {
+              "name": "FILES",
+              "title": "Files",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using examples/medslik-157.json from examples"
+                },
+                {
+                  "op": "jsonld-uplift",
+                  "isError": false,
+                  "message": "JSON-LD context is present - uplifting"
+                },
+                {
+                  "op": "jsonld-create",
+                  "filename": "example_2_1.jsonld",
+                  "isError": false,
+                  "message": "Output JSON-LD example_2_1.jsonld created"
+                },
+                {
+                  "op": "ttl-create",
+                  "empty": false,
+                  "filename": "example_2_1.ttl",
+                  "size": 1045,
+                  "isError": false,
+                  "message": "Output Turtle example_2_1.ttl created"
+                }
+              ]
+            },
+            {
+              "name": "JSON_SCHEMA",
+              "title": "JSON Schema",
+              "entries": [
+                {
+                  "op": "validation",
+                  "result": false,
+                  "exception": "ValidationError",
+                  "errorMessage": "'expressionLib' is a required property",
+                  "isError": true,
+                  "message": "ValidationError: 'expressionLib' is a required property\n\nFailed validating 'required' in schema[0]['properties']['InlineJavascriptRequirement']:\n    {'additionalProperties': False,\n     'description': 'Indicates that the workflow platform must support '\n                    'inline Javascript expressions.\\n'\n                    '\\n'\n                    'If this requirement is not present, the workflow '\n                    'platform must not perform expression interpolation\\n'\n                    '(see also: '\n                    'https://www.commonwl.org/v1.2/CommandLineTool.html#InlineJavascriptRequirement).\\n',\n     'properties': {'class': {'enum': ['InlineJavascriptRequirement'],\n                              'type': 'string',\n                              'x-jsonld-id': '@type'},\n                    'expressionLib': {'description': 'Additional code '\n                                                     'fragments that will '\n                                                     'also be inserted '\n                                                     'before executing the '\n                                                     'expression code.\\n'\n                                                     'Allows for function '\n                                                     'definitions that may '\n                                                     'be called from CWL '\n                                                     'expressions.\\n',\n                                      'items': {'oneOf': [{'type': 'string'},\n                                                          {'additionalProperties': False,\n                                                           'properties': {'$include': {'type': 'string'}},\n                                                           'required': ['$include'],\n                                                           'type': 'object'}],\n                                                'title': 'exp_lib'},\n                                      'title': 'InlineJavascriptLibraries',\n                                      'type': 'array',\n                                      'x-jsonld-id': 'https://w3id.org/cwl/cwl#InlineJavascriptRequirement/expressionLib'}},\n     'required': ['expressionLib'],\n     'title': 'InlineJavascriptRequirement',\n     'type': 'object',\n     'x-jsonld-prefixes': {'cwl': 'https://w3id.org/cwl/cwl#'},\n     'x-bblocks-metadata': {'itemIdentifier': 'ogc.cwl.v1_2_1.requirements.InlineJavascriptRequirement',\n                            'register': 'https://ogcincubator.github.io/bblocks-cwl/build/register.json',\n                            'version': '1.2.1',\n                            'dateOfLastChange': '2026-08-18'}}\n\nOn instance['InlineJavascriptRequirement']:\n    {}"
+                }
+              ]
+            },
+            {
+              "name": "SHACL",
+              "title": "SHACL",
+              "entries": [
+                {
+                  "isError": false,
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl\n - https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/CWLOntology/ontology.ttl\n - https://ogcincubator.github.io/bblocks-cwl/build/annotated/cwl/v1_2_1/SchemaSaladOntology/ontology.ttl"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
+                  "focusNodes": {
+                    "rec:testAllVarsInTemplate": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:\n - Shape rec:testAllVarsInTemplate: *none*\n"
+                },
+                {
+                  "op": "shacl-report",
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+                  "isError": false,
+                  "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+                },
+                {
+                  "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+                  "focusNodes": {
+                    "geojson:LinkShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape": {
+                      "nodes": []
+                    },
+                    "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                      "nodes": []
+                    },
+                    "geojson:FeatureShape": {
+                      "nodes": []
+                    }
+                  },
+                  "isError": false,
+                  "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:LinkShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: *none*\n"
+                }
+              ]
+            },
+            {
+              "name": "PLUGIN",
+              "title": "Plugin",
+              "entries": [
+                {
+                  "counts": {
+                    "passed": 213,
+                    "failed": 0,
+                    "needs-review": 106,
+                    "not-applicable": 0,
+                    "blocked": 0
+                  },
+                  "exit_code": 0,
+                  "tool_versions": {
+                    "cwltool": "3.3.20261106131234",
+                    "cwl-loader": "0.29.0",
+                    "transpiler-mate-api": "1.0.1"
+                  },
+                  "non_passing": {
+                    "needs-review": 106
+                  },
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "eoap-validator 0.4.0 on example_2_1.json (entrypoint 'oilspill_pipeline_medslik_157', profiles eoap-package, metadata): passed=213, failed=0, needs-review=106, not-applicable=0, blocked=0 -> OK"
+                },
+                {
+                  "rule_id": "TM.METADATA.QUALITY",
+                  "profile": "metadata",
+                  "status": "needs-review",
+                  "suggestion": null,
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator metadata/TM.METADATA.QUALITY] needs-review at metadata/https://schema.org/citation (line 1): https://schema.org/citation is empty despite satisfying its model type."
+                },
+                {
+                  "rule_id": "EOAP.WORKFLOW.STEP.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'step_data_search'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.LABEL] needs-review at oilspill_pipeline_medslik_157/steps/step_data_search (line 279): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_data_search' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.WORKFLOW.STEP.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'step_data_search'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.DOC] needs-review at oilspill_pipeline_medslik_157/steps/step_data_search (line 279): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_data_search' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.WORKFLOW.STEP.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'step_preprocessing'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.LABEL] needs-review at oilspill_pipeline_medslik_157/steps/step_preprocessing (line 297): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_preprocessing' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.WORKFLOW.STEP.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'step_preprocessing'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.DOC] needs-review at oilspill_pipeline_medslik_157/steps/step_preprocessing (line 297): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_preprocessing' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.WORKFLOW.STEP.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'step_object_detection'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.LABEL] needs-review at oilspill_pipeline_medslik_157/steps/step_object_detection (line 310): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_object_detection' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.WORKFLOW.STEP.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'step_object_detection'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.DOC] needs-review at oilspill_pipeline_medslik_157/steps/step_object_detection (line 310): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_object_detection' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.WORKFLOW.STEP.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'step_segmentation'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.LABEL] needs-review at oilspill_pipeline_medslik_157/steps/step_segmentation (line 324): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_segmentation' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.WORKFLOW.STEP.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'step_segmentation'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.DOC] needs-review at oilspill_pipeline_medslik_157/steps/step_segmentation (line 324): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_segmentation' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.WORKFLOW.STEP.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'step_medslik'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.LABEL] needs-review at oilspill_pipeline_medslik_157/steps/step_medslik (line 338): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_medslik' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.WORKFLOW.STEP.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'step_medslik'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.DOC] needs-review at oilspill_pipeline_medslik_157/steps/step_medslik (line 338): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_medslik' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.WORKFLOW.STEP.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'step_netcdf_metadata'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.LABEL] needs-review at oilspill_pipeline_medslik_157/steps/step_netcdf_metadata (line 368): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_netcdf_metadata' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.WORKFLOW.STEP.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'step_netcdf_metadata'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.DOC] needs-review at oilspill_pipeline_medslik_157/steps/step_netcdf_metadata (line 368): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_netcdf_metadata' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.WORKFLOW.STEP.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'step_2stac'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.LABEL] needs-review at oilspill_pipeline_medslik_157/steps/step_2stac (line 377): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_2stac' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.WORKFLOW.STEP.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'step_2stac'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.WORKFLOW.STEP.DOC] needs-review at oilspill_pipeline_medslik_157/steps/step_2stac (line 377): Workflow 'oilspill_pipeline_medslik_157' steps entry 'step_2stac' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'bbox'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/bbox (line 441): CommandLineTool 'datasearch_tool' inputs entry 'bbox' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'use_case_directory'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/use_case_directory (line 447): CommandLineTool 'datasearch_tool' inputs entry 'use_case_directory' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'start_date'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/start_date (line 453): CommandLineTool 'datasearch_tool' inputs entry 'start_date' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'time_interval'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/time_interval (line 459): CommandLineTool 'datasearch_tool' inputs entry 'time_interval' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'end_date'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/end_date (line 465): CommandLineTool 'datasearch_tool' inputs entry 'end_date' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'verbose'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/verbose (line 471): CommandLineTool 'datasearch_tool' inputs entry 'verbose' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'debug'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/debug (line 477): CommandLineTool 'datasearch_tool' inputs entry 'debug' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'asf_username'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/asf_username (line 483): CommandLineTool 'datasearch_tool' inputs entry 'asf_username' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'asf_password'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at datasearch_tool/inputs/asf_password (line 489): CommandLineTool 'datasearch_tool' inputs entry 'asf_password' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'results'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at datasearch_tool/outputs/results (line 497): CommandLineTool 'datasearch_tool' outputs entry 'results' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'results'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at datasearch_tool/outputs/results (line 497): CommandLineTool 'datasearch_tool' outputs entry 'results' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'sentinel_list'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at datasearch_tool/outputs/sentinel_list (line 503): CommandLineTool 'datasearch_tool' outputs entry 'sentinel_list' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'sentinel_list'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at datasearch_tool/outputs/sentinel_list (line 503): CommandLineTool 'datasearch_tool' outputs entry 'sentinel_list' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'use_case_directory'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at preprocessing_tool/inputs/use_case_directory (line 627): CommandLineTool 'preprocessing_tool' inputs entry 'use_case_directory' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'sentinel_list'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at preprocessing_tool/inputs/sentinel_list (line 633): CommandLineTool 'preprocessing_tool' inputs entry 'sentinel_list' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'verbose'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at preprocessing_tool/inputs/verbose (line 639): CommandLineTool 'preprocessing_tool' inputs entry 'verbose' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'debug'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at preprocessing_tool/inputs/debug (line 645): CommandLineTool 'preprocessing_tool' inputs entry 'debug' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'results'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at preprocessing_tool/outputs/results (line 653): CommandLineTool 'preprocessing_tool' outputs entry 'results' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'results'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at preprocessing_tool/outputs/results (line 653): CommandLineTool 'preprocessing_tool' outputs entry 'results' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'db_list'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at preprocessing_tool/outputs/db_list (line 659): CommandLineTool 'preprocessing_tool' outputs entry 'db_list' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'db_list'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at preprocessing_tool/outputs/db_list (line 659): CommandLineTool 'preprocessing_tool' outputs entry 'db_list' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'use_case_directory'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at object_detection_tool/inputs/use_case_directory (line 796): CommandLineTool 'object_detection_tool' inputs entry 'use_case_directory' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'db_list'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at object_detection_tool/inputs/db_list (line 802): CommandLineTool 'object_detection_tool' inputs entry 'db_list' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'range'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at object_detection_tool/inputs/range (line 808): CommandLineTool 'object_detection_tool' inputs entry 'range' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'verbose'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at object_detection_tool/inputs/verbose (line 814): CommandLineTool 'object_detection_tool' inputs entry 'verbose' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'debug'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at object_detection_tool/inputs/debug (line 820): CommandLineTool 'object_detection_tool' inputs entry 'debug' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'results'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at object_detection_tool/outputs/results (line 828): CommandLineTool 'object_detection_tool' outputs entry 'results' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'results'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at object_detection_tool/outputs/results (line 828): CommandLineTool 'object_detection_tool' outputs entry 'results' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'png_output_path'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at object_detection_tool/outputs/png_output_path (line 834): CommandLineTool 'object_detection_tool' outputs entry 'png_output_path' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'png_output_path'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at object_detection_tool/outputs/png_output_path (line 834): CommandLineTool 'object_detection_tool' outputs entry 'png_output_path' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'csv_output_path'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at object_detection_tool/outputs/csv_output_path (line 840): CommandLineTool 'object_detection_tool' outputs entry 'csv_output_path' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'csv_output_path'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at object_detection_tool/outputs/csv_output_path (line 840): CommandLineTool 'object_detection_tool' outputs entry 'csv_output_path' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'use_case_directory'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at segmentation_tool/inputs/use_case_directory (line 986): CommandLineTool 'segmentation_tool' inputs entry 'use_case_directory' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'sentinel_list'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at segmentation_tool/inputs/sentinel_list (line 992): CommandLineTool 'segmentation_tool' inputs entry 'sentinel_list' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'png_output_path'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at segmentation_tool/inputs/png_output_path (line 998): CommandLineTool 'segmentation_tool' inputs entry 'png_output_path' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'csv_output_path'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at segmentation_tool/inputs/csv_output_path (line 1004): CommandLineTool 'segmentation_tool' inputs entry 'csv_output_path' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'delete'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at segmentation_tool/inputs/delete (line 1010): CommandLineTool 'segmentation_tool' inputs entry 'delete' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'verbose'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at segmentation_tool/inputs/verbose (line 1016): CommandLineTool 'segmentation_tool' inputs entry 'verbose' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'debug'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at segmentation_tool/inputs/debug (line 1022): CommandLineTool 'segmentation_tool' inputs entry 'debug' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'results'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at segmentation_tool/outputs/results (line 1030): CommandLineTool 'segmentation_tool' outputs entry 'results' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'results'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at segmentation_tool/outputs/results (line 1030): CommandLineTool 'segmentation_tool' outputs entry 'results' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'use_case_directory'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/use_case_directory (line 1191): CommandLineTool 'medslik_tool' inputs entry 'use_case_directory' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'cont_slick'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/cont_slick (line 1197): CommandLineTool 'medslik_tool' inputs entry 'cont_slick' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'cont_slick'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/cont_slick (line 1197): CommandLineTool 'medslik_tool' inputs entry 'cont_slick' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'sat'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/sat (line 1201): CommandLineTool 'medslik_tool' inputs entry 'sat' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'sat'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/sat (line 1201): CommandLineTool 'medslik_tool' inputs entry 'sat' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'use_high_res'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/use_high_res (line 1205): CommandLineTool 'medslik_tool' inputs entry 'use_high_res' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'use_high_res'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/use_high_res (line 1205): CommandLineTool 'medslik_tool' inputs entry 'use_high_res' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'min_lon'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/min_lon (line 1209): CommandLineTool 'medslik_tool' inputs entry 'min_lon' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'min_lon'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/min_lon (line 1209): CommandLineTool 'medslik_tool' inputs entry 'min_lon' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'max_lon'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/max_lon (line 1213): CommandLineTool 'medslik_tool' inputs entry 'max_lon' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'max_lon'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/max_lon (line 1213): CommandLineTool 'medslik_tool' inputs entry 'max_lon' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'min_lat'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/min_lat (line 1217): CommandLineTool 'medslik_tool' inputs entry 'min_lat' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'min_lat'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/min_lat (line 1217): CommandLineTool 'medslik_tool' inputs entry 'min_lat' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'max_lat'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/max_lat (line 1221): CommandLineTool 'medslik_tool' inputs entry 'max_lat' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'max_lat'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/max_lat (line 1221): CommandLineTool 'medslik_tool' inputs entry 'max_lat' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'lat_point'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/lat_point (line 1225): CommandLineTool 'medslik_tool' inputs entry 'lat_point' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'lat_point'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/lat_point (line 1225): CommandLineTool 'medslik_tool' inputs entry 'lat_point' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'lon_point'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/lon_point (line 1229): CommandLineTool 'medslik_tool' inputs entry 'lon_point' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'lon_point'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/lon_point (line 1229): CommandLineTool 'medslik_tool' inputs entry 'lon_point' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'date_spill'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/date_spill (line 1233): CommandLineTool 'medslik_tool' inputs entry 'date_spill' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'date_spill'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/date_spill (line 1233): CommandLineTool 'medslik_tool' inputs entry 'date_spill' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'spill_dur'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/spill_dur (line 1237): CommandLineTool 'medslik_tool' inputs entry 'spill_dur' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'spill_dur'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/spill_dur (line 1237): CommandLineTool 'medslik_tool' inputs entry 'spill_dur' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'spill_res'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/spill_res (line 1240): CommandLineTool 'medslik_tool' inputs entry 'spill_res' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'spill_res'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/spill_res (line 1240): CommandLineTool 'medslik_tool' inputs entry 'spill_res' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'spill_tons'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/spill_tons (line 1243): CommandLineTool 'medslik_tool' inputs entry 'spill_tons' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'spill_tons'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/spill_tons (line 1243): CommandLineTool 'medslik_tool' inputs entry 'spill_tons' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'username'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/username (line 1247): CommandLineTool 'medslik_tool' inputs entry 'username' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'username'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/username (line 1247): CommandLineTool 'medslik_tool' inputs entry 'username' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'password'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/password (line 1250): CommandLineTool 'medslik_tool' inputs entry 'password' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'password'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/password (line 1250): CommandLineTool 'medslik_tool' inputs entry 'password' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'ftp_server'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/ftp_server (line 1253): CommandLineTool 'medslik_tool' inputs entry 'ftp_server' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'ftp_server'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/ftp_server (line 1253): CommandLineTool 'medslik_tool' inputs entry 'ftp_server' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'ftp_user'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/ftp_user (line 1256): CommandLineTool 'medslik_tool' inputs entry 'ftp_user' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'ftp_user'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/ftp_user (line 1256): CommandLineTool 'medslik_tool' inputs entry 'ftp_user' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'ftp_password'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/ftp_password (line 1259): CommandLineTool 'medslik_tool' inputs entry 'ftp_password' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'ftp_password'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/ftp_password (line 1259): CommandLineTool 'medslik_tool' inputs entry 'ftp_password' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'remote_dir'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/remote_dir (line 1262): CommandLineTool 'medslik_tool' inputs entry 'remote_dir' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'remote_dir'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/remote_dir (line 1262): CommandLineTool 'medslik_tool' inputs entry 'remote_dir' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'cds_token'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/cds_token (line 1265): CommandLineTool 'medslik_tool' inputs entry 'cds_token' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'cds_token'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/cds_token (line 1265): CommandLineTool 'medslik_tool' inputs entry 'cds_token' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'results'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at medslik_tool/inputs/results (line 1268): CommandLineTool 'medslik_tool' inputs entry 'results' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'results'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at medslik_tool/inputs/results (line 1268): CommandLineTool 'medslik_tool' inputs entry 'results' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'results'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at medslik_tool/outputs/results (line 1276): CommandLineTool 'medslik_tool' outputs entry 'results' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'medslik_result'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at netcdf_metadata_medslik/inputs/medslik_result (line 1378): CommandLineTool 'netcdf_metadata_medslik' inputs entry 'medslik_result' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'medslik_result'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.DOC] needs-review at netcdf_metadata_medslik/inputs/medslik_result (line 1378): CommandLineTool 'netcdf_metadata_medslik' inputs entry 'medslik_result' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'metadata'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.LABEL] needs-review at netcdf_metadata_medslik/outputs/metadata (line 1384): CommandLineTool 'netcdf_metadata_medslik' outputs entry 'metadata' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.OUTPUT.DOC",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty doc to 'metadata'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.OUTPUT.DOC] needs-review at netcdf_metadata_medslik/outputs/metadata (line 1384): CommandLineTool 'netcdf_metadata_medslik' outputs entry 'metadata' is missing a nonempty doc (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'medslik_result'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at 2stac2_medslik_pipeline/inputs/medslik_result (line 1461): CommandLineTool '2stac2_medslik_pipeline' inputs entry 'medslik_result' is missing a nonempty label (recommended)."
+                },
+                {
+                  "rule_id": "EOAP.CLT.INPUT.LABEL",
+                  "profile": "eoap-package",
+                  "status": "needs-review",
+                  "suggestion": "Add a nonempty label to 'metadata'.",
+                  "plugin": "bblocks_eoap_validator.EoapValidator",
+                  "isError": false,
+                  "severity": "info",
+                  "message": "[eoap-validator eoap-package/EOAP.CLT.INPUT.LABEL] needs-review at 2stac2_medslik_pipeline/inputs/metadata (line 1466): CommandLineTool '2stac2_medslik_pipeline' inputs entry 'metadata' is missing a nonempty label (recommended)."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "globalErrors": {},
+      "hasWarnings": false,
+      "counts": {
+        "total": 4,
+        "passed": 1,
+        "failed": 3
+      }
+    }
+  }
+}

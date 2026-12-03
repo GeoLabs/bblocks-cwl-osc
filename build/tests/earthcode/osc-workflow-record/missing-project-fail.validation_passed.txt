@@ -1,0 +1,120 @@
+Validation report for geolabs.earthcode.osc-workflow-record - Open Science Catalogue workflow record
+Generated 2026-12-03T09:00:40.827999+00:00
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using missing-project-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD missing-project-fail.jsonld created
+Output Turtle missing-project-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: 'osc:project' is a required property
+
+Failed validating 'required' in schema['allOf'][1]['properties']['properties']:
+    {'type': 'object',
+     'required': ['type', 'title', 'osc:project'],
+     'properties': {'type': {'const': 'workflow'},
+                    'title': {'type': 'string', 'minLength': 1},
+                    'description': {'type': 'string', 'minLength': 1},
+                    'created': {'$ref': '#/$defs/utcDateTime'},
+                    'updated': {'$ref': '#/$defs/utcDateTime'},
+                    'keywords': {'type': 'array',
+                                 'items': {'type': 'string',
+                                           'minLength': 1}},
+                    'themes': {'$ref': '#/$defs/themes'},
+                    'formats': {'type': 'array',
+                                'items': {'type': 'object',
+                                          'anyOf': [{'required': ['name']},
+                                                    {'required': ['mediaType']}]}},
+                    'contacts': {'type': 'array',
+                                 'minItems': 1,
+                                 'items': {'type': 'object',
+                                           'required': ['name'],
+                                           'properties': {'name': {'type': 'string'},
+                                                          'emails': {'type': 'array',
+                                                                     'items': {'type': 'object',
+                                                                               'required': ['value'],
+                                                                               'properties': {'value': {'type': 'string',
+                                                                                                        'format': 'email'}}}},
+                                                          'roles': {'type': 'array',
+                                                                    'items': {'type': 'string',
+                                                                              'minLength': 1}}}}},
+                    'license': {'description': 'Must be one of the '
+                                               'identifiers of the OSC '
+                                               'license list (SPDX ids, '
+                                               '`proprietary`, `various`, '
+                                               '...).',
+                                '$ref': 'https://raw.githubusercontent.com/ESA-EarthCODE/open-science-catalog-validation/main/schemas/license.json'},
+                    'osc:type': {'const': 'workflow'},
+                    'osc:project': {'type': 'string', 'minLength': 1},
+                    'osc:status': {'enum': ['planned',
+                                            'ongoing',
+                                            'completed']}}}
+
+On instance['properties']:
+    {'version': '1',
+     'created': '2025-01-01T00:00:00Z',
+     'updated': '2025-01-01T00:00:00Z',
+     'type': 'workflow',
+     'title': 'Pattern 1 - Water bodies detection based on NDWI and the '
+              'otsu threshold',
+     'description': '* one input parameter of type `Directory`\n'
+                    '* one output parameter of type `Directory`\n'
+                    '\n'
+                    '  This scenario typically takes one input, applies an '
+                    'algorithm and produces a result\n'
+                    '\n'
+                    'Implementation: delineate water bodies using NDWI and '
+                    'Otsu automatic threshold taking as input a '
+                    'Landsat-8/9 acquisition\n',
+     'keywords': ['CWL', 'Workflow', 'Earth Observation'],
+     'themes': [{'scheme': 'https://github.com/stac-extensions/osc#theme',
+                 'concepts': [{'id': 'land'}]}],
+     'language': {'code': 'en-US',
+                  'name': 'English (United States)',
+                  'alternate': 'English (United States)'},
+     'languages': [{'code': 'en-US',
+                    'name': 'English (United States)',
+                    'alternate': 'English (United States)'}],
+     'resourceLanguages': [{'code': 'en-US',
+                            'name': 'English (United States)',
+                            'alternate': 'English (United States)'}],
+     'formats': [{'name': 'CWL', 'mediaType': 'application/cwl'}],
+     'contacts': [{'identifier': 'https://orcid.org/0000-9999-0000-9999',
+                   'name': 'Lane, Lois',
+                   'position': 'Project administration',
+                   'organization': 'Make Earth Observation Great Again',
+                   'emails': [{'value': 'lois.lane@meoga.com'}]},
+                  {'identifier': 'https://orcid.org/9999-0000-9999-0000',
+                   'name': 'Kent, Clark',
+                   'position': 'Supervision',
+                   'organization': 'Make Earth Observation Great Again',
+                   'emails': [{'value': 'clark.kent@meoga.com'}]}],
+     'license': 'Apache-2.0',
+     'osc:type': 'workflow',
+     'osc:status': 'completed'}
+=== End JSON Schema ===
+
+=== SHACL ===
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl
+Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results
+Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:
+ - Shape rec:testAllVarsInTemplate: *none*
+
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
+Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
+ - Shape geojson:LinkShape: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:FeatureShape: <file:///github/workspace/pattern-1>
+
+=== End SHACL ===
+

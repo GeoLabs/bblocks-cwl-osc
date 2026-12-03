@@ -12,6 +12,11 @@
     {"title": "Transpiler Mate - CWL metadata conventions", "link": "https://terradue.github.io/transpiler-mate/explanation/cwl-metadata-conventions/"},
     {"title": "Transpiler Mate - OGC API Records crosswalk", "link": "https://terradue.github.io/transpiler-mate/reference/crosswalks/ogc-record/"},
     {"title": "osc-client (Terradue)", "link": "https://github.com/Terradue/osc-client"},
+    {"title": "osc-metadata-client (Terradue) - CWL to OSC workflow/experiment/product records", "link": "https://terradue.github.io/osc-metadata-client/"},
+    {"title": "osc-metadata-client source code", "link": "https://github.com/Terradue/osc-metadata-client"},
+    {"title": "cwl2ogcrecords (Transpiler-Mate) - CWL to OGC API - Records plugin", "link": "https://transpiler-mate.github.io/cwl2ogcrecords/"},
+    {"title": "cwl2ogcrecords source code", "link": "https://github.com/Transpiler-Mate/cwl2ogcrecords"},
+    {"title": "eoap-validator - EO Application Package validator (used by the build-time validator plugin)", "link": "https://github.com/eoap/eoap-validator"},
     {"title": "EOAP application package patterns (pattern-1)", "link": "https://eoap.github.io/application-package-patterns/pattern-1"}
   ],
   "seeAlso": ["bblocks://ogc.cwl.v1_2_1.CWL", "bblocks://ogc.osc.application-package"],

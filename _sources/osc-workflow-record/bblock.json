@@ -13,6 +13,9 @@
     {"title": "OSC metadata repository (workflows)", "link": "https://github.com/ESA-EarthCODE/open-science-catalog-metadata/tree/main/workflows"},
     {"title": "OSC STAC extension", "link": "https://github.com/stac-extensions/osc"},
     {"title": "osc-client (Terradue) - models.py / workflow.py", "link": "https://github.com/Terradue/osc-client"},
+    {"title": "osc-metadata-client (Terradue) - produces OSC workflow records (`workflow` command)", "link": "https://terradue.github.io/osc-metadata-client/"},
+    {"title": "osc-metadata-client source code", "link": "https://github.com/Terradue/osc-metadata-client"},
+    {"title": "cwl2ogcrecords (Transpiler-Mate) - CWL to OGC API - Records plugin", "link": "https://transpiler-mate.github.io/cwl2ogcrecords/"},
     {"title": "EarthCODE - contribute to the OSC manually", "link": "https://esa-earthcode.github.io/examples/osc-pr-manual"}
   ]
 }
